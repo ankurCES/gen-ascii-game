@@ -68,7 +68,7 @@ export default {
 };
 ```
 
-Also: `biomes`, `times`, `weather`, `songs`, `beds`, and `kits: { fishing: { doc, recipe, example } }` for a new kind of game. Field types: `s:max` text, `n:min:max:default` number, `e:a|b:default` choice, `c:#default` colour, `b` yes/no, `pts` points, `strs` lines. A plugin that is not valid is refused whole. Plugins are code: install only ones you trust. Working example: [plugins/geyser.js](plugins/geyser.js).
+Also: `biomes`, `times`, `weather`, `songs`, `beds`, and `kits: { fishing: { doc, recipe, example } }` for a new kind of game. Field types: `s:max` text, `n:min:max:default` number, `e:a|b:default` choice, `c:#default` colour, `b` yes/no, `pts` points, `strs` lines. A plugin that is not valid is refused whole. Plugins are code: install only ones you trust. Working examples: [plugins/geyser.js](plugins/geyser.js), and [plugins/drift.js](plugins/drift.js), which draws any shape as living points: `{"t":"drift","kind":"cherry","x":4,"z":-6,"size":6,"color":"#a06a60","tip":"#ff86b0"}`.
 
 ## Sound
 

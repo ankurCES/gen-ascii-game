@@ -4,7 +4,8 @@ import { rgb, build } from './geo.js';
 
 const PFRAG = `precision highp float;layout(location=0) out vec4 gA;layout(location=1) out vec4 gN;varying vec4 vK;varying vec3 vC;
 void main(){if(vK.w<=0.)discard;gA=vec4(vC,8.);gN=vec4(normalize(vK.xyz+.001),vK.w);}`;
-const pmat = (vert, uniforms) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: vert, fragmentShader: PFRAG, uniforms });
+/** A material for glowing points: set vC (colour), vK (normal, glow; glow 0 hides it), gl_Position and gl_PointSize. */
+export const pmat = (vert, uniforms) => new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, vertexShader: vert, fragmentShader: PFRAG, uniforms });
 
 const N = 5000;
 export class Sparks {

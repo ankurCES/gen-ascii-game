@@ -48,6 +48,7 @@
 {"t":"scatter","kind":"deadtree","n":22}
 {"t":"scatter","kind":"rock","n":26}
 {"t":"scatter","kind":"fern","n":120}
+{"t":"drift","kind":"house","x":21,"z":-8,"rot":200,"size":5,"color":"#6a7fb0","tip":"#ffb060","loose":0.8,"glow":2.6}
 {"t":"player","x":-36,"z":13.5}
 {"t":"beacon","x":-21,"z":7.5,"name":"Lantern of the Ferryman","color":"#ffb050","text":"He rowed the dead across for nothing and the living for a copper. Nobody else remembers his name. Now you do."}
 {"t":"beacon","x":9,"z":3,"name":"Lantern of Awai","color":"#ff9a48","text":"Forty-one houses. One well. A festival every ninth moon. The light knows all of it, and hands it back to you."}
@@ -158,6 +159,8 @@
 {"t":"scatter","kind":"reed","n":300}
 {"t":"scatter","kind":"mushroom","n":16}
 {"t":"scatter","kind":"grave","n":24}
+{"t":"drift","form":"willow","x":-20,"z":11,"size":6,"glow":1.6,"color":"#1f9a7a","tip":"#9fe8ff"}
+{"t":"drift","form":"meadow","x":0,"z":-7,"size":6,"color":"#1f7a6a","tip":"#b8ffd8","loose":0.6}
 {"t":"player","x":-36,"z":28}
 {"t":"beacon","x":-10,"z":16,"name":"Lantern of the Drowned Temple","color":"#58f0d0","text":"The monks rang the bell for everyone lost to the water. When the water came for the monks, there was nobody left to ring it."}
 {"t":"beacon","x":12,"z":-9,"name":"Lantern of Kaze","color":"#9fd0ff","text":"This one is yours. Ink, and a table, and your own hand pressing the seal. One night of truce, for an open gate. You believed him."}
@@ -239,6 +242,7 @@
 {"t":"scatter","kind":"deadtree","n":40}
 {"t":"scatter","kind":"boulder","n":22,"tint":"#4a4040"}
 {"t":"scatter","kind":"grave","n":40}
+{"t":"drift","kind":"cherry","x":1,"z":10,"size":6,"color":"#a06a60","tip":"#ff86b0","loose":1}
 {"t":"player","x":-28,"z":22}
 {"t":"beacon","x":-5,"z":4.5,"name":"The Last Lantern","color":"#fff0c8","text":"It has no name on it yet. It has been waiting to see what you do."}
 {"t":"spawn","as":"hound","x":-14,"z":13,"n":2}

@@ -2,7 +2,9 @@
 
 <img src="engine/studio/brand/mark.svg" width="140" alt="Astrid logo">
 
-# Astrid
+# 3D ASCII Game Generator
+
+<sub>Powered by Astrid</sub>
 
 **Describe a game. Play it a minute later.**
 
@@ -129,6 +131,8 @@ An 80-second film of a prompt becoming a game, then fourteen games in play. [Wat
 | `cold-meridian/` | the simulation, the globe and the intel screens |
 
 Light is physically based, with shadows, bounce light and volumetric fog, and is drawn in characters: small and dense where there is detail, large where it is calm. Character size adjusts by itself to hold 60 fps.
+
+Any shape can be a cloud of living points: the `drift` plugin draws a willow, a plume, a meadow or any prop as tens of thousands of glowing characters that gather out of the air, stream away on the wind and part around the player — all in the vertex shader.
 
 ## Contributing
 

@@ -11,8 +11,9 @@ import { Rules, FLAT, isRules } from '../core/rules.js';
 import { expr, actions } from '../core/lang.js';
 import * as W from '../vendor/walzer/index.js';
 import geyser from '../plugins/geyser.js';
+import drift, { cloud } from '../plugins/drift.js';
 const at = (p) => new URL(p, import.meta.url);
-extend(geyser); // plugins register their prefabs up front, so sample games using them validate
+extend(geyser); extend(drift); // plugins register their prefabs up front, so sample games using them validate
 
 for (const n of PREFAB_NAMES) { const p = PREFABS[n](rng(3)), g = build(p.parts); assert(g.attributes.position.array.every(Number.isFinite), n); }
 const files = [at('../../ghost-ronin/game.jsonl'), ...readdirSync(at('../studio/games/')).filter((f) => f.endsWith('.jsonl')).map((f) => at('../studio/games/' + f))];
@@ -39,8 +40,10 @@ for (const k in SONGS) for (const b of [false, true]) tune(compose(k, b), k); fo
 for (const f of files) for (const s of parseGame(readFileSync(f, 'utf8')).scenes) for (const m of s.items.filter((i) => i.t === 'music')) for (const b of [false, true]) tune(compose(m, b), s.name);
 for (const [f, L] of Object.entries(KINDS)) { for (const v of L) tune(compose(check({ t: 'music', [f]: v })), v); const e = schema().oneOf.find((x) => x.title === 'music').properties[f].enum; assert.deepEqual([...e].sort(), [...L].sort(), 'library and score agree on ' + f); }
 for (const m of [{ lead: '0*8*8*8*8' }, { lead: '0*64' }, { lead: '");alert(1)//' }, { lead: '[0 1' }, { chords: 'H9 X' }, { key: 'D:nonsense mode' }, { key: 'constructor' }]) assert.throws(() => W.compileProgram(compose({ mood: 'calm', ...m })), undefined, JSON.stringify(m));
-assert(systemPrompt().includes('- geyser:') && systemPrompt().includes('installed here: geyser.')); assert.equal(check({ t: 'geyser', height: 99 }).height, 14); const before = Object.keys(PREFABS).length;
-for (const p of [{}, { name: 'a', statements: { prop: { doc: 'x', apply() {} } } }, { name: 'b', prefabs: { fine: () => ({ parts: [] }) }, sounds: { boom: () => 1 } }]) assert.throws(() => extend(p)); assert.equal(Object.keys(PREFABS).length, before, 'a refused plugin changes nothing'); assert.equal(plugins.length, 1);
+assert(systemPrompt().includes('- geyser:') && systemPrompt().includes('installed here: geyser, drift.')); assert.equal(check({ t: 'geyser', height: 99 }).height, 14); const before = Object.keys(PREFABS).length;
+for (const p of [{}, { name: 'a', statements: { prop: { doc: 'x', apply() {} } } }, { name: 'b', prefabs: { fine: () => ({ parts: [] }) }, sounds: { boom: () => 1 } }]) assert.throws(() => extend(p)); assert.equal(Object.keys(PREFABS).length, before, 'a refused plugin changes nothing'); assert.equal(plugins.length, 2);
+for (const f of ['willow', 'plume', 'meadow']) { const c = cloud(f, null, 4800, 3); assert(c.P.every(Number.isFinite) && c.H.every((h) => h >= 0 && h <= 1) && c.top > .2 && c.top < 1.4, 'drift ' + f); }
+{ const a = cloud('willow', null, 900, 5), b = cloud('willow', null, 900, 5), c = cloud('willow', null, 900, 6); assert.deepEqual(a.P, b.P, 'drift cloud is deterministic for a seed'); assert.notDeepEqual(a.P, c.P, 'a different seed is a different cloud'); assert.doesNotThrow(() => cloud('nope', null, 300, 1), 'an unknown drift form falls back instead of throwing'); const pg = build(PREFABS.cherry(rng(1)).parts), pc = cloud('willow', pg, 2000, 3); assert(pc.P.every(Number.isFinite) && pc.H.every((h) => h >= 0 && h <= 1) && pc.C.every(Number.isFinite), 'drift from a prefab surface'); assert.equal(check({ t: 'drift', size: 999, form: 'nope' }).size, 16); assert.equal(check({ t: 'drift', form: 'nope' }).form, 'willow'); }
 // the factory: every kit's example parses clean, needs no mending, survives a round trip and passes its own play-test; the rule language cannot reach JavaScript
 for (const k in KITS) { assert(rulesPrompt(k).length > 9000, k); if (!KITS[k].example) continue; const g = parseGame(KITS[k].example); assert.deepEqual(g.errors, [], k); assert.deepEqual(mend(g), [], k); assert.deepEqual(mend(parseGame(serialise(g))), [], k); const t = trial(g); assert(t.ok, k + ': ' + t.problems); for (const m of g.scenes.flatMap((s) => s.items.filter((i) => i.t === 'music'))) tune(compose(m), k); }
 for (const f of files) { const g = parseGame(readFileSync(f, 'utf8')); if (isRules(g)) { const t = trial(g); assert(t.ok, f.pathname + ': ' + t.problems); } }

@@ -171,3 +171,13 @@ three.js scene → G-buffer (color+matid, normal+rough/glow, depth)  [SX×SY sam
   value, so the win condition never becomes true. `mend()` should rename or adopt such variables.
 - **Checker bugs to look for first**: statements that carry a `.kind` but are not props (sounds), prefabs that
   come from plugins (register plugins before validating sample content).
+
+## Living point clouds as glyphs (the `drift` trick)
+A scene can contain a shape that is not a mesh but 30–40k glowing point-sprite glyphs whose whole motion is in
+the vertex shader (zero CPU cost per frame): each point has `aH` (height 0..1), a colour and a hash. Height
+loosens the shape (`L = loose * smoothstep(.12, 1, aH)`); a per-point fraction `go = step(a, L*.75)` is "let go"
+— it drifts off on a wind vector with a flow noise field and restarts at home (`k = fract(t*rate + hash)`).
+An age uniform `uAge` gathers it out of scattered chaos on first approach (`born = smoothstep(...)`), and the
+camera focus pushes points radially aside within ~2 m so the player walks *through* it. One draw call, no LOD —
+just set `visible = near || age > 0`. Good for ghost lanterns, memories, cherry trees, anything the story
+wants to feel alive.
