@@ -34,7 +34,7 @@ float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}`;
 
 // Uniform objects shared by every surface material, so one write reaches them all.
 export const U = {
-  uTime: { value: 0 }, uWind: { value: 1 }, uFocus: { value: new THREE.Vector3() }, uCut: { value: 0 }, uPt: { value: 2 },
+  uTime: { value: 0 }, uWind: { value: 1 }, uFocus: { value: new THREE.Vector3() }, uCut: { value: 0 }, uPt: { value: 2 }, uMoss: { value: 1 },
   uRev: { value: Array.from({ length: NR }, () => new THREE.Vector4()) }, uCam: { value: new THREE.Vector3() }, uWet: { value: 0 }, uSh: { value: 0 },
 };
 
@@ -84,7 +84,7 @@ void main(){
 const FRAG = `
 precision highp float; precision highp int;
 layout(location=0) out vec4 gA; layout(location=1) out vec4 gN;
-uniform float uTime,uCut,uGlow,uFade,uWet,uSh; uniform vec3 uFocus,uCam,uTintC; uniform vec4 uFlashC;
+uniform float uTime,uCut,uMoss,uGlow,uFade,uWet,uSh; uniform vec3 uFocus,uCam,uTintC; uniform vec4 uFlashC;
 varying vec3 vW,vN,vC,vO; varying float vR; flat varying int vM;
 #ifdef SKIN
 varying vec2 vU; uniform vec4 uInk;
@@ -121,7 +121,7 @@ void main(){
     vec2 e=q-uFocus.xz;float l=length(e);g+=e/max(l,.1)*sin(l*5.-t*9.)*exp(-l*.55)*.16;
     n=normalize(vec3(g.x,1.,g.y));ro=.06;}
   else if(vM==3){float g=sin((p.x+p.z)*16.+vn(p*vec3(3.,.6,3.))*9.);c*=.72+.3*g*g*vn(p*3.)+.25*vn(p*vec3(9.,1.2,9.));h=g*.5;k=.05;ro=.62+.2*g;}
-  else if(vM==4){float f=fbm(p*1.7),cr=abs(vn(p*2.3)-.5);c*=.55+f*.8;c*=smoothstep(.0,.07,cr)*.5+.5;c=mix(c,vec3(.10,.17,.07)*1.6,smoothstep(.55,.75,vn(p*.9+9.))*max(n.y,0.)*.7);h=f*2.+smoothstep(0.,.07,cr);k=.1;ro=.78-.35*f;}
+  else if(vM==4){float f=fbm(p*1.7),cr=abs(vn(p*2.3)-.5);c*=.55+f*.8;c*=smoothstep(.0,.07,cr)*.5+.5;c=mix(c,vec3(.10,.17,.07)*1.6,smoothstep(.55,.75,vn(p*.9+9.))*max(n.y,0.)*.7*uMoss);h=f*2.+smoothstep(0.,.07,cr);k=.1;ro=.78-.35*f;}
   else if(vM==5){if(vn(vO*5.3)<.24)discard;float f=vn(p*1.6);c*=.6+f*.8;n=normalize(n+(h33(floor(vO*7.))-.5)*.5);ro=.55;}
   else if(vM==6){float f=fbm(p*2.6);c*=.55+f*.95;h=vn(p*6.)+f;k=.1;float st=smoothstep(.8,.86,vn(p*2.6));c=mix(c,vec3(luma(c))*1.6,st*.7);h+=st;}
   else if(vM==7){c*=.65+.5*vn(p*vec3(1.,14.,1.));n=normalize(n+(h33(floor(p*9.))-.5)*.1);ro=.2+.3*vn(p*vec3(2.,9.,2.));}

@@ -96,7 +96,7 @@ export function check(raw) {
 }
 
 // Models drop a closing brace or write {"scene":{...}} instead of {"t":"scene",...}. Both are unambiguous, so accept them.
-const loose = (s) => { let o, err; for (const t of ['', '}', '}}', ']}']) try { o = JSON.parse(s + t); break; } catch (e) { err ||= e; } if (!o) { // a prefab with one bad bracket still has good parts in it
+const loose = (s) => { let o, err; for (const t of ['', '}', '}}', ']}']) try { o = JSON.parse(s + t); break; } catch (e) { err ||= e; } if (!o) try { o = JSON.parse(s.replace(/([,{]\s*)([a-z_]\w*)":/gi, '$1"$2":')); } catch { /* not just a key that lost its quote */ } if (!o) { // a prefab with one bad bracket still has good parts in it
     const id = s.match(/"id"\s*:\s*"([^"]+)"/)?.[1], light = s.match(/"light"\s*:\s*"(#\w+)"/)?.[1], vec = (t) => { const n = (t.match(/-?\d+\.?\d*/g) || []).map(Number); return [0, 3, 6].filter((i) => n.length >= i + 3).map((i) => n.slice(i, i + 3)); }, parts = /"prefab"/.test(s) ? [...s.matchAll(/"(\w+)"\s*,\s*"(\w+)"\s*,\s*"(#\w+)"([^"]*)/g)].map((m) => [m[1], m[2], m[3], ...vec(m[4])]) : []; if (!id || parts.length < 2) throw err; return { t: 'prefab', id, parts, light };
   } const k = Object.keys(o); return o.t === undefined && k.length === 1 && Object.hasOwn(LIB, k[0]) && o[k[0]] && typeof o[k[0]] === 'object' ? { ...o[k[0]], t: k[0] } : o; };
 

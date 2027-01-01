@@ -1,0 +1,78 @@
+{"t":"game","title":"SPILLWAY SPRINT","tagline":"Outrun the mountain's broken water","premise":"A lantern courier races along a collapsing Roman aqueduct while a storm-swollen flood tears through the valley below, carrying the last warning bell to the lowland gate.","play":"rules","kit":"runner"}
+{"t":"actor","id":"courier","name":"NERA","body":"humanoid","main":"#d94f45","trim":"#f0c56a","accent":"#39d6c5","skin":"#b66d4b","glow":"#ffe8a3","head":"hood","outfit":"light","frame":"slim","weapon":"none","mount":false,"cape":true,"wisp":false,"script":false,"scale":1.05,"ai":"melee","hp":3,"speed":2.8,"dmg":9,"boss":false}
+{"t":"prefab","id":"courier_form","parts":[["capsule","cloth","#d94f45",[0,1.05,0],[0.62,1.15,0.42],[0,0,0]],["ball","skin","#b66d4b",[0,1.85,0.08],[0.48,0.48,0.48],[0,0,0]],["cone","cloth","#e65b4f",[0,2.12,-0.04],[0.8,0.62,0.72],[0,0,0]],["box","cloth","#39d6c5",[0,1.05,0.25],[0.7,0.12,0.08],[0,0,0]],["capsule","cloth","#253149",[-0.19,0.36,0],[0.2,0.72,0.22],[0,0,0]],["capsule","cloth","#253149",[0.19,0.36,0],[0.2,0.72,0.22],[0,0,0]],["box","metal","#f0c56a",[0.34,1.05,0.05],[0.12,0.5,0.12],[0,0,0]],["ball","glow","#ffe8a3",[0.38,1.35,0.12],[0.24,0.3,0.24],[0,0,0]]],"r":0.55,"light":"#ffd778","power":5}
+{"t":"prefab","id":"broken_block","parts":[["rock","stone","#8a8175",[0,0.35,0],[1.5,0.7,1.15],[0,7,7]],["rock","stone","#625b55",[0.48,0.26,0.08],[0.8,0.52,0.7],[0,-7,7]],["rock","stone","#a09683",[-0.4,0.22,-0.08],[0.7,0.45,0.65],[0,7,-5]]],"r":0.85,"power":5}
+{"t":"prefab","id":"fallen_arch","parts":[["box","stone","#716b68",[-1.3,1.35,0],[0.55,2.7,0.55],[0,0,-5]],["box","stone","#716b68",[1.3,1.35,0],[0.55,2.7,0.55],[0,0,5]],["rock","stone","#57524f",[0,2.65,0],[3.2,0.5,0.7],[0,0,3]],["rock","stone","#8a8175",[-0.75,2.78,0],[1.2,0.34,0.55],[0,0,0]],["rock","stone","#a09683",[0.72,2.84,0],[1.1,0.32,0.52],[0,0,0]],["box","glow","#7be8df",[0,2.42,0.38],[1.5,0.08,0.08],[0,0,0]]],"r":1.35,"power":5}
+{"t":"prefab","id":"warning_bell","parts":[["cone","metal","#e9bd55",[0,0.55,0],[0.95,0.8,0.95],[0,0,0]],["ball","metal","#ffd66d",[0,1.05,0],[0.7,0.7,0.7],[0,0,0]],["ball","glow","#fff0a3",[0,0.62,0.5],[0.22,0.22,0.16],[0,0,0]],["cyl","metal","#5b463b",[0,1.45,0],[0.12,0.65,0.12],[0,0,0]],["ball","metal","#8f6c4b",[0,1.8,0],[0.22,0.22,0.22],[0,0,0]],["ring","glow","#ffe18a",[0,0.15,0],[1.15,0.12,1.15],[0,0,0]]],"r":0.65,"light":"#ffc85a","power":8}
+{"t":"prefab","id":"signal_flare","parts":[["cyl","metal","#d8d2bf",[0,0.35,0],[0.28,0.7,0.28],[0,0,0]],["cone","glow","#ff765a",[0,0.85,0],[0.6,0.5,0.6],[0,0,0]],["ball","glow","#ffd07a",[0,1.15,0],[0.25,0.25,0.25],[0,0,0]],["ring","glow","#ff765a",[0,0.15,0],[0.85,0.08,0.85],[0,0,0]]],"r":0.45,"light":"#ff765a","power":7}
+{"t":"prefab","id":"flood_wall","parts":[["blob","glow","#48c8e8",[0,1.15,0],[3.8,2.3,1.1],[0,0,0]],["blob","glow","#91edf0",[-0.9,0.75,0.42],[1.4,1.3,0.7],[0,7,5]],["blob","glow","#267ca8",[0.9,0.65,0.35],[1.5,1.1,0.7],[0,-7,0]],["ball","glow","#c8ffff",[-1.1,2.25,0.45],[0.3,0.3,0.3],[0,0,0]],["ball","glow","#c8ffff",[0.7,2.4,0.4],[0.24,0.24,0.24],[0,0,0]],["box","glow","#6de4ee",[0,0.08,0],[4.2,0.16,1.3],[0,0,0]]],"r":1.8,"light":"#55d9f2","power":9}
+{"t":"control","move":"lanes","cam":"chase","speed":13,"jump":8.5,"gravity":24,"step":2.35,"lanes":4,"turns":false,"hint":"A/D switch lanes, Space jumps, S slides; reach the lowland gate before the flood catches you."}
+{"t":"var","id":"score","name":"Distance","start":0,"min":0,"max":99999,"show":"number","keep":true}
+{"t":"var","id":"seal","name":"Lowland Seals","start":0,"min":0,"max":3,"show":"number","keep":true}
+{"t":"thing","id":"player","look":"courier_form","scale":1,"r":0.5,"y":0,"solid":false,"hp":3,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["runner"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"rubble","name":"Broken masonry","look":"broken_block","scale":1,"r":0.8,"h":0.8,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"foe","keep":0,"rate":1.5,"dmg":1,"stay":false,"once":true,"life":0,"score":0,"tags":["obstacle"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"arch","name":"Fallen arch","look":"fallen_arch","scale":1,"r":1.25,"h":1.55,"y":1.15,"solid":false,"hp":0,"speed":0,"ai":"still","team":"foe","keep":0,"rate":1.5,"dmg":1,"stay":false,"once":true,"life":0,"score":0,"tags":["obstacle"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"pillar","name":"Toppled pillar","look":"broken_block","scale":1.85,"r":0.95,"h":3,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"foe","keep":0,"rate":1.5,"dmg":1,"stay":false,"once":true,"life":0,"score":0,"tags":["obstacle"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"bell","name":"Warning bell","look":"warning_bell","scale":1,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"add score 100; add seal 1; sfx pickup; fx burst player #ffe18a; remove self","stay":true,"once":false,"life":0,"score":100,"tags":["pickup","goal"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"flare","name":"Signal flare","look":"signal_flare","scale":1,"r":0.45,"h":1.3,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"add score 25; sfx kindle; fx burst player #ff765a; remove self","stay":true,"once":false,"life":0,"score":25,"tags":["pickup"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"flood","name":"Flood wall","look":"flood_wall","scale":1,"r":1.8,"h":3.2,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"foe","keep":0,"rate":1.5,"dmg":1,"stay":false,"once":true,"life":0,"score":0,"tags":["obstacle","water"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"ability","key":"use","name":"Ring warning","do":"sfx bell; set score score + seal * 50","cool":2,"hold":false,"cost":0}
+{"t":"rule","on":"start","do":"set speed 13; set hp 3","once":false}
+{"t":"rule","on":"every .45","do":"add score speed * .45","once":false}
+{"t":"rule","on":"every 1.05","if":"time > 15","do":"spawn rubble at ahead","once":false}
+{"t":"rule","on":"every 1.7","if":"time > 25","do":"spawn arch at ahead","once":false}
+{"t":"rule","on":"every 2.1","if":"time > 38","do":"spawn pillar at ahead","once":false}
+{"t":"rule","on":"every 2.4","do":"spawn flare at ahead","once":false}
+{"t":"rule","on":"every 2.8","if":"time > 52","do":"spawn flood at ahead","once":false}
+{"t":"rule","on":"every 8","if":"speed < 31","do":"add speed .7; sfx whistle","once":false}
+{"t":"rule","on":"when hp <= 0","do":"lose The flood swallowed the messenger before the warning reached the gate.","once":false}
+{"t":"rule","on":"when seal >= 3","do":"win The lowland bell carries across the valley, and the gates begin to close.","once":false}
+{"t":"scene","id":"upper_aqueduct","name":"THE UPPER AQUEDUCT","subtitle":"Before the first collapse","size":128,"biome":"forest","time":"storm","weather":"rain","hills":5,"fog":0.58,"tint":"#73859a","sky":"#182638","sun":"#8ba7c7","sunDir":{},"sunSize":0.008,"grass":0.25,"mood":"tense","reveal":36,"wet":0.9,"clouds":0.9,"seed":41}
+{"t":"music","key":"D:phrygian","bpm":132,"chords":"Dm Dm Ebm F Dm Dm Ebm Ebm","lead":"<[0 1 ~ 0 6 ~ 0 4] [3 ~ 2 1 ~ 0 ~ 6] [0 1 ~ 0 6 ~ 0 4] [5 ~ 4 3 ~ 1 ~ 0]>","voice":"pluck","pad":"breath","bass":"drive","drums":"taiko","echo":0.42}
+{"t":"path","pts":[[0,48],[38,40],[52,0],[38,-40],[0,-48],[-40,-38],[-52,0],[-38,40]],"w":9,"color":"#77756f"}
+{"t":"array","kind":"pillar","layout":"row","x":-8,"z":0,"n":18,"m":3,"gap":7,"r":10,"rot":90,"sweep":180,"face":"along","scale":1.2,"tint":"#6f6c68","jitter":0.25}
+{"t":"scatter","kind":"rock","n":34,"x":0,"z":0,"r":48,"scale":1.5,"tint":"#6e706f"}
+{"t":"scatter","kind":"pine","n":24,"x":0,"z":0,"r":55,"scale":1.4,"tint":"#29473f"}
+{"t":"scatter","kind":"deadtree","n":16,"x":0,"z":0,"r":52,"scale":1.2,"tint":"#47433e"}
+{"t":"light","x":0,"z":44,"y":5,"color":"#ffd778","power":14,"r":18,"flicker":0.15}
+{"t":"light","x":38,"z":-8,"y":5,"color":"#59d9ee","power":11,"r":16,"flicker":0.1}
+{"t":"sound","kind":"rain","x":0,"z":0,"r":45,"vol":0.55}
+{"t":"sound","kind":"water","x":0,"z":42,"r":30,"vol":0.5}
+{"t":"player","x":0,"z":43}
+{"t":"put","as":"bell","x":0,"z":0,"n":3,"layout":"row","m":1,"gap":30,"r":0,"rot":0,"road":1}
+{"t":"put","as":"flare","x":0,"z":0,"n":8,"layout":"row","m":1,"gap":18,"r":0,"rot":0,"road":1}
+{"t":"scene","id":"broken_span","name":"THE BROKEN SPAN","subtitle":"Every leap costs a heartbeat","size":130,"biome":"forest","time":"night","weather":"rain","hills":6,"fog":0.7,"tint":"#667b91","sky":"#101827","sun":"#7190ae","sunDir":{},"sunSize":0.006,"grass":0.18,"mood":"battle","reveal":30,"wet":1,"clouds":1,"seed":82}
+{"t":"music","key":"F:minor","bpm":142,"chords":"Fm Ab Db C Fm Gm Db Ab","lead":"<[0 0 3 2 ~ 1 0] [6 ~ 5 3 2 ~ 1 0] [0 0 3 5 ~ 6 5] [4 ~ 3 2 1 ~ 0 0]>","voice":"brass","pad":"strings","bass":"drive","drums":"march","echo":0.5}
+{"t":"path","pts":[[0,50],[40,38],[50,0],[36,-42],[0,-50],[-42,-38],[-50,0],[-38,40]],"w":9,"color":"#686660"}
+{"t":"array","kind":"ruin","layout":"row","x":-9,"z":0,"n":20,"m":3,"gap":6.5,"r":10,"rot":90,"sweep":180,"face":"along","scale":1.35,"tint":"#5d5b58","jitter":0.55}
+{"t":"scatter","kind":"rock","n":48,"x":0,"z":0,"r":55,"scale":1.8,"tint":"#585d60"}
+{"t":"light","x":42,"z":12,"y":6,"color":"#55e2f0","power":15,"r":19,"flicker":0.18}
+{"t":"light","x":-38,"z":-28,"y":5,"color":"#ff7b61","power":13,"r":17,"flicker":0.25}
+{"t":"sound","kind":"wind","x":0,"z":0,"r":50,"vol":0.65}
+{"t":"sound","kind":"rain","x":0,"z":0,"r":42,"vol":0.7}
+{"t":"player","x":0,"z":45}
+{"t":"put","as":"bell","x":0,"z":0,"n":3,"layout":"row","m":1,"gap":30,"r":0,"rot":0,"road":1}
+{"t":"put","as":"flare","x":0,"z":0,"n":8,"layout":"row","m":1,"gap":18,"r":0,"rot":0,"road":1}
+{"t":"scene","id":"gate_road","name":"THE GATE ROAD","subtitle":"The flood at your heels","size":130,"biome":"city","time":"midnight","weather":"rain","hills":2,"fog":0.62,"tint":"#70859a","sky":"#0c1420","sun":"#7892aa","sunDir":{},"sunSize":0.005,"grass":0.05,"mood":"dread","reveal":32,"wet":1,"clouds":0.95,"seed":117}
+{"t":"music","key":"A:harmonic minor","bpm":150,"chords":"Am Am G F Am E Am D E","lead":"<[0 1 2 4 3 2 1 0] [7 ~ 6 5 4 ~ 3 2] [0 2 4 5 4 3 2 1] [0 4 3 2 1 ~ 0 0]>","voice":"choir","pad":"neon","bass":"drive","drums":"electro","echo":0.58}
+{"t":"path","pts":[[0,52],[42,40],[54,0],[40,-44],[0,-52],[-44,-40],[-54,0],[-40,42]],"w":9,"color":"#575b61"}
+{"t":"array","kind":"streetlamp","layout":"row","x":-8,"z":0,"n":17,"m":3,"gap":8,"r":10,"rot":90,"sweep":180,"face":"along","scale":1.1,"tint":"#7b8d9a","jitter":0}
+{"t":"array","kind":"building","layout":"row","x":13,"z":0,"n":14,"m":3,"gap":9,"r":10,"rot":90,"sweep":180,"face":"along","scale":1.5,"tint":"#384553","jitter":0}
+{"t":"scatter","kind":"barrel","n":22,"x":0,"z":0,"r":50,"scale":1.2,"tint":"#5d493a"}
+{"t":"light","x":45,"z":18,"y":5,"color":"#ff6d61","power":15,"r":18,"flicker":0.2}
+{"t":"light","x":-43,"z":-18,"y":5,"color":"#59e1ee","power":15,"r":18,"flicker":0.12}
+{"t":"sound","kind":"water","x":0,"z":48,"r":34,"vol":0.75}
+{"t":"sound","kind":"hum","x":0,"z":0,"r":55,"vol":0.3}
+{"t":"player","x":0,"z":47}
+{"t":"put","as":"bell","x":0,"z":0,"n":3,"layout":"row","m":1,"gap":30,"r":0,"rot":0,"road":1}
+{"t":"put","as":"flare","x":0,"z":0,"n":8,"layout":"row","m":1,"gap":18,"r":0,"rot":0,"road":1}
+{"t":"rule","on":"every 1.05","if":"time > 15","do":"spawn rubble at ahead","once":false}
+{"t":"rule","on":"every 1.45","if":"time > 25","do":"spawn arch at ahead","once":false}
+{"t":"rule","on":"every 1.8","if":"time > 38","do":"spawn pillar at ahead","once":false}
+{"t":"rule","on":"every 2.4","do":"spawn flare at ahead","once":false}
+{"t":"rule","on":"every 1.9","if":"time > 52","do":"spawn flood at ahead","once":false}
+{"t":"rule","on":"every 8","if":"speed < 31","do":"add speed .7; sfx whistle","once":false}
+{"t":"rule","on":"when hp <= 0","do":"lose The flood swallowed the messenger before the warning reached the gate.","once":false}
+{"t":"rule","on":"when seal >= 3","do":"win The lowland bell carries across the valley, and the gates begin to close.","once":false}
+{"t":"ending","title":"UNDER THE SPILLWAY","if":{"hp":0},"text":"The aqueduct gives one final shudder. Nera's lantern vanishes beneath the brown water, but the final bell echo keeps racing down the valley."}
+{"t":"ending","title":"THE VALLEY ANSWERS","if":{},"text":"Nera reaches the lowland gate as the warning bell rings three times. Doors slam along the river and the flood becomes a roar in empty streets."}

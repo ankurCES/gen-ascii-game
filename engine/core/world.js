@@ -37,7 +37,7 @@ export class World {
     if (scene.clouds !== undefined) env.clouds = scene.clouds; if (scene.sunDir?.length === 3) env.sunDir = scene.sunDir; if (scene.biome === 'cave') { env.stars = 0; env.clouds = 0; env.sun = env.sun.map((v) => v * .15); env.sunSize = 0; } env.ridge = { cave: 0, city: .4, moon: .5, beach: .35, snow: 1.3, volcanic: 1.3 }[scene.biome] ?? 1;
     Object.assign(engine.env, env); engine.lights = this.lights;
     this.reveals = []; U.uRev.value.forEach((v) => v.set(0, 0, 0, 0));
-    U.uWet.value = scene.wet ?? (/rain|storm/.test(scene.weather + scene.time) ? .9 : scene.biome === 'marsh' || scene.biome === 'city' ? .55 : 0); // puddles and sheen
+    U.uMoss.value = scene.calm ? .12 : 1; U.uWet.value = scene.wet ?? (/rain|storm/.test(scene.weather + scene.time) ? .9 : scene.biome === 'marsh' || scene.biome === 'city' ? .55 : 0); // puddles and sheen
     this.ground(); if (scene.weather && scene.weather !== 'none') { this.weather = new Weather(scene.weather); if (scene.calm !== undefined) { const g = this.weather.obj.geometry; if (g.instanceCount > 9 && Number.isFinite(g.instanceCount)) g.instanceCount = g.instanceCount * .4 | 0; else if (g.attributes.position) g.setDrawRange(0, g.attributes.position.count * .4 | 0); } this.root.add(this.weather.obj); }
   }
   // ---- terrain
@@ -46,7 +46,7 @@ export class World {
     for (const m of this.mounds) { const d = (Math.hypot(x - m.x, z - m.z) + (this.N(x * .16 + m.x, z * .16) - .5) * m.r * .35) / m.r; if (d < 1) h += m.h * (1 - sm(m.flat || 0, 1, d)); }
     let p = 1e9, w = 0; for (const q of this.paths) { const d = segDist(q.pts, x, z) - q.w / 2; if (d < p) { p = d; w = q.w; } } h = lerp(h * (this.mounds.length ? .45 : .18) + .1, h, sm(0, 5, p));
     const r = Math.max(Math.abs(x), Math.abs(z)) / H; h += sm(.93, 1.5, r) * (4 + this.N(x * .1, z * .1) * 7) * (s.biome === 'beach' || s.biome === 'city' ? .25 : 1);
-    for (const q of this.waters) { const d = q.r ? Math.hypot(x - q.x, z - q.z) - q.r : segDist(q.pts, x, z) - q.w / 2; h = lerp(Math.min(h, -1.7), h, sm(-2.2, 1.6, d + (this.N(x * .4, z * .4) - .5) * 1.5)); }
+    for (const q of this.waters) { let d = q.r ? Math.hypot(x - q.x, z - q.z) - q.r : segDist(q.pts, x, z) - q.w / 2; if (this.land) d = Math.max(d, this.land.r - Math.hypot(x - this.land.x, z - this.land.z)); h = lerp(Math.min(h, -1.7), h, sm(-2.2, 1.6, d + (this.N(x * .4, z * .4) - .5) * 1.5)); }
     return [h, p];
   }
   ground() {

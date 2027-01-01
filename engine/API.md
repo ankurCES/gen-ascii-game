@@ -12,6 +12,8 @@ a.on('kill', ({ name, boss }) => console.log(name));
 
 `game` is a saved id, JSON Lines text, or a parsed game. Other options: `plugins`, `level` (0 = title screen), `cell` (character size), `id` (save slot), `onExit`, `app` (share one canvas and loop: call `a.play.tick(dt, real)` yourself).
 
+To film a game frame by frame, call `app.stopLoop()`, then for each picture `app.in.poll(); app.step(1 / 60); app.in.end()`. The game moves by exactly that much, however long the picture takes to draw.
+
 | On the result | Does |
 | --- | --- |
 | `on(event, fn)` | listens; returns a function that stops listening |

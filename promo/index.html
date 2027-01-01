@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrid: the film</title><link rel="icon" href="/engine/studio/brand/mark-small.svg" type="image/svg+xml">
+<style>
+:root{--ink:#dfe8ea;--dim:#8ba0a6;--hot:#d8b56a;color-scheme:dark}*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#020405;color:var(--ink);font:15px/1.5 Menlo,Consolas,"DejaVu Sans Mono",monospace;overflow:hidden}
+canvas{position:fixed;inset:0;margin:auto;width:min(100vw,177.78vh);height:min(56.25vw,100vh);display:block}
+#go{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;text-align:center;padding:24px;background:#020405e0}#go img{width:132px;height:132px;margin:-20px}
+button{font:inherit;font-weight:700;color:#1a0f00;background:var(--hot);border:1px solid var(--hot);padding:12px 22px;cursor:pointer}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+p{margin:0;color:var(--dim);font-size:13px;max-width:46ch}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c" role="img" aria-label="A film: a sentence typed into Astrid becomes a playable game, followed by gameplay from fourteen games."></canvas>
+<div id="go"><img src="/engine/studio/brand/mark.svg" alt="Astrid"><button id="play" disabled>Loading the recordings</button><p>80 seconds, with sound. Space pauses, the arrow keys skip, F is full screen.</p></div>
+<script type="module" src="film.js"></script>
+</body>
+</html>

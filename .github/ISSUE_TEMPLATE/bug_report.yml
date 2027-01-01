@@ -1,0 +1,38 @@
+name: Something is broken
+description: The engine, the studio or a game does not do what it should
+labels: [bug]
+body:
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options: [Studio or generator, A generated game, Ghost Ronin, Cold Meridian, Renderer or frame rate, Sound, Server or API, The film page]
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what you expected
+      description: A screenshot helps a lot.
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen
+      placeholder: "1. Open...\n2. Press..."
+    validations: { required: true }
+  - type: textarea
+    id: game
+    attributes:
+      label: The prompt or the .jsonl file, if it is a generated game
+      description: Remove any API keys first.
+  - type: input
+    id: machine
+    attributes:
+      label: Browser, system and graphics card
+      placeholder: Chrome 140, macOS, Apple M4
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes:
+      label: Errors from the browser console or the server
+      render: text

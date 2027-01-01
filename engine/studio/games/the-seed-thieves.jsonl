@@ -1,0 +1,75 @@
+{"t":"game","title":"SEEDFALL","tagline":"A garden of guards, and one moonlit way out","premise":"Smuggle four stolen seed vaults from the fortress of Bellweather to the waiting farmers before the wardens lock the gates.","play":"rules","kit":"stealth"}
+{"t":"actor","id":"runner","name":"MARA","body":"humanoid","main":"#24483d","trim":"#182b29","accent":"#d8b25a","skin":"#c98262","glow":"#7fd8e8","head":"wrap","outfit":"coat","frame":"slim","weapon":"none","mount":false,"cape":false,"wisp":false,"script":false,"scale":0.95,"ai":"npc","hp":40,"speed":4.5,"dmg":0,"boss":false}
+{"t":"actor","id":"warden","name":"WARDEN","body":"humanoid","main":"#3a3547","trim":"#20202b","accent":"#d7a34d","skin":"#b9785d","glow":"#ffd47a","head":"cap","outfit":"coat","frame":"average","weapon":"lantern","mount":false,"cape":false,"wisp":false,"script":false,"scale":1.05,"ai":"ranged","hp":40,"speed":2,"dmg":12,"boss":false}
+{"t":"actor","id":"farmer","name":"FARMER","body":"humanoid","main":"#587044","trim":"#303827","accent":"#c4a85c","skin":"#d8b594","glow":"#a8d85c","head":"bare","outfit":"coat","frame":"average","weapon":"none","mount":false,"cape":false,"wisp":false,"script":false,"scale":1,"ai":"npc","hp":40,"speed":2,"dmg":0,"boss":false}
+{"t":"prefab","id":"lantern_post","parts":[["cyl","metal","#25252d",[0,0.45,0],[0.18,0.9,0.18],[0,0,0]],["cyl","wood","#60452f",[0,1.2,0],[0.12,1.2,0.12],[0,0,0]],["box","metal","#202028",[0,1.95,0],[0.52,0.12,0.52],[0,0,0]],["ball","glow","#ffd46a",[0,1.72,0],[0.42,0.58,0.42],[0,0,0]],["cyl","metal","#25252d",[0,2.35,0],[0.58,0.12,0.58],[0,0,0]],["cone","metal","#30303a",[0,2.58,0],[0.75,0.35,0.75],[0,0,0]]],"r":0.6,"light":"#ffbd5a","power":5}
+{"t":"prefab","id":"seed_vault","parts":[["box","wood","#5d3f2b",[0,0.38,0],[0.85,0.75,0.85],[0,0,0]],["box","metal","#c6a85b",[0,0.82,0],[0.92,0.12,0.92],[0,0,0]],["ball","glow","#b6ef6a",[0,0.42,0],[0.42,0.42,0.42],[0,0,0]],["cyl","metal","#d7c477",[0,1.02,0],[0.24,0.25,0.24],[0,0,0]],["box","wood","#765338",[0,0.38,0.45],[0.5,0.45,0.08],[0,0,0]],["box","wood","#765338",[0,0.38,-0.45],[0.5,0.45,0.08],[0,0,0]]],"r":0.8,"light":"#a8ef58","power":5}
+{"t":"prefab","id":"bellflower","parts":[["cyl","leaf","#315d45",[0,0.65,0],[0.12,1.3,0.12],[0,0,0]],["ball","glow","#8ca8ff",[0,1.45,0],[0.34,0.34,0.34],[0,0,0]],["ball","glow","#b8c8ff",[0.25,1.62,0],[0.2,0.2,0.2],[0,0,0]],["ball","glow","#d0d8ff",[-0.25,1.62,0],[0.2,0.2,0.2],[0,0,0]],["cyl","leaf","#264b39",[0.2,0.85,0],[0.08,0.7,0.08],[0,0,0]],["cyl","leaf","#264b39",[-0.2,0.85,0],[0.08,0.7,0.08],[0,0,0]]],"r":0.45,"light":"#819cff","power":3}
+{"t":"prefab","id":"watchtower","parts":[["box","stone","#39444b",[0,2.4,0],[2.8,4.8,2.8],[0,0,0]],["box","stone","#4b565b",[0,4.9,0],[3.4,0.3,3.4],[0,0,0]],["box","stone","#303a40",[0,5.9,0],[0.45,2,0.45],[0,0,0]],["box","stone","#303a40",[1.35,5.9,0],[0.45,2,0.45],[0,0,0]],["box","stone","#303a40",[-1.35,5.9,0],[0.45,2,0.45],[0,0,0]],["box","stone","#303a40",[0,5.9,1.35],[2.6,2,0.35],[0,0,0]],["box","stone","#303a40",[0,5.9,-1.35],[2.6,2,0.35],[0,0,0]],["cone","tile","#26343a",[0,7.2,0],[4.1,1.8,4.1],[0,0,0]]],"r":2.2,"light":"#7c9cff","power":3}
+{"t":"prefab","id":"exit_gate","parts":[["box","stone","#596269",[-1.7,1.5,0],[0.5,3,0.7],[0,0,0]],["box","stone","#596269",[1.7,1.5,0],[0.5,3,0.7],[0,0,0]],["box","stone","#596269",[0,3.1,0],[3.9,0.6,0.7],[0,0,0]],["box","metal","#8f6a42",[-0.75,1.35,0],[1.2,2.5,0.25],[0,0,0]],["box","metal","#8f6a42",[0.75,1.35,0],[1.2,2.5,0.25],[0,0,0]],["ball","glow","#8bff8e",[0,1.4,0.25],[0.3,0.3,0.3],[0,0,0]]],"r":2.1,"light":"#75ff82","power":7}
+{"t":"prefab","id":"farmer_cart","parts":[["box","wood","#65452c",[0,0.9,0],[2.4,0.5,1.5],[0,0,0]],["box","wood","#745035",[-0.7,1.25,0],[0.6,0.35,1.3],[0,0,0]],["box","wood","#745035",[0.7,1.25,0],[0.6,0.35,1.3],[0,0,0]],["cyl","wood","#3d3025",[-0.8,0.55,0.8],[0.65,0.25,0.65],[0,0,0]],["cyl","wood","#3d3025",[0.8,0.55,0.8],[0.65,0.25,0.65],[0,0,0]],["cyl","wood","#3d3025",[-0.8,0.55,-0.8],[0.65,0.25,0.65],[0,0,0]],["cyl","wood","#3d3025",[0.8,0.55,-0.8],[0.65,0.25,0.65],[0,0,0]]],"r":1.8,"light":"#b9e95c","power":2}
+{"t":"control","move":"walk","cam":"iso","speed":4.5,"turns":false,"hint":"WASD moves, E steals, F throws a bell, Q smokes the nearest warden, and Shift sprints."}
+{"t":"var","id":"seeds","name":"Seed vaults recovered","start":0,"max":4,"show":"bar","color":"#b8ef62","keep":true}
+{"t":"var","id":"alarms","name":"Alarm","start":0,"max":3,"show":"bar","color":"#ff6250","keep":false}
+{"t":"var","id":"bells","name":"Bell decoys","start":2,"max":2,"show":"number","color":"#8db9ff","keep":true}
+{"t":"var","id":"smokes","name":"Smoke charges","start":2,"max":2,"show":"number","color":"#c9d6e2","keep":true}
+{"t":"var","id":"gate_open","name":"Gate released","start":0,"max":1,"show":"hidden","keep":true}
+{"t":"var","id":"delivered","name":"Vaults delivered","start":0,"max":4,"show":"bar","color":"#b8ef62","keep":false}
+{"t":"thing","id":"player","name":"Mara","look":"runner","scale":1,"y":0,"solid":false,"hp":40,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"warden","name":"Lantern warden","look":"warden","scale":1,"y":0,"solid":false,"hp":1,"speed":2,"ai":"guard","team":"foe","sight":9,"range":9,"keep":0,"rate":1.5,"dmg":12,"stay":false,"once":false,"life":0,"score":0,"tags":["enemy"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"vault","name":"Seed vault","look":"seed_vault","scale":1,"r":0.8,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["pickup"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"exit","name":"Moon gate","look":"exit_gate","scale":1,"r":2,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"stay":true,"once":false,"life":0,"score":0,"tags":["exit"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"decoy","name":"Bell decoy","look":"bellflower","scale":1,"r":0.4,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":8,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"wall","name":"Fortress wall","look":"block","color":"#3b4549","scale":1,"h":3,"y":0,"solid":true,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"cover","name":"Glasshouse hedge","look":"ball","color":"#294b3b","scale":1,"h":1.8,"y":0,"solid":true,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"lamp_post","name":"Lantern post","look":"lantern_post","scale":1,"r":0.6,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["scenery"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"bell_bloom","name":"Bellflower","look":"bellflower","scale":1,"r":0.45,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["scenery"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"tower","name":"Watchtower","look":"watchtower","scale":1,"r":2.2,"y":0,"solid":true,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["scenery"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"cart","name":"Farmer cart","look":"farmer_cart","scale":1,"r":1.8,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["scenery"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"ability","key":"fire","name":"Throw bell","do":"spawn decoy at ahead; add bells -1; sfx tele; fx burst #9cc0ff","cool":3,"hold":false,"cost":1,"pay":"bells"}
+{"t":"ability","key":"alt","name":"Smoke veil","do":"freeze nearest:enemy 4; add smokes -1; fx burst #c7d2da; sfx dodge","cool":8,"hold":false,"cost":1,"pay":"smokes"}
+{"t":"ability","key":"dash","name":"Sprint","do":"boost player 1.2; sfx dodge","cool":5,"hold":true,"cost":0}
+{"t":"rule","on":"use vault","do":"remove self; add seeds 1; set gate_open 1; sfx pickup; banner Seed vault recovered; banner The moon gate is open.","once":false}
+{"t":"rule","on":"spot enemy","do":"add alarms 1; sfx klaxon; banner A lantern found you!","once":false}
+{"t":"rule","on":"when alarms >= 3","do":"lose The wardens close every gate around you.","once":false}
+{"t":"rule","on":"when seeds == 4","do":"banner Return to the moon gate with all four vaults.","once":false}
+{"t":"scene","id":"bellweather","name":"BELLWEATHER FORTRESS","subtitle":"The forbidden glasshouses","size":58,"biome":"castle","time":"midnight","weather":"rain","hills":0,"fog":0.35,"tint":"#71809a","sky":"#0b1020","sun":"#dbe8ff","sunDir":[0.35,0.8,-0.4],"sunSize":0.009,"grass":0.2,"mood":"mystery","reveal":24,"wet":0.75,"clouds":0.7,"seed":19}
+{"t":"music","key":"D:hirajoshi","bpm":68,"chords":"Dm9 Bbmaj7 F6 Gm7","lead":"<[0 ~ 2 ~ 1 ~ 4 ~] [3 ~ ~ 2 ~ ~ ~]>","voice":"piano","pad":"breath","bass":"pulse","drums":"heart","echo":0.4}
+{"t":"map","rows":["#######################","#P....#....#....v....#","#.....#....#.........#","#..H..#....#.........#","#.....#....#.........#","###.###.##.###.#######","#.....#.... .........#","#.....#.... .........#","#.....#....#....H....#","#.....#.... .........#","#.......... .........#","#..H....... .........#","#.......... .........#","#.....#....#.........#","#.....#....#.........#","#.....#....#.........#","#.....#....#.........#","#.....#....#.........#","#.....#....#.........#","#.....#....#.........#","#######################"],"key":{"#":"wall","H":"cover","v":"vault","X":"exit","P":"player"},"cell":2,"x":0,"z":0}
+{"t":"player","x":-20,"z":-18}
+{"t":"put","as":"warden","x":-10,"z":-12,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0,"pts":[[-10,-12],[-10,4],[-2,4],[-2,-12]]}
+{"t":"put","as":"warden","x":8,"z":-12,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0,"pts":[[8,-12],[8,4],[14,4],[14,-12]]}
+{"t":"put","as":"warden","x":-8,"z":10,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0,"pts":[[-8,10],[-8,16],[2,16],[2,10]]}
+{"t":"put","as":"warden","x":10,"z":10,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0,"pts":[[10,10],[10,16],[16,16],[16,10]]}
+{"t":"put","as":"vault","x":10,"z":-14,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"vault","x":8,"z":-6,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"vault","x":-8,"z":-6,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"vault","x":8,"z":6,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"vault","x":-8,"z":6,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"exit","x":18,"z":18,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"lamp_post","x":-12,"z":-8,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"lamp_post","x":4,"z":-8,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"lamp_post","x":12,"z":4,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"lamp_post","x":-4,"z":12,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"bell_bloom","x":-14,"z":-14,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"bell_bloom","x":6,"z":10,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"bell_bloom","x":14,"z":14,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"tower","x":-16,"z":8,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"light","x":-12,"z":-8,"y":4,"color":"#ffb95e","power":8,"r":11,"flicker":0.25}
+{"t":"light","x":4,"z":-8,"y":4,"color":"#ff9e61","power":7,"r":10,"flicker":0.2}
+{"t":"light","x":12,"z":4,"y":4,"color":"#ffc477","power":7,"r":10,"flicker":0.2}
+{"t":"light","x":-4,"z":12,"y":4,"color":"#ffad68","power":7,"r":10,"flicker":0.2}
+{"t":"light","x":0,"z":0,"y":8,"color":"#668cff","power":5,"r":12,"flicker":0}
+{"t":"light","x":18,"z":18,"y":4,"color":"#75ff8a","power":9,"r":10,"flicker":0}
+{"t":"sound","kind":"rain","x":0,"z":0,"r":35,"vol":0.5}
+{"t":"rule","on":"touch exit player","if":"seeds == 4","do":"win The moon gate carries you beyond the bell walls.","once":false}
+{"t":"scene","id":"farmroad","name":"THE FARMERS' ROAD","subtitle":"Beyond the bell walls","size":50,"biome":"meadow","time":"dawn","weather":"none","hills":1.2,"fog":0.2,"tint":"#e0b98a","sky":"#302c49","sun":"#ffd18a","sunDir":[-0.4,0.5,0.6],"sunSize":0.012,"grass":0.75,"mood":"wonder","reveal":30,"wet":0.45,"clouds":0.35,"seed":31}
+{"t":"music","key":"G:major pentatonic","bpm":78,"chords":"G6 Em C6 D6","lead":"<[0 2 4 2 3 ~ 2 ~] [4 3 2 0 ~ 1 ~ ~]>","voice":"kalimba","pad":"warm","bass":"drone","drums":"none","echo":0.2}
+{"t":"path","pts":[[-18,14],[18,14]],"w":5,"color":"#6a5a45"}
+{"t":"player","x":-18,"z":14}
+{"t":"put","as":"cart","x":18,"z":14,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"light","x":18,"z":14,"y":5,"color":"#ffcf82","power":8,"r":14,"flicker":0}
+{"t":"sound","kind":"wind","x":0,"z":8,"r":24,"vol":0.35}
+{"t":"rule","on":"touch cart player","if":"seeds == 4","do":"add delivered 4; win The farmers receive four vaults beneath the morning sky.","once":false}
+{"t":"ending","title":"THE FIRST HARVEST","if":{"minimum":4},"text":"By first light, four vaults are hidden beneath the farmers' wagon. The green shoots will answer a hunger older than the fortress."}
+{"t":"ending","title":"THE LOCKED GARDEN","if":{},"text":"The wardens find the empty niches, but the seeds are gone. Somewhere beyond the walls, a farmer decides to keep looking."}

@@ -1,0 +1,93 @@
+{"t":"game","title":"GLASSFALL CIRCUIT","tagline":"Three laps before the canyon disappears","premise":"Race magnetic hovercraft through a canyon of frozen waterfalls beneath a green aurora. Rivals sabotage the ice, and every lap leaves the circuit more fragile.","play":"rules","kit":"racer"}
+{"t":"actor","id":"navigator","name":"Mara Venn","body":"humanoid","main":"#ffb347","trim":"#26364a","accent":"#62f5b0","skin":"#d9987a","glow":"#62f5b0","head":"hood","outfit":"light","frame":"slim","hair":"#202638","weapon":"none","mount":false,"cape":false,"wisp":false,"script":false,"scale":1,"ai":"npc","hp":80,"speed":3,"dmg":0,"boss":false}
+{"t":"actor","id":"rival_actor","name":"Rival Pilots","body":"humanoid","main":"#58c8ff","trim":"#202638","accent":"#ff4f9a","skin":"#b67a68","glow":"#ff4f9a","head":"visor","outfit":"suit","frame":"average","hair":"#202638","weapon":"none","mount":false,"cape":false,"wisp":false,"script":false,"scale":1,"ai":"npc","hp":70,"speed":3,"dmg":0,"boss":false}
+{"t":"prefab","id":"hovercraft","parts":[["capsule","glow","#62f5b0",[0,0.55,0],[1.8,0.7,2.8],[0,0,0]],["capsule","glow","#1d6f9c",[0,0.25,0],[1.3,0.35,2.2],[0,0,0]],["cyl","metal","#d8f3ff",[0,0.95,0.55],[1.1,0.3,1.1],[0,0,0]],["box","glow","#ffffff",[0,0.65,1.42],[0.8,0.16,0.18],[0,0,0]],["box","metal","#172b43",[-0.75,0.45,0],[0.25,0.3,1.8],[0,0,0]],["box","metal","#172b43",[0.75,0.45,0],[0.25,0.3,1.8],[0,0,0]],["ring","glow","#62f5b0",[0,0.08,0],[2.2,0.12,2.6],[0,0,0]]],"r":1.2,"light":"#62f5b0","power":7}
+{"t":"prefab","id":"frost_hovercraft","parts":[["capsule","glow","#8ad9ff",[0,0.55,0],[1.8,0.7,2.8],[0,0,0]],["capsule","glow","#304b75",[0,0.25,0],[1.3,0.35,2.2],[0,0,0]],["cyl","metal","#e8fbff",[0,0.95,0.55],[1.1,0.3,1.1],[0,0,0]],["box","glow","#ffffff",[0,0.65,1.42],[0.8,0.16,0.18],[0,0,0]],["box","metal","#162239",[-0.75,0.45,0],[0.25,0.3,1.8],[0,0,0]],["box","metal","#162239",[0.75,0.45,0],[0.25,0.3,1.8],[0,0,0]],["ring","glow","#8ad9ff",[0,0.08,0],[2.2,0.12,2.6],[0,0,0]]],"r":1.2,"light":"#8ad9ff","power":7}
+{"t":"prefab","id":"sabotage_hovercraft","parts":[["capsule","glow","#ff4f9a",[0,0.55,0],[1.8,0.7,2.8],[0,0,0]],["capsule","glow","#54254d",[0,0.25,0],[1.3,0.35,2.2],[0,0,0]],["cyl","metal","#ffd4ea",[0,0.95,0.55],[1.1,0.3,1.1],[0,0,0]],["box","glow","#ff4f9a",[0,0.65,1.42],[0.8,0.16,0.18],[0,0,0]],["box","metal","#29172d",[-0.75,0.45,0],[0.25,0.3,1.8],[0,0,0]],["box","metal","#29172d",[0.75,0.45,0],[0.25,0.3,1.8],[0,0,0]],["ring","glow","#ff4f9a",[0,0.08,0],[2.2,0.12,2.6],[0,0,0]]],"r":1.2,"light":"#ff4f9a","power":7}
+{"t":"prefab","id":"ice_spike","parts":[["pyramid","plain","#b8f4ff",[0,0.65,0],[1.2,1.3,1.2],[0,0,0]],["pyramid","plain","#7dd9f0",[0.28,0.3,0.12],[0.7,0.8,0.7],[0,0,0]],["crystal","glow","#d8ffff",[-0.35,0.28,-0.15],[0.45,0.6,0.45],[0,0,0]],["rock","plain","#4c9fbd",[0,0.1,0],[1.5,0.25,1.5],[0,0,0]],["box","glow","#62f5b0",[0,1.35,0],[0.18,0.18,0.18],[0,0,0]]],"r":0.8,"light":"#62f5b0","power":4}
+{"t":"prefab","id":"boost_pad","parts":[["box","glow","#62f5b0",[0,0.04,0],[2.8,0.08,3.6],[0,0,0]],["box","glow","#e2fff2",[0,0.08,0],[1.5,0.04,3.1],[0,0,0]],["box","glow","#62f5b0",[-1.15,0.1,0],[0.15,0.12,3.3],[0,0,0]],["box","glow","#62f5b0",[1.15,0.1,0],[0.15,0.12,3.3],[0,0,0]],["ring","glow","#62f5b0",[0,0.13,0],[2.5,0.08,3.2],[0,0,0]]],"r":1.4,"light":"#62f5b0","power":6}
+{"t":"prefab","id":"frozen_waterfall","parts":[["box","plain","#87dff2",[0,4.2,0],[7,8.4,0.7],[0,0,0]],["box","plain","#baf4ff",[1.6,4.5,0.25],[2.2,8.2,0.45],[0,0,0]],["box","glow","#62f5b0",[0,8.7,0],[5,0.18,0.8],[0,0,0]],["rock","plain","#376b91",[-2.4,1.2,0.2],[3.5,2.4,1.4],[0,0,0]],["rock","plain","#4e8bb0",[2.8,1.5,0.1],[3.2,2.8,1.3],[0,0,0]],["crystal","glow","#b8ffff",[-1.2,7.1,0.55],[0.8,2.2,0.8],[0,0,0]]],"r":3.2,"light":"#62f5b0","power":5}
+{"t":"control","move":"drive","cam":"chase","speed":25,"turns":false,"zoom":1.1,"hint":"W accelerates, A/D steer, and Space drifts; collect green pads for a boost while rivals sabotage the ice."}
+{"t":"var","id":"finish_score","name":"Finish","start":0,"min":0,"max":99,"show":"hidden","keep":true}
+{"t":"var","id":"crack_level","name":"Ice Integrity","start":0,"min":0,"max":3,"show":"bar","color":"#62f5b0","keep":true}
+{"t":"var","id":"race_place","name":"Race Position","start":1,"min":1,"max":6,"show":"number","color":"#ffffff","keep":true}
+{"t":"thing","id":"player","name":"You","look":"hovercraft","color":"#ffb347","scale":1,"r":1.2,"y":0,"solid":false,"hp":100,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["player"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"rival_glacier","name":"Glacier","look":"frost_hovercraft","color":"#8ad9ff","scale":1,"r":1.2,"y":0,"solid":false,"hp":90,"speed":24.2,"ai":"race","team":"foe","keep":0,"rate":1.5,"dmg":3,"stay":false,"once":false,"life":0,"score":0,"tags":["rival","enemy"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"rival_pink","name":"Pink Comet","look":"sabotage_hovercraft","color":"#ff4f9a","scale":1,"r":1.2,"y":0,"solid":false,"hp":90,"speed":24.8,"ai":"race","team":"foe","keep":0,"rate":1.5,"dmg":4,"stay":false,"once":false,"life":0,"score":0,"tags":["rival","enemy"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"rival_cobalt","name":"Cobalt Nine","look":"frost_hovercraft","color":"#3e75ff","scale":1,"r":1.2,"y":0,"solid":false,"hp":90,"speed":23.7,"ai":"race","team":"foe","keep":0,"rate":1.5,"dmg":3,"stay":false,"once":false,"life":0,"score":0,"tags":["rival","enemy"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"boost_pad","name":"Aurora Pad","look":"boost_pad","color":"#62f5b0","scale":1,"r":1.4,"y":0.04,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"boost player 1.6; sfx launch; fx burst player #62f5b0","stay":true,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"ice_spike","name":"Ice Spike","look":"ice_spike","color":"#b8f4ff","scale":1,"r":0.8,"y":0,"solid":false,"hp":20,"speed":0,"ai":"still","team":"foe","keep":0,"rate":1.5,"dmg":10,"stay":false,"once":true,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":true}
+{"t":"thing","id":"slick_oil","name":"Black Ice","look":"platform","color":"#243a55","scale":1.1,"r":1.3,"y":0.03,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"push player 7; hurt player 3; sfx hurt","stay":true,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"repair_cell","name":"Repair Cell","look":"gem","color":"#ffb347","scale":0.65,"r":0.8,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"heal player 18; sfx pickup","stay":false,"once":true,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"ability","key":"dash","name":"Vent Burst","do":"boost player 1.2; sfx launch; fx burst player #ffb347","cool":5,"hold":false,"cost":0}
+{"t":"ability","key":"use","name":"Stabilize Ice","do":"set crack_level crack_level - 1; heal player 10; sfx ping; fx ring player #62f5b0","cool":8,"hold":false,"cost":0}
+{"t":"rule","on":"touch rival_glacier player","do":"push other 4; sfx hit; shake","once":false}
+{"t":"rule","on":"touch rival_pink player","do":"push other 6; sfx hit; shake","once":false}
+{"t":"rule","on":"touch rival_cobalt player","do":"push other 4; sfx hit; shake","once":false}
+{"t":"rule","on":"touch ice_spike player","do":"hurt player 10; push player 5; sfx hurt; shake","once":false}
+{"t":"rule","on":"touch slick_oil player","do":"push player 7; hurt player 3; sfx hurt","once":false}
+{"t":"rule","on":"lap","if":"lap < 3","do":"set crack_level crack_level + 1; banner LAP 2 - THE ICE IS SPLITTING; sfx thunder","once":false}
+{"t":"rule","on":"lap","if":"lap < 2","do":"banner LAP 1 - HOLD YOUR LINE; sfx ok","once":false}
+{"t":"rule","on":"lap","if":"laps >= 3","do":"set race_place place; set finish_score 10 - place; win","once":false}
+{"t":"rule","on":"when crack_level >= 3","do":"lose The canyon collapses beneath the green light.","once":false}
+{"t":"rule","on":"when rival >= 4","do":"lose The leading rival crosses the final ice bridge and the course gives way.","once":false}
+{"t":"var","id":"rival_pink","name":"rival pink","start":0,"show":"hidden"}
+{"t":"scene","id":"upper_falls","name":"THE UPPER GLASSFALL","subtitle":"The first fracture wakes beneath the aurora","size":130,"biome":"snow","time":"night","weather":"snow","hills":4,"fog":0.35,"tint":"#9fd9d4","sky":"#07152c","sun":"#62f5b0","sunDir":{},"sunSize":0.012,"grass":0.1,"mood":"tense","reveal":34,"wet":0.45,"clouds":0.6,"seed":19}
+{"t":"music","key":"D:minor","bpm":132,"chords":"Dm7 Bb maj7 F add9 C sus4","lead":"<[0 ~ 2 ~ 3 ~ 5 ~] [4 ~ 3 ~ 2 ~ 0 ~]>","voice":"lead","pad":"neon","bass":"drive","drums":"electro","echo":0.4}
+{"t":"path","pts":[[0,52],[40,46],[56,18],[43,2],[52,-26],[25,-51],[-16,-43],[-28,-15],[-52,-22],[-55,16],[-30,48]],"w":9,"color":"#54758c"}
+{"t":"path","pts":[[0,52],[40,46],[56,18],[43,2],[52,-26],[25,-51],[-16,-43],[-28,-15],[-52,-22],[-55,16],[-30,48]],"w":7,"color":"#54758c"}
+{"t":"player","x":0,"z":52}
+{"t":"put","as":"rival_glacier","x":-7,"z":54,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"rival_pink","x":-12,"z":49,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"rival_cobalt","x":7,"z":55,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"boost_pad","x":0,"z":0,"n":6,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.3,"road":0}
+{"t":"put","as":"repair_cell","x":0,"z":0,"n":4,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.2,"road":0}
+{"t":"put","as":"ice_spike","x":0,"z":0,"n":9,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.55,"road":0}
+{"t":"put","as":"slick_oil","x":0,"z":0,"n":5,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.45,"road":0}
+{"t":"array","kind":"ice_block","layout":"row","x":-48,"z":60,"n":9,"m":3,"gap":5,"r":10,"rot":90,"sweep":180,"face":"along","scale":1,"tint":"#87dff2","jitter":0.2}
+{"t":"array","kind":"frozen_waterfall","layout":"ring","x":18,"z":0,"n":7,"m":3,"gap":4,"r":42,"rot":0,"sweep":180,"face":"along","scale":1,"tint":"#baf4ff","jitter":0.15}
+{"t":"scatter","kind":"crystal","n":38,"x":0,"z":0,"r":58,"scale":1,"tint":"#62f5b0"}
+{"t":"scatter","kind":"rock","n":28,"x":0,"z":0,"r":60,"scale":1,"tint":"#24445d"}
+{"t":"light","x":0,"z":50,"y":8,"color":"#62f5b0","power":18,"r":28,"flicker":0.15}
+{"t":"light","x":48,"z":20,"y":7,"color":"#58c8ff","power":14,"r":24,"flicker":0.1}
+{"t":"light","x":-48,"z":-20,"y":6,"color":"#ff4f9a","power":12,"r":20,"flicker":0.25}
+{"t":"scene","id":"lower_falls","name":"THE LOWER GLASSFALL","subtitle":"More cracks, longer shadows, no clean line","size":130,"biome":"snow","time":"midnight","weather":"snow","hills":5,"fog":0.5,"tint":"#7db9c8","sky":"#030817","sun":"#62f5b0","sunDir":{},"sunSize":0.016,"grass":0,"mood":"battle","reveal":30,"wet":0.7,"clouds":0.8,"seed":73}
+{"t":"music","key":"F:phrygian","bpm":146,"chords":"F#m7 Dm7 Ebmaj7 C add9","lead":"<[0 1 ~ 3 ~ 2 1 ~] [0 ~ 4 ~ 3 ~ 1 ~]>","voice":"lead","pad":"neon","bass":"drive","drums":"electro","echo":0.55}
+{"t":"path","pts":[[0,52],[40,46],[56,18],[43,2],[52,-26],[25,-51],[-16,-43],[-28,-15],[-52,-22],[-55,16],[-30,48]],"w":9,"color":"#405e75"}
+{"t":"path","pts":[[0,52],[40,46],[56,18],[43,2],[52,-26],[25,-51],[-16,-43],[-28,-15],[-52,-22],[-55,16],[-30,48]],"w":7,"color":"#405e75"}
+{"t":"player","x":0,"z":52}
+{"t":"put","as":"rival_glacier","x":-7,"z":54,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"rival_pink","x":-12,"z":49,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"rival_cobalt","x":7,"z":55,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"boost_pad","x":0,"z":0,"n":5,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.3,"road":0}
+{"t":"put","as":"repair_cell","x":0,"z":0,"n":3,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.2,"road":0}
+{"t":"put","as":"ice_spike","x":0,"z":0,"n":12,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.6,"road":0}
+{"t":"put","as":"slick_oil","x":0,"z":0,"n":7,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.5,"road":0}
+{"t":"array","kind":"frozen_waterfall","layout":"ring","x":0,"z":0,"n":10,"m":3,"gap":4,"r":48,"rot":0,"sweep":180,"face":"along","scale":1,"tint":"#baf4ff","jitter":0.3}
+{"t":"array","kind":"ice_block","layout":"row","x":-58,"z":45,"n":10,"m":3,"gap":4.5,"r":10,"rot":90,"sweep":180,"face":"along","scale":1,"tint":"#6bb6d6","jitter":0.35}
+{"t":"scatter","kind":"crystal","n":50,"x":0,"z":0,"r":60,"scale":1,"tint":"#62f5b0"}
+{"t":"light","x":0,"z":48,"y":9,"color":"#62f5b0","power":20,"r":30,"flicker":0.2}
+{"t":"light","x":52,"z":-18,"y":8,"color":"#ff4f9a","power":16,"r":24,"flicker":0.35}
+{"t":"light","x":-40,"z":10,"y":7,"color":"#58c8ff","power":15,"r":22,"flicker":0.2}
+{"t":"scene","id":"final_cascade","name":"THE AURORA BREACH","subtitle":"Finish before the frozen canyon opens","size":130,"biome":"snow","time":"midnight","weather":"snow","hills":6,"fog":0.62,"tint":"#83b7c4","sky":"#01040f","sun":"#62f5b0","sunDir":{},"sunSize":0.02,"grass":0,"mood":"dread","reveal":26,"wet":0.85,"clouds":1,"seed":91}
+{"t":"music","key":"C:harmonic minor","bpm":150,"chords":"Cm7 Gm7 Abmaj7 F#m7","lead":"<[0 ~ 3 2 ~ 1 ~] [0 ~ 5 ~ 4 ~ 2 ~]>","voice":"lead","pad":"neon","bass":"drive","drums":"electro","echo":0.65}
+{"t":"path","pts":[[0,52],[40,46],[56,18],[43,2],[52,-26],[25,-51],[-16,-43],[-28,-15],[-52,-22],[-55,16],[-30,48]],"w":9,"color":"#344d67"}
+{"t":"path","pts":[[0,52],[40,46],[56,18],[43,2],[52,-26],[25,-51],[-16,-43],[-28,-15],[-52,-22],[-55,16],[-30,48]],"w":7,"color":"#344d67"}
+{"t":"player","x":0,"z":52}
+{"t":"put","as":"rival_glacier","x":-7,"z":54,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"rival_pink","x":-12,"z":49,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"rival_cobalt","x":7,"z":55,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"boost_pad","x":0,"z":0,"n":4,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.25,"road":0}
+{"t":"put","as":"repair_cell","x":0,"z":0,"n":2,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.2,"road":0}
+{"t":"put","as":"ice_spike","x":0,"z":0,"n":15,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.65,"road":0}
+{"t":"put","as":"slick_oil","x":0,"z":0,"n":9,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.55,"road":0}
+{"t":"array","kind":"frozen_waterfall","layout":"ring","x":0,"z":0,"n":12,"m":3,"gap":4,"r":50,"rot":0,"sweep":180,"face":"along","scale":1,"tint":"#baf4ff","jitter":0.4}
+{"t":"array","kind":"spikes","layout":"row","x":0,"z":0,"n":8,"m":3,"gap":4,"r":10,"rot":0,"sweep":180,"face":"along","scale":1,"tint":"#b8f4ff","jitter":0.2}
+{"t":"scatter","kind":"crystal","n":65,"x":0,"z":0,"r":62,"scale":1,"tint":"#62f5b0"}
+{"t":"scatter","kind":"rock","n":45,"x":0,"z":0,"r":62,"scale":1,"tint":"#102c40"}
+{"t":"light","x":0,"z":50,"y":10,"color":"#62f5b0","power":24,"r":30,"flicker":0.3}
+{"t":"light","x":54,"z":18,"y":9,"color":"#ff4f9a","power":18,"r":25,"flicker":0.45}
+{"t":"light","x":-54,"z":-22,"y":8,"color":"#58c8ff","power":16,"r":24,"flicker":0.25}
+{"t":"ending","title":"THE LAST GREEN LIGHT","if":{"finish_score":9},"text":"You cross the collapsing ice first. Behind you, the aurora burns green through the falling glass."}
+{"t":"ending","title":"GLASS ON THE WIND","if":{"finish_score":8},"text":"Second place is enough. The canyon opens behind your hovercraft, but the green light still finds your helm."}
+{"t":"ending","title":"THE ICE REMEMBERS","if":{},"text":"The canyon wins this run. Somewhere below, a frozen waterfall begins another long fall."}

@@ -17,8 +17,8 @@ if (existsSync(path.join(ROOT, '.env'))) process.loadEnvFile(path.join(ROOT, '.e
 const env = process.env, KEY = env.LLM_API_KEY || env.MINIMAX_API_KEY, BASE = env.LLM_BASE_URL || env.MINIMAX_BASE_URL || '', MODEL = env.LLM_MODEL || env.MINIMAX_MODEL;
 // Other web apps that may call this API, e.g. ASTRID_ORIGINS=http://localhost:3000,https://my.app
 const ORIGINS = new Set((env.ASTRID_ORIGINS || '').split(',').map((o) => o.trim()).filter(Boolean));
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.jsonl': 'text/plain', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.png': 'image/png', '.wasm': 'application/wasm', '.flac': 'audio/flac' };
-const PUBLIC = ['engine', 'ghost-ronin', 'cold-meridian'];
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.jsonl': 'text/plain', '.json': 'application/json', '.css': 'text/css', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.png': 'image/png', '.wasm': 'application/wasm', '.flac': 'audio/flac', '.mp4': 'video/mp4', '.m4a': 'audio/mp4', '.jpg': 'image/jpeg' };
+const PUBLIC = ['engine', 'ghost-ronin', 'cold-meridian', 'promo'];
 const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { 'content-type': type + '; charset=utf-8', 'cache-control': 'no-store' }); res.end(type === 'application/json' ? JSON.stringify(body) : body); };
 const body = async (req, max = 400000) => { let s = '', n = 0; for await (const c of req) { n += c.length; if (n > max) throw Object.assign(new Error('Request too large'), { code: 413 }); s += c; } return JSON.parse(s || '{}'); };
 
@@ -101,7 +101,8 @@ const server = http.createServer(async (req, res) => {
     if (p === '/') { res.writeHead(302, { location: '/engine/studio/' }); return res.end(); }
     let f = path.normalize(path.join(ROOT, p)); const rel = path.relative(ROOT, f), top = rel.split(path.sep)[0]; if (!PUBLIC.includes(top) || rel.split(path.sep).some((s) => s.startsWith('.'))) return send(res, 404, 'Not found', 'text/plain');
     if (!path.extname(f)) { if (!p.endsWith('/')) { res.writeHead(302, { location: p + '/' + url.search }); return res.end(); } f = path.join(f, 'index.html'); }
-    res.writeHead(200, { 'content-type': (MIME[path.extname(f)] || 'application/octet-stream') + (/\.(html|m?js|jsonl?|css)$/.test(f) ? '; charset=utf-8' : ''), 'cache-control': 'no-cache' }); res.end(await readFile(f));
+    const body = await readFile(f); // read first: a missing file must be a 404, not an empty 200
+    res.writeHead(200, { 'content-type': (MIME[path.extname(f)] || 'application/octet-stream') + (/\.(html|m?js|jsonl?|css)$/.test(f) ? '; charset=utf-8' : ''), 'cache-control': 'no-cache' }); res.end(body);
   } catch (e) { if (ctl.signal.aborted) return; if (res.headersSent) return res.end(); const code = e.code === 'ENOENT' ? 404 : Number.isInteger(e.code) ? e.code : e instanceof SyntaxError || e instanceof URIError ? 400 : 502; send(res, code, { error: code === 404 && e.code === 'ENOENT' ? 'Not found' : e.message }); }
 });
 server.listen(PORT, '127.0.0.1', () => console.log(`Astrid  http://localhost:${PORT}\n  studio         /engine/studio/\n  Ghost Ronin    /ghost-ronin/\n  Cold Meridian  /cold-meridian/\n  API            /api/v1\n  plugins: ${plugins.map((p) => p.name).join(', ') || 'none'}\n  LLM: ${KEY && MODEL ? MODEL : 'not configured (see .env)'}`));

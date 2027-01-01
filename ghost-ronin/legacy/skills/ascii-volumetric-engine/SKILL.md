@@ -149,3 +149,25 @@ three.js scene → G-buffer (color+matid, normal+rough/glow, depth)  [SX×SY sam
 - Don't run `eval` on model output; compile to closures with whitelists.
 - If a check fails on a generated sample, check the checker first: sounds have `.kind` too, plugin
   prefabs must be registered before validating data.
+
+## Deterministic filming and automatic play-tests (from the Astrid promo + trial passes)
+- **Film frame by frame**: the app loop must expose a single `step(dt)` (tick, emit frame, fx, audio, render)
+  and the loop is just `poll → step(dt) → end → rAF`. Then a recorder can `stopLoop()`, and for each picture
+  call `poll(); step(1/60); end()` — the game advances exactly 1/60 s no matter how slow the capture is.
+  Every promo clip becomes a pure function of the frame index.
+- **Play every generated game headless before giving it to the player**: construct the rules state without a
+  screen and run (a) an idle player (must not win instantly, must not die in <6 s) and (b) 3 bot players with
+  different seeds; report "won after N s" per seed.
+- **Walkability is a graph question**: rasterise solid things onto a 1 m grid, BFS (`spread`) from goals,
+  flood from the player; a pick-up or spawn point whose cell is unreachable is a *problem with coordinates*
+  ("cannot be walked to from the start at x,z"). Guards' sight cones become risk weights on the same grid so
+  the bot walks round them instead of into them.
+- **Hollow goals**: parse `win` rules to find counters (`when X >= n`) and check something in the game can
+  actually change them and that `n` is reachable from the number of placed things.
+- **Never let the analyser throw**: wrap the constructor and every check per scene in try/catch and turn the
+  error into a plain problem string — an analysis tool that crashes on a broken input is worse than useless
+  (a walled-in map made `new Rules` throw "Cannot set properties of null (setting 'hero')").
+- **Built-in names are sacred**: a generated variable called `progress`/`time`/`hp` shadows the engine's own
+  value, so the win condition never becomes true. `mend()` should rename or adopt such variables.
+- **Checker bugs to look for first**: statements that carry a `.kind` but are not props (sounds), prefabs that
+  come from plugins (register plugins before validating sample content).

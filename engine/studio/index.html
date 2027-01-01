@@ -16,6 +16,7 @@ button,.b{font:inherit;color:var(--ink);background:#0d191d;border:1px solid var(
 .r{display:flex;gap:8px;flex-wrap:wrap}.s button{font-size:12px;padding:5px 9px;color:var(--dim)}
 #st{min-height:1.5em;color:var(--hot)}#st.bad{color:#ff8f7a}
 #log{flex:1;min-height:110px;margin:0;padding:10px;overflow:auto;background:#020506;border:1px solid var(--line);font-size:11px;line-height:1.55;color:#7f979d;white-space:pre-wrap;overflow-wrap:anywhere}#log b{color:#8fd6c4;font-weight:400}#log i{color:#ff8f7a;font-style:normal}
+body.busy :is(#ideas,#kd,#p>h2,#games,#p>h2+.r){display:none}#p{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 h2{margin:4px 0 0;font-size:12px;color:var(--dim);font-weight:400}@media(prefers-reduced-motion:reduce){#p{transition:none}}
 </style>
 </head>
@@ -47,13 +48,13 @@ const status = (s, bad) => { $('st').textContent = s; $('st').className = bad ? 
 const ready = () => { const ok = !!game?.scenes.length && !ctl; $('play').disabled = $('save').disabled = !ok; $('new').hidden = !ok; $('go').textContent = ok ? 'Change it' : 'Build it'; $('tl').textContent = ok ? 'What should change?' : 'What should the game be?'; };
 
 // ---- live preview: every validated statement lands in the world the moment it is written
-function show(s, prefabs) { world?.dispose(); app.fx.clear(); world = new World(app.r, s, prefabs, app); world.reveal(0, 0, 90, 16); spin = Math.random() * 6; }
+function show(s, prefabs) { world?.dispose(); app.fx.clear(); world = new World(app.r, { ...s, calm: false }, prefabs, app); const E = app.r.env, k = /night|midnight|storm|eclipse/.test(s.time) ? 2.4 : 1.2; E.ambient = E.ambient.map((v) => Math.max(v * k, .11)); E.fog *= .6; /* a preview has to show the place, whatever the hour */ world.reveal(0, 0, 90, 16); spin = Math.random() * 6; }
 const preview = (S, prefabs) => { show(S, prefabs); world.load(S.items); };
 let marks = [];
 function stmt(s, g) { stmts.push(s); if (s.t === 'scene') { if (world?.live) world.grass(); show(s, g.prefabs); world.live = true; } else if (s.t === 'prefab') g.prefabs[s.id] = s; else if (world?.live) { if (['player', 'spawn', 'beacon', 'item'].includes(s.t)) { world.keep.push([s.x, s.z, 2.6]); if (s.t === 'beacon') world.lights.push({ x: s.x, y: world.terrain(s.x, s.z) + 2, z: s.z, color: [1, .7, .35], power: 7, r: 14 }); } else world.add(s); } }
 
 async function build(prompt) {
-  ctl = new AbortController(); ready(); $('stop').hidden = false; $('go').disabled = true; $('log').innerHTML = ''; const old = game, current = game?.scenes.length ? serialise(game) : null, live = { prefabs: {} }; stmts = []; let n = 0, bad = 0; const t0 = performance.now(); status(current ? 'Rewriting the world...' : 'Imagining...');
+  ctl = new AbortController(); document.body.classList.add('busy'); ready(); $('stop').hidden = false; $('go').disabled = true; $('log').innerHTML = ''; const old = game, current = game?.scenes.length ? serialise(game) : null, live = { prefabs: {} }; stmts = []; let n = 0, bad = 0; const t0 = performance.now(); status(current ? 'Rewriting the world...' : 'Imagining...');
   const line = (h) => { const L = $('log'), end = L.scrollTop + L.clientHeight > L.scrollHeight - 30; L.insertAdjacentHTML('beforeend', h + '\n'); if (end) L.scrollTop = 1e9; };
   let g = null; const onStatement = (s) => { n++; stmt(s, live); const { t, ...o } = s; line(`<b>${t}</b> ${esc(String(o.name || o.title || o.text || o.kind || o.id || o.as || '')).slice(0, 90)}`); status(`Building: ${n} statements, ${world ? 'scene ' + stmts.filter((x) => x.t === 'scene').length : 'cast and props'}`); }, onSkip = (l, e) => { bad++; line(`<i>skipped</i> ${esc(e)}`); };
   try {
@@ -61,7 +62,7 @@ async function build(prompt) {
   } catch (e) { game = old; status(e.message, true); }
   ctl = null; done();
 }
-const done = () => { $('stop').hidden = true; $('go').disabled = false; ready(); };
+const done = () => { document.body.classList.remove('busy'); $('stop').hidden = true; $('go').disabled = false; ready(); };
 async function start(level = 0) { if (!game) return; world?.dispose(); world = null; app.fx.clear(); app.r.camera.clearViewOffset(); app.r.shadowSpan = 34; document.body.classList.add('play'); document.activeElement?.blur(); const a = await mount($('c'), { app, game, level, installed: false, onExit: () => { a.destroy(); play = null; window.game = null; document.exitPointerLock?.(); document.body.classList.remove('play'); app.slow = 1; app.in.fight = false; app.audio.places(); app.audio.mood({ intensity: .05 }); preview(game.scenes[0], game.prefabs); $('play').focus(); } }); window.game = play = a.play; }
 async function open(id, go) { try { game = await games.get(id); } catch { return status('Could not open that game.', true); } ready(); status(`${game.game.title}: ${game.game.tagline || ''}`); if (go) await start(+q.get('level') || 0); else preview(game.scenes[0], game.prefabs); }
 async function list() { const L = await games.list(); $('games').replaceChildren(...L.map((g) => { const b = document.createElement('button'); b.textContent = `${g.title} · ${g.kind}`; b.title = g.tagline; b.onclick = () => open(g.id); return b; })); }

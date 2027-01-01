@@ -1,0 +1,21 @@
+name: An idea
+description: A new kind of game, an engine feature or a plugin
+labels: [enhancement]
+body:
+  - type: textarea
+    id: want
+    attributes:
+      label: What would you like to make or do
+      description: The game or effect you have in mind, not only the setting you want added.
+    validations: { required: true }
+  - type: textarea
+    id: now
+    attributes:
+      label: What happens when you try it today
+      description: The prompt you used and what came out, if you tried one.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Could you help
+      options:
+        - label: I would like to work on this myself

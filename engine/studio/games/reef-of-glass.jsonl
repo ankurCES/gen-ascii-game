@@ -1,0 +1,90 @@
+{"t":"game","title":"THE LAST FLARE","tagline":"Keep the signal alive until dawn finds you.","premise":"An arctic balloonist crashes on a drifting ice floe at night, gathers driftwood, maintains a beacon fire, builds snow walls, and survives glowing ice wolves until a rescue flare answers the signal.","play":"rules","kit":"survival"}
+{"t":"actor","id":"balloonist","name":"VESPER","body":"humanoid","main":"#2e5872","trim":"#182c3d","accent":"#f0b85a","skin":"#d6a98b","glow":"#ffb85c","head":"hood","outfit":"coat","frame":"average","hair":"#49372f","weapon":"none","mount":false,"cape":true,"wisp":false,"script":false,"scale":1,"ai":"melee","hp":40,"speed":2.8,"dmg":9,"boss":false}
+{"t":"actor","id":"icewolf","name":"GLACIER WOLF","body":"beast","main":"#91d7e8","trim":"#426a86","accent":"#b8f5ff","skin":"#d8b594","glow":"#65d9ff","head":"horns","outfit":"rags","frame":"heavy","weapon":"claws","mount":false,"cape":false,"wisp":false,"script":false,"scale":1,"ai":"melee","hp":40,"speed":2.8,"dmg":9,"boss":false}
+{"t":"actor","id":"rescuer","name":"RESCUE PILOT","body":"humanoid","main":"#d6dde2","trim":"#53616b","accent":"#ff704d","skin":"#d8b594","glow":"#7fd8e8","head":"helm","outfit":"coat","frame":"average","weapon":"none","mount":false,"cape":false,"wisp":false,"script":false,"scale":1,"ai":"melee","hp":40,"speed":2.8,"dmg":9,"boss":false}
+{"t":"prefab","id":"beacon","parts":[["cyl","metal","#3e4c54",[0,0.25,0],[0.8,0.5,0.8],[0,0,0]],["cyl","wood","#8b5a36",[0,1.15,0],[0.18,1.7,0.18],[0,0,0]],["cyl","wood","#9d6840",[0,1.35,0],[1.1,0.16,0.16],[0,0,1.57]],["cyl","wood","#a57448",[0,1.65,0],[0.9,0.14,0.14],[0,0,1.57]],["cone","glow","#ff8a3d",[0,0.65,0],[0.8,1.2,0.8],[0,0,0]],["ball","glow","#ffd27a",[0,1.95,0],[0.22,0.22,0.22],[0,0,0]]],"r":0.8,"power":5}
+{"t":"prefab","id":"driftwood","parts":[["cyl","wood","#9b8266",[-0.25,0.25,0],[0.28,1.2,0.28],[1.57,0.2,0.1]],["cyl","wood","#80644e",[0.25,0.32,0.15],[0.25,1.05,0.25],[1.57,0.4,-0.2]],["cyl","wood","#b19478",[-0.1,0.42,-0.2],[0.16,0.8,0.16],[1.2,0.7,0.4]],["box","plain","#d8edf2",[0,0.12,0],[0.85,0.18,0.5],[0,0.2,0]],["box","wood","#75563f",[0,0.25,0],[0.65,0.08,0.18],[0,0,0.8]],["ball","glow","#c4f2ff",[0.15,0.5,0.18],[0.06,0.06,0.06],[0,0,0]]],"r":0.8,"power":5}
+{"t":"prefab","id":"snowwall","parts":[["box","plain","#d9edf1",[0,0.65,0],[2.6,1.3,0.8],[0,0,0]],["box","plain","#b8d9e2",[0.35,1.28,0.05],[2.1,0.3,0.75],[0,0.1,0]],["box","plain","#eef8f8",[-0.55,0.85,0.02],[1.1,0.35,0.78],[0,0.2,0]],["box","plain","#c7e4e9",[0.55,0.45,0.03],[1.2,0.25,0.76],[0,0.4,0]],["cyl","glow","#8fe5ff",[0,1.25,0.35],[0.08,0.08,0.08],[0,0,0]],["box","plain","#a9d8e4",[0,0.08,0],[2.8,0.16,0.95],[0,0,0]]],"r":1,"power":5}
+{"t":"prefab","id":"flare","parts":[["cyl","metal","#b64b3b",[0,0.35,0],[0.45,0.7,0.45],[0,0,0]],["cyl","glow","#ff8c3c",[0,0.9,0],[0.22,0.35,0.22],[0,0,0]],["cyl","glow","#ffe0a0",[0,1.35,0],[0.09,0.45,0.09],[0,0,0]],["box","metal","#d9d2b7",[0,0.25,0.45],[0.65,0.12,0.15],[0,0,0]],["ball","glow","#fff2b0",[0,1.55,0],[0.12,0.12,0.12],[0,0,0]],["cyl","glow","#ff5c35",[0,0.65,0],[0.55,0.08,0.55],[0,0,0]]],"r":0.7,"power":5}
+{"t":"prefab","id":"signal_tower","parts":[["cyl","metal","#3b4651",[-0.55,1.5,0],[0.22,3,0.22],[0,0,0]],["cyl","metal","#596673",[0.55,1.5,0],[0.22,3,0.22],[0,0,0]],["cyl","metal","#7f909a",[0,3,0],[0.15,0.15,3],[1.57,0,0]],["cyl","metal","#9eabb0",[0,3,0],[0.15,0.15,3],[1.57,0,1.57]],["box","glow","#ff9a4d",[0,3.5,0],[1.1,0.5,1.1],[0,0.4,0]],["cyl","glow","#ffd27d",[0,4.05,0],[0.4,0.08,0.4],[0,0,0]]],"r":1.4,"power":5}
+{"t":"control","move":"walk","cam":"iso","speed":5.8,"turns":false,"zoom":1,"hint":"WASD moves; E gathers driftwood; 1 builds a fire, 2 a snow wall, 3 a flare; F lights the beacon and hold off the wolves."}
+{"t":"var","id":"wood","name":"Driftwood","start":3,"show":"number","keep":false}
+{"t":"var","id":"warmth","name":"Warmth","start":72,"min":0,"max":100,"show":"bar","color":"#ff9c52","keep":false}
+{"t":"var","id":"flare_charge","name":"Rescue Flare","start":0,"min":0,"max":100,"show":"bar","color":"#ffd66b","keep":false}
+{"t":"var","id":"night","name":"Night","start":1,"max":6,"show":"number","keep":false}
+{"t":"var","id":"signal","name":"Beacon Signal","start":0,"min":0,"max":100,"show":"bar","color":"#65d9ff","keep":false}
+{"t":"var","id":"rescue","name":"Rescue","start":0,"min":0,"max":100,"show":"bar","color":"#ff704d","keep":false}
+{"t":"var","id":"score","name":"Score","start":0,"show":"number","keep":false}
+{"t":"thing","id":"player","look":"balloonist","scale":1,"r":0.45,"y":0,"solid":false,"hp":100,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"drift","name":"Driftwood","look":"driftwood","scale":1,"r":0.8,"y":0,"solid":true,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"add wood 2; remove self; sfx pickup","stay":false,"once":false,"life":0,"score":0,"tags":["pickup"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"fire","name":"Beacon Fire","look":"beacon","scale":1,"r":0.8,"y":0,"solid":true,"hp":80,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"dies":"say The beacon has gone dark.","stay":false,"once":false,"life":70,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"wall","name":"Snow Wall","look":"snowwall","scale":1,"r":1,"y":0,"solid":true,"hp":120,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["built"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"flare","name":"Rescue Flare","look":"flare","scale":1,"r":0.7,"y":0,"solid":true,"hp":50,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"take":"add flare_charge 35; remove self; sfx key; banner Flare signal boosted","stay":false,"once":false,"life":0,"score":0,"tags":["pickup","built"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"tower","name":"Rescue Beacon","look":"signal_tower","scale":1,"r":1.4,"y":0,"solid":true,"hp":180,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"wolf","name":"Glowing Ice Wolf","look":"icewolf","scale":1,"r":0.65,"y":0,"solid":false,"hp":34,"speed":4.3,"ai":"chase","team":"foe","keep":0,"rate":1.5,"dmg":10,"stay":false,"once":false,"life":0,"score":15,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"wolfbig","name":"Frostfang","look":"icewolf","scale":1,"r":0.9,"y":0,"solid":false,"hp":90,"speed":3.6,"ai":"chase","team":"foe","keep":0,"rate":1.5,"dmg":18,"stay":false,"once":false,"life":0,"score":50,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"ability","key":"1","name":"Build Beacon","do":"build fire at player","cool":2,"hold":false,"cost":2,"pay":"wood"}
+{"t":"ability","key":"2","name":"Build Snow Wall","do":"build wall at player","cool":2,"hold":false,"cost":2,"pay":"wood"}
+{"t":"ability","key":"3","name":"Build Flare","do":"build flare at player","cool":3,"hold":false,"cost":3,"pay":"wood"}
+{"t":"ability","key":"fire","name":"Signal Torch","do":"hurt nearest:enemy 16; add signal 4; sfx slash","cool":0.55,"hold":true,"cost":0}
+{"t":"rule","on":"use drift","do":"add wood 2; remove self; sfx pickup","once":false}
+{"t":"rule","on":"every 10","if":"count(drift) < 8","do":"spawn drift 1 at random","once":false}
+{"t":"rule","on":"every 1","do":"add warmth -1.1","once":false}
+{"t":"rule","on":"every 1","if":"near(fire, 7) > 0","do":"add warmth 5; add signal 2","once":false}
+{"t":"rule","on":"every 1","if":"warmth <= 0","do":"hurt player 7","once":false}
+{"t":"rule","on":"every 25","do":"add night 1; banner The pack is closer; sfx roar; spawn wolf 1 + night / 2 at edge","once":false}
+{"t":"rule","on":"every 45","if":"night > 3","do":"spawn wolfbig 1 at edge; sfx thunder","once":false}
+{"t":"rule","on":"use flare","do":"add flare_charge 35; remove self; sfx key","once":false}
+{"t":"rule","on":"every 1","if":"flare_charge > 0","do":"add rescue 1","once":false}
+{"t":"rule","on":"every 1","if":"rescue > 100","do":"win The rescue flare has been answered.","once":false}
+{"t":"rule","on":"hurt player","if":"warmth < 25","do":"add warmth -3","once":false}
+{"t":"scene","id":"floe","name":"THE NIGHT FLOE","subtitle":"A fragile island beneath a frozen sky","size":76,"biome":"snow","time":"night","weather":"snow","hills":0.6,"fog":0.55,"tint":"#526b86","sky":"#101827","sun":"#7fa9cc","sunDir":{},"sunSize":0.002,"grass":0,"mood":"dread","reveal":28,"wet":0.3,"clouds":0.7,"seed":13}
+{"t":"music","key":"D:phrygian","bpm":58,"chords":"Dm Db Bb Fm","lead":"<[0 ~ ~ 1 ~ ~ 0] [5 ~ ~ 4 ~ ~ ~ ~]>","voice":"bell","pad":"strings","bass":"drone","drums":"heart","echo":0.45}
+{"t":"sound","kind":"wind","x":0,"z":0,"r":55,"vol":0.75}
+{"t":"sound","kind":"chimes","x":18,"z":-16,"r":24,"vol":0.25}
+{"t":"mound","x":-18,"z":12,"r":13,"h":2,"flat":0.35}
+{"t":"mound","x":20,"z":-18,"r":15,"h":-2,"flat":0}
+{"t":"water","x":0,"z":0,"r":37,"w":6,"color":"#173a58"}
+{"t":"prop","kind":"bridge","x":0,"z":0,"y":0,"rot":0,"scale":2.4}
+{"t":"prop","kind":"boulder","x":-25,"z":-18,"y":0,"rot":0,"scale":1.5,"tint":"#b5d4df"}
+{"t":"prop","kind":"boulder","x":27,"z":20,"y":0,"rot":0,"scale":1.8,"tint":"#9fc7d6"}
+{"t":"prop","kind":"stone_lantern","x":-11,"z":-8,"y":0,"rot":0,"scale":1,"tint":"#a8c8d3"}
+{"t":"prop","kind":"stone_lantern","x":12,"z":10,"y":0,"rot":0,"scale":1,"tint":"#a8c8d3"}
+{"t":"prop","kind":"deadtree","x":-28,"z":22,"y":0,"rot":0,"scale":1,"tint":"#718596"}
+{"t":"prop","kind":"deadtree","x":25,"z":-27,"y":0,"rot":0,"scale":1,"tint":"#718596"}
+{"t":"prop","kind":"tent","x":-7,"z":7,"y":0,"rot":0,"scale":1,"tint":"#29465d"}
+{"t":"put","as":"drift","x":0,"z":0,"n":8,"layout":"random","m":1,"gap":3,"r":28,"rot":0,"road":0}
+{"t":"scatter","kind":"ice_block","n":16,"x":0,"z":0,"r":30,"scale":0.4,"tint":"#bfeaf1"}
+{"t":"light","x":0,"z":0,"y":2,"color":"#ff9b4f","power":12,"r":13,"flicker":0}
+{"t":"light","x":-18,"z":12,"y":2,"color":"#4da9d8","power":5,"r":10,"flicker":0}
+{"t":"light","x":20,"z":-18,"y":1,"color":"#6bd4ff","power":4,"r":9,"flicker":0}
+{"t":"player","x":0,"z":5}
+{"t":"scene","id":"dawn","name":"THE BLUE HOUR","subtitle":"The pack crosses the thinning ice","size":76,"biome":"snow","time":"dawn","weather":"snow","hills":0.4,"fog":0.35,"tint":"#7893a6","sky":"#273b55","sun":"#ffd39a","sunDir":{},"sunSize":0.004,"grass":0,"mood":"tense","reveal":32,"wet":0.45,"clouds":0.55,"seed":29}
+{"t":"music","key":"F:minor","bpm":76,"chords":"Fm Db Ab Eb","lead":"<[0 ~ 2 ~ 4 ~ 3] [2 ~ ~ 1 ~ ~ 0 ~]>","voice":"marimba","pad":"warm","bass":"pulse","drums":"march","echo":0.25}
+{"t":"sound","kind":"wind","x":0,"z":0,"r":58,"vol":0.55}
+{"t":"mound","x":-20,"z":-15,"r":14,"h":1.6,"flat":0.3}
+{"t":"water","x":0,"z":0,"r":37,"w":6,"color":"#244c6a"}
+{"t":"prop","kind":"bridge","x":0,"z":0,"y":0,"rot":0,"scale":2.4}
+{"t":"prop","kind":"tower","x":0,"z":0,"y":0,"rot":0,"scale":1.5,"tint":"#8aa4ae"}
+{"t":"prop","kind":"boulder","x":-27,"z":21,"y":0,"rot":0,"scale":1.5,"tint":"#c1e0e8"}
+{"t":"prop","kind":"boulder","x":28,"z":-20,"y":0,"rot":0,"scale":1.4,"tint":"#b8dce6"}
+{"t":"prop","kind":"stone_lantern","x":-13,"z":-7,"y":0,"rot":0,"scale":1,"tint":"#b0d0d8"}
+{"t":"prop","kind":"stone_lantern","x":13,"z":8,"y":0,"rot":0,"scale":1,"tint":"#b0d0d8"}
+{"t":"put","as":"drift","x":0,"z":0,"n":12,"layout":"random","m":1,"gap":3,"r":29,"rot":0,"road":0}
+{"t":"put","as":"wall","x":-7,"z":2,"n":3,"layout":"row","m":1,"gap":5,"r":0,"rot":0,"road":0}
+{"t":"scatter","kind":"ice_block","n":22,"x":0,"z":0,"r":30,"scale":0.5,"tint":"#d7f4f6"}
+{"t":"light","x":0,"z":0,"y":2,"color":"#ffb55f","power":14,"r":14,"flicker":0}
+{"t":"light","x":0,"z":0,"y":5,"color":"#fff0b8","power":10,"r":18,"flicker":0}
+{"t":"light","x":-22,"z":-16,"y":2,"color":"#4f9ccc","power":6,"r":12,"flicker":0}
+{"t":"player","x":0,"z":6}
+{"t":"rule","on":"every 9","if":"count(drift) < 9","do":"spawn drift 1 at random","once":false}
+{"t":"rule","on":"every 1","if":"near(fire, 7) > 0","do":"add warmth 6; add signal 3","once":false}
+{"t":"rule","on":"every 20","do":"spawn wolf 2 at edge; sfx roar","once":false}
+{"t":"rule","on":"every 35","if":"night > 2","do":"spawn wolfbig 1 at edge; sfx thunder","once":false}
+{"t":"rule","on":"every 1","if":"flare_charge > 0","do":"add rescue 2","once":false}
+{"t":"rule","on":"every 1","if":"rescue > 100","do":"win The rescue flare has been answered.","once":false}
+{"t":"rule","on":"every 1","if":"warmth <= 0","do":"hurt player 10","once":false}
+{"t":"rule","on":"touch player fire","do":"add warmth 10; add signal 5","once":false}
+{"t":"ending","title":"ANSWERED","if":{"rescue":100},"text":"A red flare blooms over the floe. The rescue cutter turns toward your light, and the wolves vanish beneath the snow."}
+{"t":"ending","title":"THE FLAME GOES OUT","if":{"warmth":0},"text":"The ice takes the last of your warmth. Somewhere beyond the white, a flare passes unanswered."}
+{"t":"ending","title":"THE LAST WARM","if":{},"text":"Vesper stands beneath the rescue beacon, one small fire holding back the frozen dark."}

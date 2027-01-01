@@ -6,7 +6,7 @@ import { PREFABS, PREFAB_NAMES, build, rng } from '../core/geo.js';
 import { compose, SONGS, SOUNDS, BEDS, KINDS } from '../core/score.js';
 import { extend, plugins } from '../core/extend.js';
 import { KITS, rulesPrompt, readKit } from '../core/kits.js';
-import { trial } from '../core/trial.js';
+import { trial, mendRules } from '../core/trial.js';
 import { Rules, FLAT, isRules } from '../core/rules.js';
 import { expr, actions } from '../core/lang.js';
 import * as W from '../vendor/walzer/index.js';
@@ -26,6 +26,7 @@ assert.throws(() => check({ t: 'constructor' })); assert.throws(() => check(null
 const a = check({ t: 'actor', id: 'x', hp: 1e9, main: 'url(evil)', body: 'dragon', scale: 'NaN' }); assert.equal(a.hp, 600); assert.equal(a.main, '#8899aa'); assert.equal(a.body, 'humanoid'); assert.equal(a.scale, 1);
 const got = [], bad = [], r = reader((s) => got.push(s.t), (l, e) => bad.push(e)); for (const c of '```json\n{"t":"game","title":"A"}\n{"t":"scene","na') r.push(c); r.push('me":"B"},\nnonsense\n{"t":"zap"}\n{"t":"prop","kind":"rock"}'); r.end(); assert.deepEqual(got, ['game', 'scene', 'prop']); assert.equal(bad.length, 1);
 const lz = parseGame('{"scene":{"name":"W"}}\n{"prop":{"kind":"rock","x":3}'); assert.deepEqual(lz.errors, []); assert.equal(lz.scenes[0].items[0].x, 3);
+const kq = parseGame('{"scene":{"name":"W"}}\n{"t":"scatter","kind":"rock",n":18,"scale":1.6}'); assert.deepEqual(kq.errors, []); assert.equal(kq.scenes[0].items[0].n, 18);
 const sv = parseGame('{"t":"prefab","id":"arch","parts":[["box","stone","#445566",[0,1,0],[1,2,1]],["ball","glow","#ffcc00",[0,2,0,[1,1,1]],["box","metal","#111111",[0,3,0],[1,1,1]]],"light":"#ffcc00"}'); assert.deepEqual(sv.errors, []); assert.equal(sv.prefabs.arch.parts.length, 3);
 const junk = parseGame('{"t":"game","title":"J"}\n{"t":"scene","id":"a"}\n{"t":"prop","kind":"nope"}\n{"t":"spawn","as":"ghost"}\n{"t":"goal","type":"kindle","n":9}\n{"t":"choice","options":[{"text":"x","add":{"zz":1}}]}\n{"t":"ending","title":"E","text":"t","if":{"zz":5}}'); mend(junk);
 const J = junk.scenes[0].items; assert(J.some((i) => i.t === 'player')); assert.deepEqual(J.filter((i) => i.t === 'goal').map((i) => i.type), ['reach']); assert(!J.some((i) => i.kind === 'nope' || i.t === 'spawn')); assert(!junk.endings.at(-1).if || !Object.keys(junk.endings.at(-1).if).length);
@@ -43,5 +44,19 @@ for (const p of [{}, { name: 'a', statements: { prop: { doc: 'x', apply() {} } }
 // the factory: every kit's example parses clean, needs no mending, survives a round trip and passes its own play-test; the rule language cannot reach JavaScript
 for (const k in KITS) { assert(rulesPrompt(k).length > 9000, k); if (!KITS[k].example) continue; const g = parseGame(KITS[k].example); assert.deepEqual(g.errors, [], k); assert.deepEqual(mend(g), [], k); assert.deepEqual(mend(parseGame(serialise(g))), [], k); const t = trial(g); assert(t.ok, k + ': ' + t.problems); for (const m of g.scenes.flatMap((s) => s.items.filter((i) => i.t === 'music'))) tune(compose(m), k); }
 for (const f of files) { const g = parseGame(readFileSync(f, 'utf8')); if (isRules(g)) { const t = trial(g); assert(t.ok, f.pathname + ': ' + t.problems); } }
+// trial() never throws on a broken game: an unwalkable map and an unreachable goal become problems, not crashes
+{
+  const src = readFileSync(at('../studio/games/the-seed-thieves.jsonl'), 'utf8');
+  const blocked = parseGame(src); const m = blocked.scenes[0].items.find((i) => i.t === 'map');
+  m.rows = m.rows.map((r) => r.replace(/[^#P]/g, '#'));
+  let t; assert.doesNotThrow(() => { t = trial(blocked); }, 'trial must report a walled-in map, not throw'); assert(!t.ok, 'a walled-in map must fail its trial');
+  const hollow = parseGame(src); hollow.scenes[0].items.push({ t: 'var', id: 'moonstones', name: 'Moonstones', start: 0, min: 0, max: 9, keep: true });
+  hollow.scenes[0].items.push({ t: 'rule', on: 'when moonstones >= 3', do: 'win', once: false });
+  const h = trial(hollow); assert(!h.ok, 'a win that counts a thing nobody places must fail'); assert(h.problems.some((x) => /moonstones/.test(x)), 'the hollow goal names the counter: ' + h.problems);
+  // a var named like a built-in value must not shadow it: mendRules renames or adopts it
+  const shadow = parseGame(src); shadow.scenes[0].items.push({ t: 'var', id: 'progress', name: 'Progress', start: 0, min: 0, max: 9 });
+  shadow.scenes[0].items.push({ t: 'rule', on: 'when progress >= 3', do: 'add progress 1', once: false });
+  assert.doesNotThrow(() => mendRules(shadow, new Set(Object.keys(shadow.prefabs).concat(PREFAB_NAMES))), 'mendRules copes with a built-in name');
+}
 const known = (n) => n === 'gold'; for (const e of ['constructor', 'gold.constructor', '__proto__', 'fetch(1)', 'gold[0]', 'window', '`x`', '(()=>1)()']) assert.throws(() => expr(e, known), undefined, e); assert.equal(typeof expr('gold * 2 + max(1, 3)', known), 'function'); assert.equal(readKit('<think>racer or puzzle</think> Puzzle.'), 'puzzle');
 console.log(`ok: ${files.length} game file(s), ${PREFAB_NAMES.length} prefabs`);

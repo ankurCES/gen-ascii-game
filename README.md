@@ -15,8 +15,14 @@ A game engine that draws real 3D worlds in coloured ASCII, and builds whole game
 ![Kinds of game: 12](https://img.shields.io/badge/kinds_of_game-12-f5b942?style=flat-square)
 ![Sound: Walzer](https://img.shields.io/badge/sound-Walzer-8a6fd1?style=flat-square)
 ![npm installs: 0](https://img.shields.io/badge/npm_installs-0-2ea44f?style=flat-square)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-2ea44f?style=flat-square)](LICENSE)
+[![Pull requests welcome](https://img.shields.io/badge/pull_requests-welcome-f5b942?style=flat-square)](CONTRIBUTING.md)
 
-[Start](#start) · [Games](#games) · [Make a game](#make-a-game) · [Controls](#controls) · [API](engine/API.md)
+[Start](#start) · [Games](#games) · [Make a game](#make-a-game) · [The film](#the-film) · [Controls](#controls) · [API](engine/API.md) · [Contributing](#contributing)
+
+[![Watch the Astrid film on YouTube: 3D games made of text](docs/film.jpg)](https://youtu.be/Ibti2OSSx1M)
+
+**[Watch the film on YouTube](https://youtu.be/Ibti2OSSx1M)** · 80 seconds, 4K, 60 fps
 
 </div>
 
@@ -57,6 +63,8 @@ coloured text characters — a **3D ASCII game**.
 | **Ghost Ronin** | **Cold Meridian** | **Glacier Velocity** · one prompt |
 | ![The Last Night Train](docs/last-night-train.jpg) | ![Chimewreck](docs/chimewreck.jpg) | ![Thunder Kite](docs/thunder-kite.jpg) |
 | **The Last Night Train** · one prompt | **Chimewreck** · one prompt | **Thunder Kite** · one prompt |
+| ![Seedfall](docs/seedfall.jpg) | ![The Last Flare](docs/the-last-flare.jpg) | ![Spillway Sprint](docs/spillway-sprint.jpg) |
+| **Seedfall** · one prompt | **The Last Flare** · one prompt | **Spillway Sprint** · one prompt |
 
 ## Start
 
@@ -83,8 +91,12 @@ All of them are original: their own names, characters, rules, levels and music.
 | The Last Night Train | council | One decision per station, or type your own |
 | Chimewreck | platformer | Climb the inside of a broken clock |
 | The Wrong Hour | first-person arena | Fight wrong notes in a flooded organ |
+| Seedfall | stealth | Smuggle seeds out of a walled garden, past wardens with lanterns |
+| The Last Flare | survival | Keep a fire alive on an ice floe until the flare is answered |
+| Spillway Sprint | runner | Outrun a flood down a crumbling aqueduct |
+| Glassfall Circuit | racer | The game the film shows being written |
 
-The last seven were each written by the generator from one sentence. They are in the studio, under Play.
+The last eleven were each written by the generator from one sentence. They are in the studio, under Play.
 
 ## Make a game
 
@@ -94,6 +106,10 @@ The last seven were each written by the generator from one sentence. They are in
 4. A test player plays it without a screen. What it finds goes back to the model for one repair.
 
 Kinds: adventure, arena, defence, platformer, racer, runner, puzzle, stealth, survival, flight, council, custom.
+
+## The film
+
+An 80-second film of a prompt becoming a game, then fourteen games in play. [Watch it on YouTube](https://youtu.be/Ibti2OSSx1M). It is staged in three.js, and the source is in [promo/](promo/). The recordings it plays are too large for this repository, so the page links to YouTube when they are missing. Every picture in it is the app itself, drawn frame by frame. The writing of the game is one real 27-second run, sped up. The score is Walzer, like the sound in the games.
 
 ## Controls
 
@@ -114,6 +130,10 @@ Kinds: adventure, arena, defence, platformer, racer, runner, puzzle, stealth, su
 
 Light is physically based, with shadows, bounce light and volumetric fog, and is drawn in characters: small and dense where there is detail, large where it is calm. Character size adjusts by itself to hold 60 fps.
 
+## Contributing
+
+Bug reports, games, plugins and fixes are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md), and please follow the [code of conduct](CODE_OF_CONDUCT.md). Both checks should pass before a pull request:
+
 ```bash
 node engine/tools/check.mjs
 ```
@@ -121,6 +141,13 @@ node engine/tools/check.mjs
 ```bash
 node cold-meridian/check.mjs
 ```
+
+- **Something is broken, or you have an idea:** [open an issue](https://github.com/ankurCES/gen-ascii-game/issues/new/choose)
+- **A security problem:** report it privately, as [SECURITY.md](SECURITY.md) explains
+
+## Licence
+
+[MIT](LICENSE). The libraries and sounds in `engine/vendor/` keep their own licences, which sit beside them.
 
 ## Credits
 
