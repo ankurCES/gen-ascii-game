@@ -20,6 +20,37 @@ A game engine that draws real 3D worlds in coloured ASCII, and builds whole game
 
 </div>
 
+## What is this? An ASCII game engine, in short
+
+Astrid is an **open-source generative ASCII game engine**. A model writes a whole game as data
+(JSON Lines), and a WebGL2 / three.js renderer draws that game as a real 3D world made entirely of
+coloured text characters — a **3D ASCII game**.
+
+- **ASCII renderer** — the 3D scene goes through deferred PBR lighting, a shadow map, screen-space
+  global illumination and ambient occlusion, volumetric light shafts and bloom, then each glyph cell
+  picks the ASCII character whose *shape* best matches the lit pixels (8-region ink matching, 2×4
+  samples per cell): dense small characters where there is detail, one big calm character in empty
+  sky and ground. Output is at least 2160p, at 60 fps.
+- **ASCII animations** — every glyph has a colour, a shimmer and a life of its own: wind-blown
+  grass, glittering water, flickering lanterns, falling petals, skinned characters animated by a
+  bone rig, cloth folds and ink writing that only appears when the story remembers it.
+- **Generative games** — one sentence in the studio becomes a playable game: world, rules, actors,
+  levels, music and goals arrive statement by statement, checked and clamped as they load;
+  `mend()` repairs what is missing. Model output is never executed as code.
+- **Games in the box** — Ghost Ronin (a 3D ASCII samurai action-adventure across six chapters),
+  Cold Meridian (a nuclear-crisis simulation on a hologram Earth with live headlines), plus
+  racers, platformers, puzzles, flight, tower defence and council games — all original.
+- **Nothing to install** — Node 22 and a WebGL2 browser. No npm packages, no build step, no image
+  or model files: the world is procedural, the sound is synthesised (Walzer), the only library is
+  the vendored three.js.
+
+### Keywords and tags
+`ascii game` · `3D ASCII game` · `ascii art game` · `ASCII renderer` · `ASCII animation` ·
+`text art game` · `generative game engine` · `AI generated game` · `LLM game generator` ·
+`text-to-game` · `procedural generation` · `WebGL2` · `three.js` · `GLSL` · `shaders` ·
+`deferred rendering` · `global illumination` · `volumetric lighting` · `procedural audio` ·
+`vibecoding` · `game engine` · `JavaScript` · `Node.js` · `ASCII samurai` · `ghost ronin`
+
 | | | |
 | :---: | :---: | :---: |
 | ![Ghost Ronin](docs/ghost-ronin.jpg) | ![Cold Meridian](docs/cold-meridian.jpg) | ![Glacier Velocity](docs/glacier-velocity.jpg) |
