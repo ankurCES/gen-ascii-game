@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghost Ronin</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block}#e{position:fixed;inset:auto 0 0 0;color:#f0a090;font:14px Menlo,monospace;padding:12px;white-space:pre-wrap}</style>
+</head>
+<body>
+<canvas id="c" aria-label="Ghost Ronin, an ASCII action game. Keyboard: E to begin, WASD to move, J to strike."></canvas><div id="e" role="alert"></div>
+<script type="module">
+import { mount } from '/engine/index.js';
+try {
+  const a = await mount(document.getElementById('c'), { game: await (await fetch('./game.jsonl')).text(), id: 'ghost-ronin', level: +new URLSearchParams(location.search).get('level') || 0 });
+  window.game = a.play;
+} catch (e) { document.getElementById('e').textContent = 'Could not start: ' + e.message + '\nThis game needs WebGL2.'; throw e; }
+</script>
+</body>
+</html>

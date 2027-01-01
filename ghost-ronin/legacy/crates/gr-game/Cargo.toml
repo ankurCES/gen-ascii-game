@@ -1,0 +1,7 @@
+[package]
+name = "gr-game"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+gr-engine = { path = "../gr-engine" }

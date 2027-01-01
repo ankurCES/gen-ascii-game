@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Astrid: embedding a game</title>
+<style>body{margin:0;background:#0b0d10;color:#dfe8ea;font:14px/1.5 Menlo,Consolas,monospace}canvas{display:block}#log{position:fixed;right:12px;top:12px;width:300px;max-height:60vh;overflow:hidden;background:#05090be6;padding:10px;white-space:pre-wrap}</style></head>
+<body>
+<canvas id="c" aria-label="An Astrid game"></canvas><div id="log" role="log">Events appear here.</div>
+<script type="module">
+// The smallest useful integration: a game written inline, your own plugin, and events back to your page.
+import { mount } from '/engine/index.js';
+const game = `{"t":"game","title":"Small Light","tagline":"One shrine, one walk"}
+{"t":"actor","id":"player","name":"Wren","main":"#c9d6e2","accent":"#d8b56a","weapon":"staff","cape":true}
+{"t":"ending","title":"LIT","text":"The valley can find its way home now."}
+{"t":"scene","id":"a","name":"THE VALLEY","biome":"meadow","time":"dusk","size":70,"fog":0.5}
+{"t":"music","mood":"wonder"}
+{"t":"path","pts":[[0,26],[4,8],[-3,-20]],"w":4}
+{"t":"player","x":0,"z":26}
+{"t":"scatter","kind":"rock","n":30}
+{"t":"geyser","x":8,"z":6,"color":"#ffb070"}
+{"t":"lantern_gate","x":4,"z":8}
+{"t":"beacon","x":-3,"z":-14,"name":"The last shrine","text":"It was only waiting to be asked."}
+{"t":"goal","type":"kindle","n":1,"text":"Light the shrine"}`;
+const gate = {
+  name: 'lantern-gate',
+  prefabs: { gatepost: () => ({ r: .4, light: { color: '#ffc070', power: 6, r: 11, y: 3.2 }, parts: [['cyl', 'wood', '#5a3a28', [0, 1.5, 0], [.3, 3, .3]], ['ball', 'glow', '#ffc070', [0, 3.2, 0], [.5, .6, .5]]] }) },
+  statements: { lantern_gate: { doc: 'Two lit posts either side of a path.', f: { x: 'n:-65:65:0', z: 'n:-65:65:0' }, apply: (world, s) => world.place('gatepost', [{ x: s.x - 3, z: s.z }, { x: s.x + 3, z: s.z }]) } },
+  sounds: { bow: ({ song, note }) => song({ bpm: 120, bars: 1, loop: false, tail: 1 }, { a: note('[e5 b5 e6 ~]').sound('kalimba').gain(.6).room(.4) }) },
+};
+const a = await mount(document.getElementById('c'), { game, plugins: [gate], level: 1 }), log = document.getElementById('log');
+a.on('*', (detail, type) => { log.textContent = `${type} ${JSON.stringify(detail)}\n` + log.textContent; });
+a.on('goal', () => a.app.audio.sfx('bow'));
+window.demo = a; window.game = a.play;
+</script>
+</body>
+</html>

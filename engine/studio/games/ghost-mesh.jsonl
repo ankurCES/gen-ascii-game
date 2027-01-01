@@ -1,0 +1,183 @@
+{"t":"game","title":"Ghost Mesh","tagline":"Build your own signal. Stay off theirs.","premise":"In 2049 New Veridia is a zero-trust corporate grid; every device logs you. You are a Signal-Runner with an illegal SDR cyberdeck, smuggling a whistleblower payload across the dead zones by planting off-grid relay nodes, hijacking local frequencies, and staying invisible to automated hunter-killer sweeps."}
+{"t":"stat","id":"noise","name":"RF Noise","start":10}
+{"t":"stat","id":"trust","name":"Crew Trust","start":50}
+{"t":"stat","id":"payload","name":"Payload Integrity","start":60}
+{"t":"actor","id":"player","name":"Signal-Runner","body":"humanoid","main":"#2b2f36","trim":"#1b1e23","accent":"#f0a53a","skin":"#c98f6b","glow":"#f0a53a","head":"visor","weapon":"none","cape":false,"wisp":false,"scale":1,"ai":"npc","hp":100,"speed":3.1,"dmg":6,"boss":false}
+{"t":"actor","id":"deck","name":"SDR Cyberdeck","body":"floater","main":"#17191d","trim":"#0d0f12","accent":"#f0a53a","skin":"#8a6a3a","glow":"#f0a53a","head":"visor","weapon":"none","cape":false,"wisp":true,"scale":0.7,"ai":"npc","hp":40,"speed":2,"dmg":0,"boss":false}
+{"t":"actor","id":"sweeper","name":"Hunter-Killer Sweeper","body":"humanoid","main":"#3a4048","trim":"#20242a","accent":"#7fd4e8","skin":"#6d7681","glow":"#7fd4e8","head":"helm","weapon":"gun","cape":false,"wisp":false,"scale":1.05,"ai":"ranged","hp":60,"speed":2.9,"dmg":11,"boss":false}
+{"t":"actor","id":"drone","name":"Telemetry Drone","body":"floater","main":"#2a2f38","trim":"#171a1f","accent":"#7fd4e8","skin":"#d8b594","glow":"#7fd4e8","head":"visor","weapon":"gun","cape":false,"wisp":true,"scale":0.8,"ai":"ranged","hp":28,"speed":3.6,"dmg":7,"boss":false}
+{"t":"actor","id":"enforcer","name":"Grid Enforcer","body":"humanoid","main":"#4a3f33","trim":"#2b241c","accent":"#e0623a","skin":"#8a6a55","glow":"#e0623a","head":"mask","weapon":"club","cape":false,"wisp":false,"scale":1.1,"ai":"brute","hp":85,"speed":2.6,"dmg":15,"boss":false}
+{"t":"actor","id":"cipher","name":"The Auditor","body":"humanoid","main":"#12151b","trim":"#080a0d","accent":"#c0407a","skin":"#d8b594","glow":"#c0407a","head":"hood","weapon":"none","cape":true,"wisp":false,"scale":1.25,"ai":"brute","hp":220,"speed":2.4,"dmg":18,"boss":true}
+{"t":"actor","id":"contact","name":"Mesh Contact","body":"humanoid","main":"#3c4a3a","trim":"#232c25","accent":"#9fd47a","skin":"#a5765a","glow":"#9fd47a","head":"hood","weapon":"none","cape":false,"wisp":false,"scale":1,"ai":"npc","hp":60,"speed":2.4,"dmg":0,"boss":false}
+{"t":"prefab","id":"relay","parts":[["box","metal","#23262b",[0,0.45,0],[0.6,0.9,0.5],[0,0,0]],["box","glow","#f0a53a",[0,0.95,0.1],[0.34,0.1,0.2],[0,0,0]],["cyl","metal","#3a3f47",[0.22,0.5,0],[0.05,1,0.05],[0,0,0]],["cyl","metal","#3a3f47",[-0.22,0.5,0],[0.05,1,0.05],[0,0,0]],["box","wood","#4a4034",[0,1.35,-0.15],[0.7,0.06,0.4],[0,0,0]],["taper","glow","#ffc36b",[0,1.45,0],[0.05,0.35,0.05],[0,0,0]],["box","metal","#15171b",[0,0.2,0.3],[0.45,0.3,0.15],[0,0,0]],["cyl","holo","#7fd4e8",[0,0.72,0.28],[0.06,0.2,0.06],[0,0,0]]],"r":0.7,"light":"#f0a53a","power":7}
+{"t":"prefab","id":"deckprop","parts":[["box","metal","#181a1f",[0,0.5,0],[0.7,0.25,0.5],[0,0,0]],["box","glow","#e0a33a",[0,0.55,0.2],[0.5,0.12,0.1],[0,0,0]],["box","metal","#101216",[0,0.35,0.28],[0.4,0.1,0.12],[0,0,0]],["box","plaster","#c9c2b4",[0,0.05,0],[0.9,0.1,0.8],[0,0,0]],["cyl","metal","#2a2e34",[0.34,0.3,0],[0.04,0.5,0.04],[0,0,0]],["taper","glow","#7fd4e8",[-0.3,0.8,0],[0.06,0.5,0.06],[0,0,0]],["box","wood","#3f3728",[0,0.18,-0.4],[0.5,0.3,0.2],[0,0,0]]],"r":0.6,"light":"#e0a33a","power":5}
+{"t":"prefab","id":"stingray","parts":[["cyl","stone","#2f343b",[0,3,0],[1.1,6,1.1],[0,0,0]],["cyl","metal","#454b54",[0,6.3,0],[0.6,0.8,0.6],[0,0,0]],["box","metal","#22262c",[0,7.1,0],[3.2,0.5,0.6],[0,0,0]],["taper","glow","#7fd4e8",[0,7.5,0.3],[0.35,0.7,0.35],[0,0,0]],["ring","glow","#9fe8ff",[0,7.6,0.35],[1.6,0.2,1.6],[0,0,0]],["box","metal","#1a1d22",[0,0.6,0],[3,1.2,3],[0,0,0]],["cyl","glow","#e0623a",[1.3,0.5,1.3],[0.08,1,0.08],[0,0,0]]],"r":1.6,"light":"#7fd4e8","power":9}
+{"t":"prefab","id":"beacon_prefab","parts":[["box","stone","#262a30",[0,0.4,0],[1,0.8,1],[0,0,0]],["box","metal","#191c21",[0,0.95,0],[0.8,0.3,0.8],[0,0,0]],["cyl","glow","#f0a53a",[0,1.2,0],[0.18,0.35,0.18],[0,0,0]],["box","metal","#33383f",[0.35,0.9,0],[0.15,0.5,0.15],[0,0,0]],["box","metal","#33383f",[-0.35,0.9,0],[0.15,0.5,0.15],[0,0,0]],["taper","glow","#ffcf7a",[0,1.5,0],[0.05,0.4,0.05],[0,0,0]]],"r":0.8,"light":"#f0a53a","power":6}
+{"t":"prefab","id":"antenna","parts":[["cyl","metal","#2b2f35",[0,2,0],[0.14,4,0.14],[0,0,0]],["box","metal","#1c1f24",[0,0.2,0],[0.9,0.4,0.9],[0,0,0]],["box","glow","#9fd47a",[0.35,2.2,0],[0.4,0.12,0.12],[0,0,0]],["box","glow","#e0623a",[-0.35,3.1,0],[0.4,0.12,0.12],[0,0,0]],["ring","metal","#3c4149",[0,3.6,0],[0.7,0.08,0.7],[0,0,0]],["cyl","metal","#444a52",[0,0.9,0],[0.07,1.6,0.07],[0,0,0]]],"r":0.5,"light":"#9fd47a","power":4}
+{"t":"prefab","id":"nodecache","parts":[["box","metal","#33383e",[0,0.3,0],[1.1,0.6,0.8],[0,0,0]],["box","metal","#191c21",[0,0.65,0],[1,0.2,0.7],[0,0,0]],["box","glow","#7fd4e8",[0,0.4,0.42],[0.5,0.15,0.05],[0,0,0]],["cyl","metal","#4a5058",[0.3,0.75,0],[0.1,0.3,0.1],[0,0,0]],["box","wood","#4a3f30",[0,0.15,-0.4],[0.8,0.3,0.2],[0,0,0]],["cyl","glow","#f0a53a",[-0.35,0.5,0.3],[0.06,0.4,0.06],[0,0,0]]],"r":0.6,"light":"#7fd4e8","power":4}
+{"t":"scene","id":"yard","name":"Dead Relay Yard","subtitle":"Sector 4 — low power, low eyes","size":96,"biome":"city","time":"night","weather":"rain","hills":2,"fog":0.45,"tint":"#2b3239","sky":"#11151b","sun":"#4a5a6b","sunDir":{"x":-0.4,"y":0.5,"z":0.6},"sunSize":0.006,"grass":0.1,"mood":"tense","reveal":26,"wet":0.8,"clouds":0.8,"seed":7}
+{"t":"music","mood":"tense","key":"a:minor","bpm":92,"chords":"Am Am F G Am Em F G","lead":"<[0 3 5 3] [2 2 3 5] [0 0 3 2] [3 5 7 5]>","voice":"pluck","pad":"warm","bass":"pulse","drums":"heart","echo":0.35}
+{"t":"sound","kind":"hum","x":-14,"z":-18,"r":34,"vol":0.5}
+{"t":"sound","kind":"drip","x":8,"z":6,"r":16,"vol":0.45}
+{"t":"mound","x":-30,"z":-30,"r":22,"h":5,"flat":0.2}
+{"t":"mound","x":28,"z":26,"r":18,"h":4,"flat":0.35}
+{"t":"mound","x":0,"z":-42,"r":16,"h":-5,"flat":0}
+{"t":"path","pts":[[-38,38],[-24,26],[-8,18],[4,6],[14,-6],[22,-18],[34,-32]],"w":4.5,"color":"#3a4148"}
+{"t":"array","kind":"wall","layout":"row","x":-36,"z":-6,"n":7,"m":3,"gap":6.5,"r":10,"rot":0,"sweep":180,"face":"along","scale":1.4,"tint":"#333941","jitter":0.15}
+{"t":"array","kind":"wall","layout":"row","x":10,"z":34,"n":6,"m":3,"gap":7,"r":10,"rot":0,"sweep":180,"face":"along","scale":1.2,"tint":"#2e343b","jitter":0.2}
+{"t":"array","kind":"pillar","layout":"arc","x":26,"z":-18,"n":9,"m":3,"gap":4,"r":11,"rot":0,"sweep":300,"face":"along","scale":1.5,"tint":"#3c434b","jitter":0.1}
+{"t":"array","kind":"streetlamp","layout":"row","x":-10,"z":-2,"n":6,"m":3,"gap":9,"r":10,"rot":0,"sweep":180,"face":"along","scale":1,"tint":"#f0a53a","jitter":0}
+{"t":"prop","kind":"stingray","x":-6,"z":-34,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"stingray","x":30,"z":2,"y":0,"rot":0,"scale":0.85}
+{"t":"prop","kind":"relay","x":-22,"z":24,"y":0,"rot":18,"scale":1}
+{"t":"prop","kind":"relay","x":-6,"z":16,"y":0,"rot":-25,"scale":1}
+{"t":"prop","kind":"deckprop","x":-34,"z":34,"y":0,"rot":30,"scale":1}
+{"t":"prop","kind":"beacon_prefab","x":-30,"z":30,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"nodecache","x":10,"z":-4,"y":0,"rot":-40,"scale":1}
+{"t":"prop","kind":"nodecache","x":18,"z":-10,"y":0,"rot":12,"scale":1}
+{"t":"prop","kind":"antenna","x":24,"z":-22,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"antenna","x":-16,"z":8,"y":0,"rot":0,"scale":0.8}
+{"t":"prop","kind":"ruin","x":-28,"z":-14,"y":0,"rot":22,"scale":1.4}
+{"t":"prop","kind":"hut","x":-2,"z":-26,"y":0,"rot":-10,"scale":1.1}
+{"t":"prop","kind":"burnt_hut","x":26,"z":16,"y":0,"rot":40,"scale":1.2}
+{"t":"prop","kind":"streetlamp","x":12,"z":8,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"streetlamp","x":-14,"z":-10,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"vent","x":18,"z":-2,"y":0,"rot":0,"scale":1.1}
+{"t":"scatter","kind":"crate","n":60,"x":0,"z":0,"r":46,"scale":0.8,"tint":"#4b4438"}
+{"t":"scatter","kind":"barrel","n":50,"x":0,"z":0,"r":44,"scale":0.9,"tint":"#3d5a4a"}
+{"t":"scatter","kind":"rock","n":90,"x":0,"z":0,"r":46,"scale":0.6,"tint":"#4b5158"}
+{"t":"scatter","kind":"boulder","n":45,"x":0,"z":0,"r":44,"scale":0.8,"tint":"#454b52"}
+{"t":"light","x":-30,"z":30,"y":2,"color":"#f0a53a","power":14,"r":12,"flicker":0.2}
+{"t":"light","x":-6,"z":-34,"y":8,"color":"#7fd4e8","power":16,"r":22,"flicker":0.35}
+{"t":"light","x":30,"z":2,"y":7,"color":"#9fe8ff","power":12,"r":18,"flicker":0.4}
+{"t":"light","x":18,"z":-10,"y":2,"color":"#e0623a","power":8,"r":10,"flicker":0.15}
+{"t":"player","x":-40,"z":40}
+{"t":"beacon","x":-30,"z":30,"name":"Yard Deadbox","text":"Relay cold. Power restored. Mesh remembers your name.","color":"#f0a53a"}
+{"t":"beacon","x":26,"z":-18,"name":"Arc Deadbox","text":"Signal confirmed. The grid heard you too. Move quiet.","color":"#7fd4e8"}
+{"t":"item","x":-6,"z":16,"name":"Spare Cell","color":"#9fd47a","heal":25}
+{"t":"item","x":12,"z":-4,"name":"Handshake Sampler","color":"#7fd4e8","heal":10}
+{"t":"spawn","as":"sweeper","x":-14,"z":-2,"n":2}
+{"t":"spawn","as":"drone","x":20,"z":-14,"n":3}
+{"t":"spawn","as":"contact","x":-32,"z":32,"n":1,"talk":["You're quieter than the last runner.","Set the relay and I'll hold the corridor."]}
+{"t":"say","when":"start","who":"Signal-Runner","text":"Deck's cold. No corporate handshake. Good. Build the mesh by hand.","x":-40,"z":40,"r":6}
+{"t":"say","when":"near","who":"Signal-Runner","text":"Two sweeps on the arc. I'm dark until they pass.","x":20,"z":-14,"r":10}
+{"t":"say","when":"clear","who":"Signal-Runner","text":"Yard is clean. Mesh is up. Next.","x":-30,"z":30,"r":12}
+{"t":"goal","type":"reach","text":"Reach the yard deadbox","x":-30,"z":30,"n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle 2 deadboxes","x":0,"z":0,"n":2,"secs":40}
+{"t":"goal","type":"collect","text":"Recover 2 supply drops","x":0,"z":0,"n":2,"secs":40}
+{"t":"goal","type":"collect","text":"Collect 2 items","x":0,"z":0,"as":"","n":2,"secs":40}
+{"t":"goal","type":"defeat","text":"Clear the sweepers on the arc","x":0,"z":0,"as":"sweeper","n":1,"secs":40}
+{"t":"goal","type":"survive","text":"Stay dark while the sweep passes","x":0,"z":0,"n":1,"secs":40}
+{"t":"scene","id":"canal","name":"Blackwater Canal","subtitle":"Sector 9 — flooded service spine","size":104,"biome":"marsh","time":"midnight","weather":"rain","hills":1.6,"fog":0.5,"tint":"#26333a","sky":"#0d1218","sun":"#3f5566","sunDir":{"x":0.5,"y":0.4,"z":-0.5},"sunSize":0.005,"grass":0.4,"mood":"mystery","reveal":24,"wet":0.9,"clouds":0.9,"seed":21}
+{"t":"music","mood":"mystery","key":"d:dorian","bpm":78,"chords":"Dm Dm Gm Am Dm F Gm Am","lead":"<[0 2 3 2] [5 3 2 0] [0 3 5 3] [2 0 -2 0]>","voice":"vibes","pad":"breath","bass":"drone","drums":"none","echo":0.55}
+{"t":"sound","kind":"water","x":-10,"z":0,"r":40,"vol":0.55}
+{"t":"sound","kind":"insects","x":20,"z":20,"r":20,"vol":0.3}
+{"t":"mound","x":-34,"z":18,"r":20,"h":4,"flat":0.3}
+{"t":"mound","x":30,"z":-22,"r":20,"h":-4,"flat":0}
+{"t":"path","pts":[[-40,-34],[-26,-20],[-10,-8],[6,4],[18,16],[30,28]],"w":4,"color":"#333c40"}
+{"t":"water","x":0,"z":0,"r":0,"pts":[[-14,-38],[0,-16],[12,4],[24,22],[32,36]],"w":9,"color":"#1d3a42"}
+{"t":"water","x":-30,"z":8,"r":12,"w":6,"color":"#1f3d46"}
+{"t":"array","kind":"pillar","layout":"row","x":-6,"z":-6,"n":7,"m":3,"gap":8,"r":10,"rot":18,"sweep":180,"face":"along","scale":1.4,"tint":"#384349","jitter":0.25}
+{"t":"array","kind":"antenna","layout":"grid","x":22,"z":12,"n":3,"m":3,"gap":8,"r":10,"rot":0,"sweep":180,"face":"along","scale":1.1,"tint":"#9fd47a","jitter":0.1}
+{"t":"array","kind":"streetlamp","layout":"arc","x":6,"z":4,"n":8,"m":3,"gap":4,"r":13,"rot":0,"sweep":280,"face":"along","scale":1,"tint":"#7fd4e8","jitter":0}
+{"t":"prop","kind":"bridge","x":-10,"z":-8,"y":0,"rot":22,"scale":1.1}
+{"t":"prop","kind":"bridge","x":18,"z":16,"y":0,"rot":42,"scale":1.1}
+{"t":"prop","kind":"stingray","x":-24,"z":-26,"y":0,"rot":0,"scale":1.1}
+{"t":"prop","kind":"relay","x":-26,"z":-20,"y":0,"rot":-14,"scale":1}
+{"t":"prop","kind":"relay","x":4,"z":2,"y":0,"rot":22,"scale":1}
+{"t":"prop","kind":"relay","x":22,"z":20,"y":0,"rot":-30,"scale":1}
+{"t":"prop","kind":"nodecache","x":-2,"z":-4,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"nodecache","x":26,"z":24,"y":0,"rot":-20,"scale":1}
+{"t":"prop","kind":"deckprop","x":-36,"z":-30,"y":0,"rot":15,"scale":1}
+{"t":"prop","kind":"beacon_prefab","x":-34,"z":-28,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"antenna","x":-18,"z":-6,"y":0,"rot":0,"scale":0.9}
+{"t":"prop","kind":"ruin","x":14,"z":-18,"y":0,"rot":35,"scale":1.3}
+{"t":"prop","kind":"well","x":8,"z":-10,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"vent","x":-16,"z":10,"y":0,"rot":0,"scale":1.2}
+{"t":"prop","kind":"stone_lantern","x":-8,"z":2,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"stone_lantern","x":16,"z":10,"y":0,"rot":0,"scale":1}
+{"t":"scatter","kind":"reed","n":160,"x":0,"z":0,"r":46,"scale":1.1,"tint":"#4d6350"}
+{"t":"scatter","kind":"rock","n":80,"x":0,"z":0,"r":46,"scale":0.7,"tint":"#3e474d"}
+{"t":"scatter","kind":"mushroom","n":60,"x":0,"z":0,"r":40,"scale":0.9,"tint":"#6f8f7a"}
+{"t":"scatter","kind":"boulder","n":50,"x":0,"z":0,"r":42,"scale":0.8,"tint":"#424a50"}
+{"t":"light","x":-24,"z":-26,"y":8,"color":"#7fd4e8","power":18,"r":24,"flicker":0.4}
+{"t":"light","x":-34,"z":-28,"y":2,"color":"#f0a53a","power":13,"r":12,"flicker":0.2}
+{"t":"light","x":22,"z":20,"y":2,"color":"#9fd47a","power":10,"r":12,"flicker":0.25}
+{"t":"light","x":-10,"z":-8,"y":3,"color":"#e0623a","power":9,"r":14,"flicker":0.3}
+{"t":"player","x":-42,"z":-36}
+{"t":"beacon","x":-34,"z":-28,"name":"Canal Deadbox","text":"Water conducts. Relay's still warm. Feed me the packet.","color":"#f0a53a"}
+{"t":"beacon","x":28,"z":26,"name":"Spine Deadbox","text":"Last hop before the tower. Keep the mesh thin.","color":"#9fd47a"}
+{"t":"item","x":-26,"z":-20,"name":"Power Cell","color":"#f0a53a","heal":25}
+{"t":"item","x":22,"z":20,"name":"Cloned Handshake","color":"#7fd4e8","heal":10}
+{"t":"spawn","as":"drone","x":-14,"z":-6,"n":3}
+{"t":"spawn","as":"sweeper","x":16,"z":8,"n":2}
+{"t":"spawn","as":"enforcer","x":2,"z":-2,"n":2}
+{"t":"spawn","as":"contact","x":-36,"z":-30,"n":1,"talk":["Canal's still wet enough to hide footprints.","Don't answer any voice that isn't mine."]}
+{"t":"say","when":"start","who":"Signal-Runner","text":"Water carries RF. Everything I plant here leaks. Careful.","x":-42,"z":-36,"r":6}
+{"t":"say","when":"near","who":"Signal-Runner","text":"That deepfake used my old call sign. It wasn't me.","x":-14,"z":-6,"r":12}
+{"t":"say","when":"clear","who":"Signal-Runner","text":"Spine is lit. The tower can hear us now.","x":28,"z":26,"r":12}
+{"t":"goal","type":"reach","text":"Cross the canal to the spine deadbox","x":28,"z":26,"n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle 2 canal deadboxes","x":0,"z":0,"n":2,"secs":40}
+{"t":"goal","type":"defeat","text":"Break the drone net in the canal","x":0,"z":0,"as":"drone","n":1,"secs":40}
+{"t":"goal","type":"survive","text":"Hold position while the stingray sweeps","x":0,"z":0,"n":1,"secs":45}
+{"t":"scene","id":"core","name":"The Auditor's Floor","subtitle":"Sector 0 — corporate zero-trust core","size":110,"biome":"city","time":"storm","weather":"rain","hills":2.4,"fog":0.55,"tint":"#2a2632","sky":"#0b0a12","sun":"#6a4a5e","sunDir":{"x":-0.6,"y":0.35,"z":0.3},"sunSize":0.008,"grass":0.05,"mood":"dread","reveal":22,"wet":1,"clouds":1,"seed":33}
+{"t":"music","mood":"dread","key":"f:phrygian","bpm":104,"chords":"Fm Fm Db Eb Ab Fm Bb Eb","lead":"<[0 1 0 3] [4 3 1 0] [0 1 4 3] [1 0 -2 0]>","voice":"bell","pad":"strings","bass":"drive","drums":"ritual","echo":0.5}
+{"t":"sound","kind":"hum","x":0,"z":0,"r":50,"vol":0.6}
+{"t":"sound","kind":"rain","x":-20,"z":20,"r":60,"vol":0.4}
+{"t":"mound","x":-36,"z":-30,"r":24,"h":7,"flat":0.4}
+{"t":"mound","x":34,"z":26,"r":22,"h":6,"flat":0.45}
+{"t":"mound","x":-8,"z":38,"r":18,"h":-6,"flat":0}
+{"t":"path","pts":[[-44,-38],[-28,-26],[-12,-14],[4,-2],[16,10],[28,22],[40,34]],"w":4.5,"color":"#3c3a44"}
+{"t":"array","kind":"pillar","layout":"arc","x":4,"z":-2,"n":11,"m":3,"gap":4,"r":16,"rot":0,"sweep":330,"face":"along","scale":1.8,"tint":"#4a4550","jitter":0.05}
+{"t":"array","kind":"stingray","layout":"grid","x":-16,"z":-12,"n":2,"m":2,"gap":14,"r":10,"rot":0,"sweep":180,"face":"along","scale":1.3,"tint":"#7fd4e8","jitter":0}
+{"t":"array","kind":"streetlamp","layout":"row","x":10,"z":6,"n":7,"m":3,"gap":7,"r":10,"rot":0,"sweep":180,"face":"along","scale":1.1,"tint":"#c0407a","jitter":0}
+{"t":"array","kind":"wall","layout":"row","x":-34,"z":4,"n":8,"m":3,"gap":6,"r":10,"rot":90,"sweep":180,"face":"along","scale":1.5,"tint":"#39343f","jitter":0.1}
+{"t":"prop","kind":"relay","x":-28,"z":-26,"y":0,"rot":10,"scale":1}
+{"t":"prop","kind":"relay","x":0,"z":-6,"y":0,"rot":-18,"scale":1}
+{"t":"prop","kind":"relay","x":24,"z":18,"y":0,"rot":26,"scale":1}
+{"t":"prop","kind":"nodecache","x":-10,"z":-12,"y":0,"rot":0,"scale":1.1}
+{"t":"prop","kind":"nodecache","x":14,"z":8,"y":0,"rot":-25,"scale":1}
+{"t":"prop","kind":"deckprop","x":-40,"z":-34,"y":0,"rot":20,"scale":1}
+{"t":"prop","kind":"beacon_prefab","x":-40,"z":-34,"y":0,"rot":0,"scale":1.2}
+{"t":"prop","kind":"stingray","x":0,"z":-40,"y":0,"rot":0,"scale":1.4}
+{"t":"prop","kind":"antenna","x":30,"z":-14,"y":0,"rot":0,"scale":1.1}
+{"t":"prop","kind":"antenna","x":-22,"z":20,"y":0,"rot":0,"scale":0.9}
+{"t":"prop","kind":"ruin","x":-18,"z":30,"y":0,"rot":15,"scale":1.5}
+{"t":"prop","kind":"altar","x":4,"z":-2,"y":0,"rot":0,"scale":1.6}
+{"t":"prop","kind":"vent","x":20,"z":-8,"y":0,"rot":0,"scale":1.3}
+{"t":"prop","kind":"banner","x":-6,"z":-20,"y":0,"rot":0,"scale":1.2}
+{"t":"prop","kind":"paper_lantern","x":-34,"z":-18,"y":0,"rot":0,"scale":1}
+{"t":"prop","kind":"paper_lantern","x":22,"z":2,"y":0,"rot":0,"scale":1}
+{"t":"scatter","kind":"rock","n":90,"x":0,"z":0,"r":48,"scale":0.6,"tint":"#4c4753"}
+{"t":"scatter","kind":"boulder","n":60,"x":0,"z":0,"r":46,"scale":0.9,"tint":"#443f4a"}
+{"t":"scatter","kind":"crate","n":55,"x":0,"z":0,"r":44,"scale":0.8,"tint":"#4d4436"}
+{"t":"scatter","kind":"barrel","n":45,"x":0,"z":0,"r":42,"scale":0.9,"tint":"#3a4f42"}
+{"t":"light","x":0,"z":-40,"y":10,"color":"#7fd4e8","power":22,"r":30,"flicker":0.4}
+{"t":"light","x":-40,"z":-34,"y":2,"color":"#f0a53a","power":15,"r":14,"flicker":0.2}
+{"t":"light","x":4,"z":-2,"y":3,"color":"#c0407a","power":20,"r":18,"flicker":0.5}
+{"t":"light","x":24,"z":18,"y":2,"color":"#9fd47a","power":9,"r":12,"flicker":0.2}
+{"t":"player","x":-46,"z":-40}
+{"t":"beacon","x":-40,"z":-34,"name":"Core Deadbox","text":"Auditor's floor. Everything you say is evidence. Signal only.","color":"#f0a53a"}
+{"t":"beacon","x":40,"z":34,"name":"Exfil Deadbox","text":"Packet is out. You kept the grid blind. That's the job.","color":"#9fd47a"}
+{"t":"item","x":0,"z":-6,"name":"Power Cell","color":"#f0a53a","heal":30}
+{"t":"item","x":14,"z":8,"name":"Whistleblower Payload","color":"#c0407a","heal":10}
+{"t":"spawn","as":"sweeper","x":-6,"z":-10,"n":3}
+{"t":"spawn","as":"drone","x":14,"z":4,"n":3}
+{"t":"spawn","as":"enforcer","x":-14,"z":2,"n":3}
+{"t":"spawn","as":"cipher","x":4,"z":-2,"n":1}
+{"t":"spawn","as":"contact","x":-42,"z":-36,"n":1,"talk":["Last hop. I'll take the packet from here.","Don't ask who I am on the radio. Ask what's on it."]}
+{"t":"say","when":"start","who":"Signal-Runner","text":"Every camera here is mine. So is the lock. Let's go.","x":-46,"z":-40,"r":6}
+{"t":"say","when":"near","who":"Signal-Runner","text":"Auditor on the floor. Keep the deck in my hand, not theirs.","x":4,"z":-2,"r":14}
+{"t":"say","when":"boss","who":"The Auditor","text":"Your topology is already triangulated. Plant one more node and I know the shape of you.","x":0,"z":0,"r":6}
+{"t":"say","when":"clear","who":"Signal-Runner","text":"Mesh dark. Grid blind. Packet moving.","x":40,"z":34,"r":12}
+{"t":"goal","type":"reach","text":"Reach the core deadbox","x":-40,"z":-34,"n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle 2 core deadboxes","x":0,"z":0,"n":2,"secs":40}
+{"t":"goal","type":"defeat","text":"Defeat the Auditor","x":0,"z":0,"as":"cipher","n":1,"secs":40}
+{"t":"goal","type":"collect","text":"Recover the whistleblower payload","x":0,"z":0,"n":1,"secs":40}
+{"t":"goal","type":"survive","text":"Survive the Auditor's counter-sweep","x":0,"z":0,"n":1,"secs":50}
+{"t":"choice","text":"The Auditor is down and the payload is in your hand. The grid is already rewriting itself to find a new name to blame. What do you do with the last minutes of anonymity?","options":[{"text":"Hand the payload to the contact and vanish into the dead zones","reply":"No name, no face, no frequency. They can triangulate a ghost.","add":{"noise":-20,"trust":15,"payload":10}},{"text":"Broadcast the payload across every relay you've planted","reply":"Let the whole city hear it. The auditors have to choose what to chase.","add":{"noise":30,"trust":-10,"payload":20}},{"text":"Stay silent and let the contact decide what gets out","reply":"Somebody else holds the switch. I hold the mesh.","add":{"noise":-5,"trust":-10,"payload":-15}}]}
+{"t":"say","when":"near","who":"The Auditor","text":"You are an unlicensed transmitter.","x":4,"z":-2,"r":9}
+{"t":"say","when":"near","who":"The Auditor","text":"Every relay you plant is a confession.","x":4,"z":-2,"r":9}
+{"t":"ending","title":"Ghost in the Wire","if":{"noise":-1},"text":"You cut every active relay before you cross the last wall. New Veridia logs a dead zone and files it under weather. Somewhere in the canal a contact burns a handshake and a packet walks out on foot. Nobody ever gets a clean signal of who did it. The Auditor will keep searching for a shape that has no edges."}
+{"t":"ending","title":"Loud Exit","if":{"trust":-1},"text":"You left the relays hot and the crew behind you. The payload went wide and the city turned its attention inward for exactly four minutes — enough to spill the wrong names, wrong faces, wrong people. The Auditor doesn't need your signature when the whole mesh is screaming it. Your contacts go quiet one by one."}
+{"t":"ending","title":"Clean Signal","if":{},"text":"You hand the payload over with the mesh trimmed to its bones, and New Veridia wakes up to a city that functioned all night without a single corporate handshake. The Auditor's counter-sweep finds cold relays and empty logs. Somewhere in the dark, the whistleblower walks out under a name that was never on a grid. Ghost mesh: built by hand, off the books, gone before sunrise."}

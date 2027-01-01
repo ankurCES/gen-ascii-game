@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cold Meridian</title>
+<style>
+html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{display:block}
+#f{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);width:min(760px,92vw);display:none;gap:8px;font:15px Menlo,Consolas,monospace}
+#f.on{display:flex}#f label{position:absolute;bottom:calc(100% + 6px);left:0;color:#9fc4d0}
+#t{flex:1;min-width:0;background:#04090dee;border:1px solid #2c6070;color:#d8f4ff;font:inherit;padding:11px 13px}#t:focus-visible,#f button:focus-visible{outline:2px solid #ffc060;outline-offset:2px}
+#f button{background:#103040;border:1px solid #2c6070;color:#d8f4ff;font:inherit;padding:0 16px;cursor:pointer}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#e{position:fixed;inset:auto 0 0 0;color:#f0a090;font:14px Menlo,monospace;white-space:pre-wrap;padding:0 12px}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Cold Meridian, a crisis simulation drawn in ASCII. Use the arrow keys and Enter to choose orders."></canvas>
+<form id="f"><label for="t" id="l">Message</label><input id="t" maxlength="280" autocomplete="off"><button>Send</button></form>
+<div id="live" aria-live="polite"></div><div id="e" role="alert"></div>
+<script type="module">
+import { App } from '/engine/core/app.js';
+import { Meridian } from './game.js';
+try { const app = new App(document.getElementById('c')), g = new Meridian(app); window.game = g; app.run((dt, real) => g.tick(dt, real)); }
+catch (e) { document.getElementById('e').textContent = 'Could not start: ' + e.message + '\nThis game needs WebGL2.'; throw e; }
+</script>
+</body>
+</html>

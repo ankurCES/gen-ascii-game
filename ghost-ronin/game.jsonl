@@ -1,0 +1,209 @@
+{"t":"game","title":"GHOST RONIN","tagline":"the world is only as wide as what is remembered","premise":"Hoshigawa Province, winter. A lord burns the name-lanterns that prove the valley ever belonged to anyone. A drowned swordsman walks back up the river to light them again, and finds his own hand in the fire."}
+{"t":"stat","id":"honor","name":"Honor","start":50}
+{"t":"stat","id":"mercy","name":"Mercy","start":50}
+{"t":"actor","id":"player","name":"KAZE","main":"#c9d6e4","trim":"#33405c","accent":"#9a2f45","glow":"#7fe0f2","head":"mask","weapon":"sword","wisp":true,"hp":110,"speed":5.5,"dmg":13}
+{"t":"actor","id":"hina","name":"HINA","main":"#f0e8e0","trim":"#a8324a","accent":"#e0b25a","head":"hair","skin":"#e2bf9e","ai":"npc"}
+{"t":"actor","id":"looter","name":"THE BOY","main":"#8a6a48","trim":"#4a3a30","accent":"#6a5a48","head":"bare","scale":0.85,"ai":"coward","hp":20,"speed":3.4}
+{"t":"actor","id":"bandit","name":"ASH-TAKER","main":"#8c4428","trim":"#3c2a24","accent":"#d08a3a","glow":"#ff8a48","head":"bare","weapon":"sword","hp":38,"speed":3,"dmg":9}
+{"t":"actor","id":"spear","name":"GATE SPEAR","main":"#3e5c8c","trim":"#232f48","accent":"#c8b070","glow":"#8fb8ff","head":"helm","weapon":"spear","hp":48,"speed":2.6,"dmg":12}
+{"t":"actor","id":"archer","name":"REED ARCHER","main":"#5c7a40","trim":"#2e3c24","accent":"#c0a060","glow":"#d8f070","head":"hood","weapon":"bow","ai":"ranged","hp":30,"speed":2.5,"dmg":9}
+{"t":"actor","id":"hound","name":"CINDER HOUND","body":"beast","main":"#3a2c2a","trim":"#1e1818","accent":"#e85a20","glow":"#ff7028","ai":"charger","hp":32,"speed":5.2,"dmg":9}
+{"t":"actor","id":"wisp","name":"DROWNED LANTERN","body":"floater","main":"#2c5a6c","trim":"#8fb8c8","glow":"#5cf0d8","ai":"ranged","hp":30,"speed":2,"dmg":9}
+{"t":"actor","id":"jubei","name":"JUBEI, WHO HELD THE GATE","main":"#d8d0c0","trim":"#4a4450","accent":"#b88a30","glow":"#ffd890","head":"topknot","weapon":"sword","cape":true,"scale":1.12,"hp":260,"speed":3.8,"dmg":18,"boss":true}
+{"t":"actor","id":"bell","name":"THE BELL-EATER","body":"giant","main":"#1f4a4c","trim":"#18302f","accent":"#6ad0b0","skin":"#3c7a70","glow":"#50f0d0","head":"horns","weapon":"club","hp":340,"speed":2.9,"dmg":22,"boss":true}
+{"t":"actor","id":"goro","name":"GENERAL GORO","body":"giant","main":"#7a1e1c","trim":"#2a1a1e","accent":"#d8a040","skin":"#b04030","glow":"#ff5038","head":"horns","weapon":"axe","hp":390,"speed":3,"dmg":25,"boss":true}
+{"t":"actor","id":"kurogane","name":"LORD KUROGANE","main":"#1c1a22","trim":"#3a2228","accent":"#c83020","glow":"#ff4a28","head":"helm","weapon":"sword","cape":true,"scale":1.2,"hp":520,"speed":4.3,"dmg":25,"boss":true}
+{"t":"prefab","id":"name_wall","r":0,"light":"#ffb050","power":3,"parts":[["box","wood","#4a3424",[-2.2,1.5,0],[0.2,3,0.2]],["box","wood","#4a3424",[2.2,1.5,0],[0.2,3,0.2]],["box","wood","#5a4030",[0,2.9,0],[5,0.2,0.5]],["box","wood","#5a4030",[0,1.6,0],[4.6,0.1,0.3]],["box","cloth","#e8dcc0",[-1.5,2.3,0],[0.34,1,0.06]],["box","cloth","#e8dcc0",[-0.9,2.3,0],[0.34,1,0.06]],["box","glow","#c88430",[-0.3,2.3,0],[0.34,1,0.06]],["box","cloth","#e8dcc0",[0.4,2.3,0],[0.34,1,0.06]],["box","cloth","#3a3230",[1,2.2,0],[0.34,0.8,0.06],[0,0,0.2]],["box","cloth","#e8dcc0",[1.6,2.3,0],[0.34,1,0.06]]]}
+{"t":"prefab","id":"great_bell","r":1.6,"light":"#58e8d0","power":6,"parts":[["box","wood","#2e2620",[-2,2.4,0],[0.4,4.8,0.4]],["box","wood","#2e2620",[2,2.4,0],[0.4,4.8,0.4]],["box","wood","#2e2620",[0,4.8,0],[5,0.4,0.5]],["taper","metal","#4c6a60",[0,3,0],[1.9,2.4,1.9]],["ring","metal","#7ca090",[0,1.9,0],[2.1,2.1,2],[1.57,0,0]],["ball","glow","#2f9a88",[0,2,0],[0.5,0.6,0.5]],["roof","tile","#24302f",[0,5.6,0],[6.4,1.4,3.6]]]}
+{"t":"prefab","id":"ash_throne","r":1.8,"light":"#ff4a20","power":10,"parts":[["box","stone","#2a2426",[0,0.3,0],[6,0.6,4]],["box","stone","#332a2c",[0,0.8,-0.4],[4,0.5,2.6]],["box","wood","#1c1416",[0,2.4,-1.2],[2.4,3.4,0.4]],["box","wood","#2c1c1c",[0,1.5,-0.4],[2,0.3,1.4]],["blade","glow","#c83a18",[-1.5,3.4,-1.3],[0.3,3,0.2]],["blade","glow","#c83a18",[1.5,3.4,-1.3],[0.3,3,0.2]],["blade","glow","#e85020",[0,4.9,-1.3],[0.5,2.4,0.2]],["ball","metal","#c8983a",[0,3.4,-0.96],[0.7,0.7,0.12]]]}
+{"t":"scene","id":"awai","name":"VILLAGE OF EMBERS","subtitle":"Awai, the night after","size":92,"biome":"forest","time":"dusk","weather":"embers","hills":1.6,"fog":0.42,"grass":0.8,"mood":"sorrow","reveal":24,"seed":11}
+{"t":"music","key":"D:in-sen","bpm":66,"chords":"Dm9 Bbmaj7 Gm9 A7sus4","lead":"<[0 ~ 2 ~ 4 ~ 3 ~] ~ [~ ~ 2 ~ 1 ~ 0 ~] [~ 4 ~ ~ ~ ~ ~ ~]>","voice":"harp","pad":"breath","bass":"drone","drums":"heart","echo":0.45}
+{"t":"path","pts":[[-38,14],[-24,11],[-12,4],[2,3],[16,-4],[28,-3],[38,-9]],"w":3.6}
+{"t":"water","pts":[[-46,32],[-34,23],[-40,6],[-45,-20]],"w":6,"color":"#123a4a"}
+{"t":"prop","kind":"burnt_hut","x":-18,"z":15,"rot":160}
+{"t":"prop","kind":"burnt_hut","x":-9,"z":-5,"rot":20}
+{"t":"prop","kind":"hut","x":5,"z":11,"rot":190}
+{"t":"prop","kind":"burnt_hut","x":11,"z":-10,"rot":-10}
+{"t":"prop","kind":"burnt_hut","x":20,"z":5,"rot":200}
+{"t":"prop","kind":"hut","x":-26,"z":2,"rot":40}
+{"t":"prop","kind":"well","x":-2,"z":8}
+{"t":"prop","kind":"name_wall","x":-5,"z":8.5,"rot":170}
+{"t":"prop","kind":"gate","x":33,"z":-6,"rot":117,"scale":1.15}
+{"t":"prop","kind":"paper_lantern","x":-30,"z":15}
+{"t":"prop","kind":"paper_lantern","x":24,"z":-7}
+{"t":"prop","kind":"barrel","x":8,"z":7}
+{"t":"prop","kind":"crate","x":-14,"z":9,"rot":20}
+{"t":"prop","kind":"banner","x":14,"z":0,"rot":30}
+{"t":"scatter","kind":"maple","n":46}
+{"t":"scatter","kind":"deadtree","n":22}
+{"t":"scatter","kind":"rock","n":26}
+{"t":"scatter","kind":"fern","n":120}
+{"t":"player","x":-36,"z":13.5}
+{"t":"beacon","x":-21,"z":7.5,"name":"Lantern of the Ferryman","color":"#ffb050","text":"He rowed the dead across for nothing and the living for a copper. Nobody else remembers his name. Now you do."}
+{"t":"beacon","x":9,"z":3,"name":"Lantern of Awai","color":"#ff9a48","text":"Forty-one houses. One well. A festival every ninth moon. The light knows all of it, and hands it back to you."}
+{"t":"spawn","as":"bandit","x":-11,"z":6,"n":2}
+{"t":"spawn","as":"bandit","x":4,"z":1,"n":2}
+{"t":"spawn","as":"hound","x":14,"z":-5,"n":2}
+{"t":"spawn","as":"spear","x":22,"z":-3}
+{"t":"spawn","as":"looter","x":17,"z":2}
+{"t":"spawn","as":"hina","x":34.5,"z":-10,"talk":["The river gave you back. I asked it to, every night. I did not ask what it would want.","Kurogane is burning the name-lanterns. No names, no deeds, no villages. By spring this will always have been his land.","Light them again. Where a lantern burns, the world has to remember itself."]}
+{"t":"say","when":"start","who":"KAZE","text":"I know this road by its stones. Past the reach of my own light there is nothing. Not darkness. Nothing."}
+{"t":"say","when":"start","who":"KAZE","text":"So that is what being dead is. The world does not end. It just stops being held."}
+{"t":"say","when":"near","x":-5,"z":5,"r":6,"who":"KAZE","text":"The name wall. Every family in Awai. Someone has started at the left and burned them in order."}
+{"t":"goal","type":"kindle","n":1,"text":"Kindle the lantern by the road"}
+{"t":"goal","type":"defeat","text":"Drive the ash-takers out of Awai"}
+{"t":"goal","type":"kindle","n":2,"text":"Kindle the Lantern of Awai"}
+{"t":"goal","type":"talk","as":"hina","text":"Speak with Hina at the gate"}
+{"t":"choice","text":"The boy who carried the torches is hiding behind the last house. He is perhaps twelve. He is holding a name-slip he could not bring himself to burn.","options":[{"text":"Take the slip. Send him home with the ferryman's story.","reply":"He repeats the ferryman's name until he has it right. That makes two of you.","add":{"honor":10,"mercy":18}},{"text":"Make him hang every burned slip back on the wall, blank.","reply":"It takes him until dawn. He does not look up once. He will remember, but not kindly.","add":{"honor":14,"mercy":-8}},{"text":"Leave him to the cold. He chose his lord.","reply":"You do not look back. The light behind you goes down a little, as if something had leaned away from it.","add":{"honor":-12,"mercy":-18}}]}
+{"t":"scene","id":"gates","name":"THE WEEPING GATES","subtitle":"The bamboo road, moonrise","size":96,"biome":"bamboo","time":"night","weather":"leaves","hills":2.4,"fog":0.55,"grass":0.7,"mood":"mystery","reveal":22,"seed":23}
+{"t":"music","key":"E:hirajoshi","bpm":78,"chords":"Em9 Cmaj7 Am9 Bm7","lead":"<[0 ~ 2 4 ~ ~ 3 ~] [~ 1 ~ ~ 0 ~ ~ ~] [5 ~ 4 2 ~ ~ 3 ~] ~>","voice":"kalimba","pad":"warm","bass":"pulse","drums":"ritual","echo":0.5}
+{"t":"path","pts":[[-40,-20],[-26,-16],[-14,-4],[0,0],[12,8],[24,10],[38,20]],"w":3.4}
+{"t":"prop","kind":"gate","x":-33,"z":-18,"rot":74}
+{"t":"prop","kind":"gate","x":-20,"z":-10,"rot":45}
+{"t":"prop","kind":"gate","x":-7,"z":-2,"rot":74}
+{"t":"prop","kind":"gate","x":6,"z":4,"rot":56}
+{"t":"prop","kind":"gate","x":18,"z":9,"rot":80}
+{"t":"prop","kind":"stone_lantern","x":-24,"z":-18.5}
+{"t":"prop","kind":"stone_lantern","x":-3,"z":3.6}
+{"t":"prop","kind":"paper_lantern","x":13,"z":4.6}
+{"t":"prop","kind":"statue","x":-12,"z":-9,"rot":50}
+{"t":"prop","kind":"statue","x":21,"z":14,"rot":200}
+{"t":"prop","kind":"boulder","x":9,"z":13}
+{"t":"prop","kind":"brazier","x":28,"z":19}
+{"t":"prop","kind":"brazier","x":34,"z":11}
+{"t":"prop","kind":"banner","x":36,"z":25}
+{"t":"prop","kind":"banner","x":40,"z":15}
+{"t":"scatter","kind":"bamboo","n":330}
+{"t":"scatter","kind":"rock","n":30}
+{"t":"scatter","kind":"fern","n":160}
+{"t":"player","x":-38,"z":-19.5}
+{"t":"beacon","x":-10,"z":1.5,"name":"Lantern of the Gatewrights","color":"#ffc060","text":"Nine brothers cut these gates, one for each year of the drought. The rain came at the ninth. They had stopped believing at the sixth."}
+{"t":"spawn","as":"spear","x":-22,"z":-12,"n":2}
+{"t":"spawn","as":"archer","x":-6,"z":-7,"n":1}
+{"t":"spawn","as":"bandit","x":3,"z":1,"n":2}
+{"t":"spawn","as":"archer","x":17,"z":5,"n":2}
+{"t":"spawn","as":"jubei","x":33,"z":17}
+{"t":"say","when":"start","who":"KAZE","text":"Bamboo remembers nothing. It is the same plant for a hundred years. I envy it."}
+{"t":"say","when":"boss","who":"JUBEI, WHO HELD THE GATE","text":"Captain. I held it as long as I could. Then the order came to open it, and the order had your seal on it."}
+{"t":"say","when":"boss","who":"KAZE","text":"I gave no such order."}
+{"t":"say","when":"boss","who":"JUBEI, WHO HELD THE GATE","text":"Then draw, and we will find out which of us the river washed clean."}
+{"t":"goal","type":"reach","x":-14,"z":-4,"text":"Follow the gates into the bamboo"}
+{"t":"goal","type":"kindle","n":1,"text":"Kindle the Lantern of the Gatewrights"}
+{"t":"goal","type":"defeat","as":"jubei","text":"Face Jubei at the last gate"}
+{"t":"choice","text":"Jubei kneels in the cut bamboo with your old seal in his palm. He wants to be told he did right.","options":[{"text":"Tell him he held the gate. Let him carry the seal home.","reply":"He bows to the road, not to you. Somewhere behind him a tenth gate is going to be built.","add":{"honor":14,"mercy":14}},{"text":"Take the seal. Say nothing.","reply":"The wax is yours. You would know that thumbprint anywhere.","add":{"honor":4,"mercy":-8}},{"text":"Finish it. A gate that opens is not a gate.","reply":"The bamboo closes over the place. It is the same plant. It remembers nothing.","add":{"honor":-14,"mercy":-20}}]}
+{"t":"scene","id":"marsh","name":"LANTERN MARSH","subtitle":"The drowned temple, midnight","size":98,"biome":"marsh","time":"midnight","weather":"fireflies","hills":1.1,"fog":0.6,"grass":0.6,"mood":"wonder","reveal":26,"seed":37,"sunSize":0.009,"sunDir":[0.3,0.26,-0.92]}
+{"t":"music","key":"F#:pelog","bpm":60,"chords":"F#m9 Dmaj7 Bm9 C#m7","lead":"<[~ ~ 0 ~ 2 ~ ~ 4] [~ ~ ~ 3 ~ ~ ~ ~] [~ 1 ~ ~ 2 ~ 0 ~] ~>","voice":"vibes","pad":"choir","bass":"drone","drums":"heart","echo":0.7}
+{"t":"path","pts":[[-38,30],[-28,20],[-14,14],[0,10],[6,-6],[16,-18],[32,-28]],"w":3.6}
+{"t":"water","pts":[[-46,2],[-30,6],[-20,20],[-16,44]],"w":8,"color":"#0a3c46"}
+{"t":"water","pts":[[46,10],[20,4],[4,2],[-14,-8],[-44,-22]],"w":9,"color":"#0a3c46"}
+{"t":"water","x":30,"z":24,"r":13,"color":"#0a3c46"}
+{"t":"water","x":-4,"z":-32,"r":12,"color":"#0a3c46"}
+{"t":"prop","kind":"bridge","x":-20.5,"z":17,"rot":112,"scale":1.25}
+{"t":"prop","kind":"bridge","x":3.2,"z":2,"rot":160,"scale":1.35}
+{"t":"prop","kind":"great_bell","x":27,"z":-34,"rot":20}
+{"t":"prop","kind":"pagoda","x":-4,"z":24,"rot":150,"light":"#50e0c8"}
+{"t":"prop","kind":"ruin","x":14,"z":-10,"rot":40}
+{"t":"prop","kind":"ruin","x":22,"z":-19,"rot":140}
+{"t":"prop","kind":"stone_lantern","x":-31,"z":26,"light":"#58e8d0"}
+{"t":"prop","kind":"stone_lantern","x":-10,"z":9,"light":"#7a8cff"}
+{"t":"prop","kind":"stone_lantern","x":11,"z":-16,"light":"#58e8d0"}
+{"t":"prop","kind":"stone_lantern","x":33,"z":-23,"light":"#7a8cff"}
+{"t":"scatter","kind":"deadtree","n":50}
+{"t":"scatter","kind":"reed","n":300}
+{"t":"scatter","kind":"mushroom","n":16}
+{"t":"scatter","kind":"grave","n":24}
+{"t":"player","x":-36,"z":28}
+{"t":"beacon","x":-10,"z":16,"name":"Lantern of the Drowned Temple","color":"#58f0d0","text":"The monks rang the bell for everyone lost to the water. When the water came for the monks, there was nobody left to ring it."}
+{"t":"beacon","x":12,"z":-9,"name":"Lantern of Kaze","color":"#9fd0ff","text":"This one is yours. Ink, and a table, and your own hand pressing the seal. One night of truce, for an open gate. You believed him."}
+{"t":"spawn","as":"wisp","x":-25,"z":14,"n":2}
+{"t":"spawn","as":"bandit","x":-6,"z":12,"n":2}
+{"t":"spawn","as":"wisp","x":8,"z":-3,"n":2}
+{"t":"spawn","as":"spear","x":17,"z":-15,"n":2}
+{"t":"spawn","as":"bell","x":29,"z":-27}
+{"t":"say","when":"start","who":"KAZE","text":"The moon is down there too. The water has kept a whole second sky and told no one."}
+{"t":"say","when":"near","x":3,"z":2,"r":5,"who":"KAZE","text":"I was carried under this bridge. I remember the underside of it."}
+{"t":"say","when":"boss","who":"THE BELL-EATER","text":"Little drowned man. Every name you light, I have already swallowed. Ask me for yours."}
+{"t":"goal","type":"kindle","n":1,"text":"Cross the marsh and kindle the temple lantern"}
+{"t":"goal","type":"kindle","n":2,"text":"Find the lantern that bears your own name"}
+{"t":"goal","type":"defeat","as":"bell","text":"Silence the Bell-Eater"}
+{"t":"choice","text":"The bell hangs free. One note will send the drowned lanterns home. It will also tell the castle exactly where you are.","options":[{"text":"Ring it. Let them go home.","reply":"The lights lift off the water, all of them, and go up the valley in a line. In the castle, someone closes a shutter.","add":{"honor":8,"mercy":22}},{"text":"Leave it silent and take their light with you.","reply":"Cold fire settles in the sword. It is very bright. It is very quiet.","add":{"honor":-8,"mercy":-14}}]}
+{"t":"scene","id":"court","name":"THE IRON COURT","subtitle":"Kurogane Castle, in snow","size":92,"biome":"snow","time":"storm","weather":"snow","hills":1.2,"fog":0.6,"mood":"tense","reveal":25,"seed":41,"sun":"#a8c0ff","sunDir":[-0.5,0.5,-0.6]}
+{"t":"music","key":"C:iwato","bpm":92,"chords":"Cm9 Abmaj7 Fm9 Bbm7","lead":"<[0 ~ ~ 2 ~ 4 ~ 3] [0 ~ 1 ~ 0 ~ ~ ~]>","voice":"piano","pad":"strings","bass":"pulse","drums":"march","echo":0.25}
+{"t":"path","pts":[[-36,0],[-20,0],[-6,0],[10,0],[24,0],[36,0]],"w":6,"color":"#5a5a68"}
+{"t":"prop","kind":"wall","x":-24,"z":-6,"rot":90,"scale":1.5}
+{"t":"prop","kind":"wall","x":-24,"z":6,"rot":90,"scale":1.5}
+{"t":"prop","kind":"wall","x":-24,"z":-12,"rot":90,"scale":1.5}
+{"t":"prop","kind":"wall","x":-24,"z":12,"rot":90,"scale":1.5}
+{"t":"prop","kind":"gate","x":-24,"z":0,"rot":90,"scale":1.4}
+{"t":"prop","kind":"pillar","x":-14,"z":-7}
+{"t":"prop","kind":"pillar","x":-14,"z":7}
+{"t":"prop","kind":"pillar","x":-4,"z":-7}
+{"t":"prop","kind":"pillar","x":-4,"z":7}
+{"t":"prop","kind":"pillar","x":6,"z":-7}
+{"t":"prop","kind":"pillar","x":6,"z":7}
+{"t":"prop","kind":"brazier","x":-17,"z":-5}
+{"t":"prop","kind":"brazier","x":-9,"z":5.5}
+{"t":"prop","kind":"brazier","x":1,"z":-5.5}
+{"t":"prop","kind":"brazier","x":14,"z":9}
+{"t":"prop","kind":"brazier","x":14,"z":-9}
+{"t":"prop","kind":"brazier","x":31,"z":8}
+{"t":"prop","kind":"brazier","x":31,"z":-8}
+{"t":"prop","kind":"banner","x":-20,"z":5,"rot":90}
+{"t":"prop","kind":"banner","x":10,"z":-6,"rot":90}
+{"t":"prop","kind":"banner","x":10,"z":6,"rot":90}
+{"t":"prop","kind":"pagoda","x":38,"z":-16,"rot":-60,"scale":1.3}
+{"t":"prop","kind":"tower","x":34,"z":18}
+{"t":"prop","kind":"tower","x":-28,"z":-20}
+{"t":"prop","kind":"name_wall","x":2,"z":9,"rot":180}
+{"t":"scatter","kind":"pine","n":80}
+{"t":"scatter","kind":"rock","n":30,"tint":"#98a4b8"}
+{"t":"player","x":-35,"z":0}
+{"t":"beacon","x":-9,"z":-5,"name":"Lantern of the Conscripts","color":"#ffb868","text":"Two hundred boys from the river towns. Goro learned every one of their names before he marched them. That is the worst part."}
+{"t":"spawn","as":"spear","x":-16,"z":0,"n":3}
+{"t":"spawn","as":"archer","x":-2,"z":-4,"n":2}
+{"t":"spawn","as":"hound","x":6,"z":3,"n":3}
+{"t":"spawn","as":"archer","x":13,"z":4,"n":1}
+{"t":"spawn","as":"goro","x":25,"z":0}
+{"t":"say","when":"start","who":"KAZE","text":"Snow on the ramparts, and no tracks but mine. They have seen me. They are waiting to see if I am real."}
+{"t":"say","when":"boss","who":"GENERAL GORO","text":"I was told to drown you, and I did it well. I held your head under and counted. You were not even angry. You said thank you."}
+{"t":"say","when":"boss","who":"KAZE","text":"Then you know what I was trying to forget. Move."}
+{"t":"goal","type":"defeat","as":"spear","text":"Break the gate guard"}
+{"t":"goal","type":"kindle","n":1,"text":"Kindle the Lantern of the Conscripts"}
+{"t":"goal","type":"defeat","as":"goro","text":"Defeat General Goro"}
+{"t":"choice","text":"Goro sits down in the snow as if at the end of a long day. Around his neck hang two hundred name-slips on a cord.","options":[{"text":"Salute him, and take the names to hang.","reply":"You say them as you walk. It takes the whole length of the court.","add":{"honor":20,"mercy":8}},{"text":"Cut the cord. Let the wind have them.","reply":"They go up with the snow. For a moment you cannot tell which is which. Then you cannot tell at all.","add":{"honor":-18,"mercy":-8}}]}
+{"t":"scene","id":"crown","name":"CROWN OF ASH","subtitle":"The high keep, black sun","size":78,"biome":"volcanic","time":"eclipse","weather":"ash","hills":2,"fog":0.5,"mood":"tense","reveal":24,"seed":53,"sunSize":0.012}
+{"t":"music","key":"D:harmonic minor","bpm":104,"chords":"Dm Bbmaj7 Gm A7 Dm Cm7 Bbmaj7 A7","lead":"<[0 ~ 2 ~ 4 ~ 3 ~] [5 ~ 4 2 ~ 1 0 ~] [7 ~ 4 ~ 5 ~ 4 ~] [3 ~ 2 ~ 1 ~ ~ ~]>","voice":"choir","pad":"strings","bass":"drive","drums":"taiko","echo":0.35}
+{"t":"path","pts":[[-30,24],[-18,14],[-6,8],[6,0],[18,-12],[24,-20]],"w":5,"color":"#544844"}
+{"t":"prop","kind":"ash_throne","x":25,"z":-24,"rot":-35,"scale":1.3}
+{"t":"prop","kind":"gate","x":-12,"z":11,"rot":117,"scale":1.3}
+{"t":"prop","kind":"pillar","x":4,"z":-8,"scale":1.1}
+{"t":"prop","kind":"pillar","x":14,"z":3,"scale":1.1}
+{"t":"prop","kind":"pillar","x":11,"z":-17,"scale":1.1}
+{"t":"prop","kind":"pillar","x":25,"z":-7,"scale":1.1}
+{"t":"prop","kind":"brazier","x":8,"z":-10}
+{"t":"prop","kind":"brazier","x":19,"z":0}
+{"t":"prop","kind":"brazier","x":16,"z":-22}
+{"t":"prop","kind":"brazier","x":31,"z":-13}
+{"t":"prop","kind":"banner","x":-4,"z":12}
+{"t":"prop","kind":"banner","x":0,"z":0}
+{"t":"prop","kind":"burnt_hut","x":-24,"z":6,"rot":70}
+{"t":"scatter","kind":"deadtree","n":40}
+{"t":"scatter","kind":"boulder","n":22,"tint":"#4a4040"}
+{"t":"scatter","kind":"grave","n":40}
+{"t":"player","x":-28,"z":22}
+{"t":"beacon","x":-5,"z":4.5,"name":"The Last Lantern","color":"#fff0c8","text":"It has no name on it yet. It has been waiting to see what you do."}
+{"t":"spawn","as":"hound","x":-14,"z":13,"n":2}
+{"t":"spawn","as":"bandit","x":-8,"z":8,"n":2}
+{"t":"spawn","as":"spear","x":3,"z":3,"n":2}
+{"t":"spawn","as":"kurogane","x":17,"z":-11}
+{"t":"say","when":"start","who":"KAZE","text":"I sealed the order. I opened the gate. I asked the river to take it out of my head, and it was kind enough to try."}
+{"t":"say","when":"start","who":"HINA","text":"I know. I lit your lantern anyway. I wanted someone to come back who would be sorry."}
+{"t":"say","when":"boss","who":"LORD KUROGANE","text":"You of all men should thank me. I was burning the proof."}
+{"t":"say","when":"boss","who":"KAZE","text":"I know what it says. I want everyone to be able to read it."}
+{"t":"goal","type":"kindle","n":1,"text":"Kindle the last lantern"}
+{"t":"goal","type":"defeat","as":"kurogane","text":"End the reign of Lord Kurogane"}
+{"t":"choice","text":"Kurogane is beaten. The last lantern burns with no name on it, and Hina holds out the brush.","options":[{"text":"Write his name and yours, side by side, with what you both did.","reply":"The ink takes a long time to dry. Neither name looks better for the company. Both are legible.","add":{"honor":24,"mercy":14}},{"text":"Write the names of Awai. Leave yourselves out.","reply":"There is just enough room. The edges of your hands have already begun to go.","add":{"honor":6,"mercy":24}},{"text":"Put the brush down, and put him in the fire.","reply":"It is quick. It is exactly as quiet afterwards as it was before.","add":{"honor":-20,"mercy":-26}}]}
+{"t":"ending","title":"THE NAME ON THE WALL","if":{"honor":75,"mercy":70},"text":"They rebuild the name wall at Awai and hang yours on it, with the whole of the story, the bad half first.\nChildren are made to read it aloud. They complain.\nOn the ninth moon someone always leaves a lantern on the bridge, and someone else always relights it.\nYou are not forgiven. You are remembered. It turns out that is the larger thing."}
+{"t":"ending","title":"THE QUIET LIGHT","if":{"mercy":60},"text":"The valley has its names back and no idea who to thank.\nHina knows. She keeps one blank slip at the end of the wall and dusts it.\nFerrymen say the river runs warm in one place, under the third bridge.\nNobody is afraid of it."}
+{"t":"ending","title":"THE LETTER OF IT","if":{"honor":60},"text":"Every debt is entered. Every gate is guarded.\nThe lanterns burn in straight rows and are inspected at dusk.\nPeople lower their voices on the bamboo road, though they could not tell you why.\nYou kept your word to everyone. It was never quite the word they needed."}
+{"t":"ending","title":"ONE MORE FIRE","text":"The castle burns for three days, and the names with it.\nBy spring there is a new lord, and a story about a masked man who came out of the river.\nIn some versions you were the one with the torch.\nThere is nobody left who can say that is wrong."}

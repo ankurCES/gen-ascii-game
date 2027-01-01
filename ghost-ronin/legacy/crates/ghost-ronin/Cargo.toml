@@ -1,0 +1,8 @@
+[package]
+name = "ghost-ronin"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+gr-engine = { path = "../gr-engine" }
+gr-game = { path = "../gr-game" }

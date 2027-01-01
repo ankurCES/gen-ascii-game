@@ -1,0 +1,121 @@
+{"t":"game","title":"Tide of the Last Lamp","tagline":"Relight the drowned moon before the circling deep finds its voice.","premise":"As the sea swallowed Meridian Moon, keeper Orra Venn climbs between drowned observatories to relight the old signal chain. Each beacon wakes a memory in the black tide, and something immense answers by circling closer. Orra can preserve the settlements ashore or awaken the moon's buried observatory, but the final lamp will reveal what the tide has been guarding."}
+{"t":"stat","id":"mercy","name":"Mercy","start":50}
+{"t":"stat","id":"resolve","name":"Resolve","start":50}
+{"t":"actor","id":"player","name":"Orra Venn","body":"humanoid","main":"#d7d2b5","trim":"#244d66","accent":"#f2b85b","skin":"#b88470","glow":"#f5df9b","head":"hood","weapon":"staff","cape":true,"wisp":true,"scale":1,"ai":"npc","hp":120,"speed":3.1,"dmg":8,"boss":false}
+{"t":"actor","id":"brine_husk","name":"Brine Husk","body":"humanoid","main":"#315e61","trim":"#80a78e","accent":"#92e6df","skin":"#53787a","glow":"#78f4ea","head":"mask","weapon":"claws","cape":false,"wisp":false,"scale":1.05,"ai":"melee","hp":34,"speed":2.5,"dmg":10,"boss":false}
+{"t":"actor","id":"needle_ray","name":"Needle Ray","body":"beast","main":"#24384e","trim":"#6cc9d2","accent":"#f3cf74","skin":"#466b77","glow":"#8ff8f1","head":"horns","weapon":"claws","cape":false,"wisp":false,"scale":1.2,"ai":"charger","hp":28,"speed":3.6,"dmg":9,"boss":false}
+{"t":"actor","id":"choir_stalker","name":"Choir Stalker","body":"humanoid","main":"#4c305d","trim":"#bd86b8","accent":"#ff8dc9","skin":"#695270","glow":"#f58bd1","head":"mask","weapon":"staff","cape":true,"wisp":true,"scale":1.1,"ai":"ranged","hp":42,"speed":2.1,"dmg":12,"boss":false}
+{"t":"actor","id":"moon_warden","name":"The Moon Warden","body":"giant","main":"#102b3b","trim":"#447f89","accent":"#f2b85b","skin":"#1f4552","glow":"#80eee2","head":"horns","weapon":"claws","cape":false,"wisp":false,"scale":2.8,"ai":"brute","hp":260,"speed":1.8,"dmg":24,"boss":true}
+{"t":"prefab","id":"tide_beacon","parts":[["cyl","stone","#5b6c6d",[0,0.4,0],[1.1,0.8,1.1],[0,0,0]],["cyl","metal","#293f48",[0,1.1,0],[0.65,1.4,0.65],[0,0,0]],["ring","metal","#c79a55",[0,2,0],[1.35,0.35,1.35],[0,0,0]],["ball","glow","#ffdc83",[0,2.25,0],[0.55,0.7,0.55],[0,0,0]],["cone","metal","#273d44",[0,3,0],[1.1,1,1.1],[0,0,0]],["box","stone","#697a79",[0,0.1,0],[2.2,0.2,2.2],[0,0,0]]],"r":1.4,"light":"#ffd47c","power":10}
+{"t":"prefab","id":"mooring_spire","parts":[["cyl","stone","#4b6265",[0,0.6,0],[1.4,1.2,1.4],[0,0,0]],["taper","metal","#273f49",[0,2.3,0],[1.6,3.4,1.6],[0,0,0]],["ring","metal","#d2a45f",[0,3.7,0],[1.8,0.3,1.8],[0,0,0]],["ball","glow","#74efe0",[0,4.25,0],[0.48,0.65,0.48],[0,0,0]],["blade","metal","#718b8e",[0,5.2,0],[0.22,2.2,0.9],[0,0,0]],["box","stone","#52696a",[0,0.05,0],[2.6,0.16,2.6],[0,0,0]]],"r":1.7,"light":"#72efe0","power":7}
+{"t":"prefab","id":"bell_stone","parts":[["box","stone","#586a68",[0,0.3,0],[2.2,0.6,2.2],[0,0,0]],["cyl","stone","#72807a",[0,1,0],[1.1,1.5,1.1],[0,0,0]],["dome","stone","#8d9284",[0,1.95,0],[1.55,0.8,1.55],[0,0,0]],["ring","metal","#c39a5a",[0,2.35,0],[1.3,0.18,1.3],[0,0,0]],["ball","glow","#ff9fcb",[0,2.55,0],[0.32,0.45,0.32],[0,0,0]],["box","glow","#83e8dc",[0,0.65,1.12],[0.55,0.35,0.08],[0,0,0]]],"r":1.5,"light":"#f28ec8","power":6}
+{"t":"prefab","id":"drowned_gate","parts":[["box","stone","#526568",[-2.4,2.4,0],[1,4.8,1],[0,0,0]],["box","stone","#526568",[2.4,2.4,0],[1,4.8,1],[0,0,0]],["box","metal","#263f48",[0,4.9,0],[6,1.4,1.2],[0,0,0]],["ring","glow","#67e9df",[0,4.9,0],[2.6,0.35,2.6],[0,0,0]],["cyl","metal","#304a52",[0,1,0],[0.35,2,0.35],[0,0,0]],["ball","glow","#ffcf77",[0,1,0],[0.65,0.75,0.65],[0,0,0]]],"r":3.2,"light":"#66e8df","power":9}
+{"t":"prefab","id":"lens_cage","parts":[["cyl","stone","#485f64",[0,0.4,0],[2.8,0.8,2.8],[0,0,0]],["cyl","metal","#233a45",[0,2.2,0],[2.1,3,2.1],[0,0,0]],["ring","metal","#cda55e",[0,3.7,0],[2.5,0.3,2.5],[0,0,0]],["ball","glow","#fff0ad",[0,2.6,0],[1.35,1.35,1.35],[0,0,0]],["blade","metal","#79918c",[0,4.7,0],[0.25,2.5,1.1],[0,0,0]],["box","glow","#68dcd6",[0,1,2.15],[1.3,0.35,0.12],[0,0,0]]],"r":2.8,"light":"#ffe59a","power":13}
+{"t":"scene","id":"shore","name":"The Salt Stair","subtitle":"The last dry path descends into a sea without stars.","size":84,"biome":"beach","time":"night","weather":"rain","hills":2,"fog":0.72,"tint":"#4d7181","sky":"#081421","sun":"#6e9bad","sunDir":{"x":-0.5,"y":0.7,"z":-0.3},"sunSize":0.009,"grass":0.12,"mood":"mystery","reveal":42,"wet":0.85,"clouds":0.9,"seed":71}
+{"t":"water","x":0,"z":18,"r":27,"w":6,"color":"#123747"}
+{"t":"water","x":0,"z":0,"r":0,"pts":[[-39,4],[-12,8],[18,5],[39,12]],"w":9,"color":"#102f3e"}
+{"t":"mound","x":-18,"z":-22,"r":16,"h":5.5,"flat":0.2}
+{"t":"mound","x":18,"z":-26,"r":18,"h":7,"flat":0.35}
+{"t":"path","pts":[[-27,30],[-19,18],[-12,5],[-5,-8],[2,-24],[8,-37]],"w":4,"color":"#8b9185"}
+{"t":"array","kind":"ruin","layout":"row","x":-29,"z":-18,"n":7,"m":3,"gap":8,"r":10,"rot":8,"sweep":180,"face":"along","scale":1.35,"tint":"#65777a","jitter":0.45}
+{"t":"array","kind":"tide_beacon","layout":"row","x":-20,"z":14,"n":3,"m":3,"gap":12,"r":10,"rot":0,"sweep":180,"face":"along","scale":1,"tint":"#7d8a86","jitter":0}
+{"t":"array","kind":"rock","layout":"arc","x":4,"z":-15,"n":8,"m":3,"gap":4,"r":16,"rot":10,"sweep":260,"face":"in","scale":1.1,"tint":"#506b72","jitter":0.55}
+{"t":"prop","kind":"drowned_gate","x":-11,"z":5,"y":0,"rot":18,"scale":1.1,"tint":"#57727a"}
+{"t":"prop","kind":"bridge","x":5,"z":7,"y":0.6,"rot":82,"scale":1,"tint":"#63736e"}
+{"t":"prop","kind":"brazier","x":-17,"z":19,"y":0,"rot":0,"scale":1.1,"tint":"#9c7159","light":"#ff9d58"}
+{"t":"scatter","kind":"rock","n":72,"x":0,"z":0,"r":39,"scale":0.65,"tint":"#607477"}
+{"t":"scatter","kind":"deadtree","n":34,"x":0,"z":-5,"r":38,"scale":0.8,"tint":"#68756f"}
+{"t":"scatter","kind":"reed","n":58,"x":0,"z":18,"r":24,"scale":0.75,"tint":"#527d72"}
+{"t":"light","x":-17,"z":19,"y":2,"color":"#ff9d58","power":12,"r":10,"flicker":0.45}
+{"t":"light","x":-11,"z":5,"y":4,"color":"#61e6dc","power":10,"r":12,"flicker":0.15}
+{"t":"player","x":-27,"z":30}
+{"t":"beacon","x":-19,"z":17,"name":"Lowwater Beacon","text":"First light. The tide can hear you now.","color":"#ffd47c"}
+{"t":"item","x":-7,"z":-1,"name":"Keeper's Oil Flask","color":"#ffbe6b","heal":20}
+{"t":"spawn","as":"brine_husk","x":-15,"z":2,"n":2}
+{"t":"spawn","as":"needle_ray","x":1,"z":-19,"n":2}
+{"t":"say","when":"start","who":"Orra Venn","text":"Three lamps remain. If the fourth stays dark, nobody ashore will know where to run.","x":0,"z":0,"r":6}
+{"t":"say","when":"near","who":"Lowwater Beacon","text":"A warm answer rolls beneath the steps.","x":-19,"z":17,"r":5}
+{"t":"goal","type":"kindle","text":"Kindle the Lowwater Beacon","x":0,"z":0,"n":1,"secs":40}
+{"t":"goal","type":"reach","text":"Cross the drowned causeway","x":8,"z":-37,"n":1,"secs":40}
+{"t":"goal","type":"defeat","text":"Clear the watchers from the causeway","x":0,"z":0,"n":1,"secs":40}
+{"t":"say","when":"near","who":"Brine Husk","text":"The bell says leave. We stayed to listen.","x":-15,"z":2,"r":9}
+{"t":"say","when":"near","who":"Needle Ray","text":"It circles beneath the lamps. Count the rings.","x":1,"z":-19,"r":9}
+{"t":"scene","id":"archive","name":"The Sunken Archive","subtitle":"Books float upright in rooms the moon forgot.","size":84,"biome":"marsh","time":"midnight","weather":"rain","hills":3,"fog":0.66,"tint":"#557b79","sky":"#06151f","sun":"#7899a6","sunDir":{"x":0.4,"y":0.6,"z":0.2},"sunSize":0.006,"grass":0.42,"mood":"wonder","reveal":38,"wet":0.95,"clouds":1,"seed":413}
+{"t":"water","x":-12,"z":-9,"r":24,"w":6,"color":"#123f48"}
+{"t":"water","x":15,"z":16,"r":20,"w":6,"color":"#173847"}
+{"t":"mound","x":-24,"z":-22,"r":14,"h":4,"flat":0.4}
+{"t":"mound","x":24,"z":-16,"r":17,"h":6.5,"flat":0.25}
+{"t":"mound","x":-4,"z":22,"r":13,"h":-3.5,"flat":0}
+{"t":"path","pts":[[8,-37],[4,-24],[10,-12],[18,0],[15,15],[6,27],[-4,36]],"w":4,"color":"#7c8980"}
+{"t":"array","kind":"pillar","layout":"grid","x":11,"z":2,"n":3,"m":4,"gap":8,"r":10,"rot":0,"sweep":180,"face":"in","scale":1.4,"tint":"#667b78","jitter":0.35}
+{"t":"array","kind":"bell_stone","layout":"ring","x":15,"z":15,"n":8,"m":3,"gap":4,"r":13,"rot":0,"sweep":300,"face":"out","scale":1.1,"tint":"#777e79","jitter":0.2}
+{"t":"array","kind":"mooring_spire","layout":"row","x":1,"z":-27,"n":4,"m":3,"gap":9,"r":10,"rot":0,"sweep":180,"face":"along","scale":1.2,"tint":"#627b7b","jitter":0}
+{"t":"prop","kind":"lens_cage","x":17,"z":0,"y":1,"rot":0,"scale":1.15,"tint":"#526b70"}
+{"t":"prop","kind":"bridge","x":8,"z":-25,"y":0.5,"rot":85,"scale":1.05,"tint":"#66756f"}
+{"t":"prop","kind":"brazier","x":14,"z":13,"y":0,"rot":0,"scale":1,"tint":"#765c63","light":"#f27fba"}
+{"t":"scatter","kind":"bamboo","n":92,"x":0,"z":0,"r":39,"scale":0.85,"tint":"#5f8877"}
+{"t":"scatter","kind":"rock","n":65,"x":0,"z":0,"r":38,"scale":0.8,"tint":"#50696c"}
+{"t":"scatter","kind":"mushroom","n":48,"x":0,"z":0,"r":35,"scale":0.55,"tint":"#80b99d"}
+{"t":"scatter","kind":"reed","n":70,"x":0,"z":5,"r":38,"scale":0.9,"tint":"#4e766c"}
+{"t":"light","x":17,"z":0,"y":5,"color":"#ffe39a","power":15,"r":16,"flicker":0.08}
+{"t":"light","x":14,"z":13,"y":2.4,"color":"#ef7eb6","power":11,"r":11,"flicker":0.5}
+{"t":"light","x":1,"z":-27,"y":5,"color":"#62e5da","power":8,"r":12,"flicker":0.12}
+{"t":"player","x":8,"z":-37}
+{"t":"beacon","x":18,"z":0,"name":"Archive Lens","text":"The books open. None of them remember the sea.","color":"#ffe39a"}
+{"t":"beacon","x":15,"z":15,"name":"Bellwater Beacon","text":"A voice beneath the bell says your name twice.","color":"#f28ec8"}
+{"t":"item","x":8,"z":-14,"name":"Salt-Sealed Page","color":"#78eadf","heal":10}
+{"t":"item","x":3,"z":24,"name":"Luminous Spore Jar","color":"#c1ff9a","heal":30}
+{"t":"spawn","as":"choir_stalker","x":11,"z":-11,"n":2}
+{"t":"spawn","as":"brine_husk","x":17,"z":10,"n":3}
+{"t":"spawn","as":"needle_ray","x":6,"z":27,"n":2}
+{"t":"say","when":"near","who":"Archive Lens","text":"A thousand drowned pages turn toward the light.","x":18,"z":0,"r":6}
+{"t":"say","when":"near","who":"Bellwater Beacon","text":"Do not give it the name it wants.","x":15,"z":15,"r":6}
+{"t":"goal","type":"kindle","text":"Kindle the Archive Lens and Bellwater Beacon","x":0,"z":0,"n":2,"secs":40}
+{"t":"goal","type":"collect","text":"Recover the salt-sealed page","x":0,"z":0,"n":1,"secs":40}
+{"t":"goal","type":"defeat","text":"Silence the choir in the Archive","x":0,"z":0,"n":1,"secs":40}
+{"t":"choice","text":"The archive opens. Whose memory should guide the final lamp?","options":[{"text":"The families who waited ashore","reply":"Orra closes the book of the drowned. Warm lights will return to the shore.","add":{"mercy":15,"resolve":-5}},{"text":"The keepers who vanished here","reply":"Orra keeps every forgotten name lit, even if the shore receives only a warning.","add":{"resolve":15,"mercy":-5}}]}
+{"t":"say","when":"near","who":"Choir Stalker","text":"We kept the names. The tide kept the names. We are the names.","x":11,"z":-11,"r":9}
+{"t":"say","when":"near","who":"Brine Husk","text":"Do not answer the bell. It learns voices.","x":17,"z":10,"r":9}
+{"t":"say","when":"near","who":"Needle Ray","text":"Below us, the moon is standing on its hands.","x":6,"z":27,"r":9}
+{"t":"scene","id":"observatory","name":"The Inverted Observatory","subtitle":"The last lamp points down into the circling dark.","size":90,"biome":"cave","time":"eclipse","weather":"embers","hills":4,"fog":0.8,"tint":"#675269","sky":"#070b18","sun":"#b06d8e","sunDir":{"x":-0.2,"y":0.8,"z":-0.4},"sunSize":0.012,"grass":0.08,"mood":"tense","reveal":34,"wet":0.7,"clouds":0.8,"seed":908}
+{"t":"water","x":0,"z":0,"r":34,"w":6,"color":"#071d2c"}
+{"t":"water","x":0,"z":0,"r":0,"pts":[[-38,-24],[-8,-20],[20,-28],[40,-18]],"w":11,"color":"#091c2b"}
+{"t":"mound","x":-24,"z":-22,"r":16,"h":8,"flat":0.5}
+{"t":"mound","x":24,"z":-20,"r":17,"h":9,"flat":0.55}
+{"t":"mound","x":-19,"z":20,"r":14,"h":-5,"flat":0.15}
+{"t":"mound","x":20,"z":19,"r":15,"h":-6,"flat":0.1}
+{"t":"path","pts":[[-4,36],[-8,23],[-2,11],[5,2],[4,-12],[-3,-26],[-8,-39]],"w":4,"color":"#7d7478"}
+{"t":"array","kind":"pillar","layout":"ring","x":4,"z":1,"n":8,"m":3,"gap":4,"r":18,"rot":0,"sweep":360,"face":"out","scale":1.8,"tint":"#594f62","jitter":0.25}
+{"t":"array","kind":"tide_beacon","layout":"arc","x":4,"z":1,"n":8,"m":3,"gap":4,"r":23,"rot":200,"sweep":230,"face":"in","scale":1.3,"tint":"#625b68","jitter":0}
+{"t":"array","kind":"mooring_spire","layout":"row","x":-2,"z":-27,"n":5,"m":3,"gap":7,"r":10,"rot":0,"sweep":180,"face":"along","scale":1.35,"tint":"#52646b","jitter":0}
+{"t":"prop","kind":"lens_cage","x":4,"z":1,"y":1.2,"rot":180,"scale":1.45,"tint":"#5b5263"}
+{"t":"prop","kind":"drowned_gate","x":-1,"z":16,"y":0,"rot":-12,"scale":1.2,"tint":"#5c5465"}
+{"t":"prop","kind":"bridge","x":1,"z":-19,"y":0.7,"rot":88,"scale":1.1,"tint":"#625c64"}
+{"t":"prop","kind":"brazier","x":-5,"z":25,"y":0,"rot":0,"scale":1.25,"tint":"#7a4d52","light":"#ff875d"}
+{"t":"prop","kind":"brazier","x":3,"z":-30,"y":0,"rot":0,"scale":1.25,"tint":"#7a4d52","light":"#ff875d"}
+{"t":"scatter","kind":"crystal","n":54,"x":0,"z":0,"r":40,"scale":0.85,"tint":"#687ec2"}
+{"t":"scatter","kind":"rock","n":110,"x":0,"z":0,"r":42,"scale":1.05,"tint":"#4d5968"}
+{"t":"scatter","kind":"deadtree","n":38,"x":0,"z":0,"r":39,"scale":0.9,"tint":"#4f4e58"}
+{"t":"scatter","kind":"grave","n":32,"x":0,"z":0,"r":36,"scale":0.75,"tint":"#666477"}
+{"t":"light","x":4,"z":1,"y":7,"color":"#ffdc88","power":17,"r":20,"flicker":0.12}
+{"t":"light","x":-5,"z":25,"y":2.5,"color":"#ff784f","power":12,"r":12,"flicker":0.6}
+{"t":"light","x":3,"z":-30,"y":2.5,"color":"#ff784f","power":12,"r":12,"flicker":0.6}
+{"t":"light","x":16,"z":-5,"y":5,"color":"#8a7cff","power":12,"r":15,"flicker":0.18}
+{"t":"player","x":-4,"z":36}
+{"t":"beacon","x":-1,"z":16,"name":"Threshold Beacon","text":"The circle tightens. The final lamp waits below.","color":"#f4b95f"}
+{"t":"beacon","x":-3,"z":-26,"name":"Deep Lens","text":"Light the deep, and the shore will see the truth—or the thing beneath it.","color":"#78e8ff"}
+{"t":"item","x":-8,"z":-39,"name":"Heart of the Signal","color":"#f7e6aa","heal":50}
+{"t":"spawn","as":"choir_stalker","x":-3,"z":12,"n":2}
+{"t":"spawn","as":"brine_husk","x":6,"z":-10,"n":3}
+{"t":"spawn","as":"moon_warden","x":4,"z":2,"n":1}
+{"t":"say","when":"boss","who":"The Moon Warden","text":"Bring the last light. We will make a door of it.","x":0,"z":0,"r":6}
+{"t":"say","when":"near","who":"Deep Lens","text":"In the black water, a shape passes beneath the light.","x":-3,"z":-26,"r":7}
+{"t":"goal","type":"defeat","text":"Break the Moon Warden's ring","x":0,"z":0,"as":"moon_warden","n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle the Threshold and Deep lenses","x":0,"z":0,"n":2,"secs":40}
+{"t":"goal","type":"reach","text":"Descend to the Heart of the Signal","x":-8,"z":-39,"n":1,"secs":40}
+{"t":"say","when":"near","who":"Choir Stalker","text":"A name is a rope. We will not let you drown alone.","x":-3,"z":12,"r":9}
+{"t":"say","when":"near","who":"Brine Husk","text":"The warden remembers every keeper who chose a shore.","x":6,"z":-10,"r":9}
+{"t":"say","when":"near","who":"The Moon Warden","text":"You think the lamp calls us? It has been calling us since you were born.","x":4,"z":2,"r":9}
+{"t":"ending","title":"A Shore of Warm Windows","if":{"mercy":55},"text":"Orra aims the last beam over the homes. The tide withdraws without being named. By morning, every window on the coast is bright, and no one knows what vast thing now walks openly beneath the sea."}
+{"t":"ending","title":"The Moon's Own Light","if":{"resolve":55},"text":"Orra turns the lens toward the crater and relights the buried observatory. The moon answers with a silver tide, holding the circling shape below until every keeper's name shines across the water. The shore receives a warning, not a rescue."}
+{"t":"ending","title":"The Lamp Between Two Answers","if":{},"text":"Orra splits the beam: warm light reaches the shore, cold light holds the thing beneath. The chain remains lit, the moon remains half-drowned, and each night the black water circles once less than before."}

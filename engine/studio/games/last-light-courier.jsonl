@@ -1,0 +1,126 @@
+{"t":"game","title":"LAST LIGHT COURIER","tagline":"Carry the seed before the city forgets dawn.","premise":"A rain-soaked courier must carry the last living seed through a drowned neon capital, choosing what to awaken or abandon while clockwork wardens hunt the glow."}
+{"t":"stat","id":"mercy","name":"Mercy","start":50}
+{"t":"stat","id":"resolve","name":"Resolve","start":50}
+{"t":"stat","id":"debt","name":"City Debt","start":20}
+{"t":"actor","id":"player","name":"Sable","body":"humanoid","main":"#26364f","trim":"#43d9d0","accent":"#ff4f9a","skin":"#b98268","glow":"#8dffe8","head":"hood","weapon":"staff","cape":true,"wisp":true,"scale":1,"ai":"npc","hp":120,"speed":3.8,"dmg":14,"boss":false}
+{"t":"actor","id":"warden","name":"Clockwork Warden","body":"humanoid","main":"#384454","trim":"#b9c7d0","accent":"#ff3d68","skin":"#7d8b98","glow":"#ff315f","head":"visor","weapon":"sword","cape":false,"wisp":false,"scale":1,"ai":"charger","hp":55,"speed":3.1,"dmg":13,"boss":false}
+{"t":"actor","id":"spinner","name":"Needle Spinner","body":"humanoid","main":"#253b3e","trim":"#67f0df","accent":"#f1d34c","skin":"#6d8585","glow":"#48ffe2","head":"mask","weapon":"staff","cape":false,"wisp":false,"scale":0.9,"ai":"ranged","hp":42,"speed":2.4,"dmg":10,"boss":false}
+{"t":"actor","id":"archivist","name":"The Last Archivist","body":"humanoid","main":"#51415f","trim":"#d9b9ff","accent":"#61f7ff","skin":"#c2a58f","glow":"#b8f8ff","head":"hood","weapon":"none","cape":true,"wisp":true,"scale":1,"ai":"npc","hp":90,"speed":2.7,"dmg":8,"boss":false}
+{"t":"actor","id":"harbinger","name":"Rain Harbinger","body":"giant","main":"#202a38","trim":"#8ca3ad","accent":"#ff2f78","skin":"#788894","glow":"#ff3979","head":"helm","weapon":"axe","cape":true,"wisp":false,"scale":1.8,"ai":"brute","hp":240,"speed":2.2,"dmg":24,"boss":true}
+{"t":"prefab","id":"seedlantern","parts":[["cyl","metal","#263c46",[0,0,0],[0.7,2.6,0.7],[0,0,0]],["cyl","glow","#7dffe4",[0,1.1,0],[0.42,1.8,0.42],[0,0,0]],["ring","metal","#d56cff",[0,1.3,0],[1.1,1.1,1.1],[0,0,0]],["dome","plain","#ff73cf",[0,2.35,0],[0.9,0.8,0.9],[0,0,0]],["cyl","metal","#17252d",[0,-0.7,0],[1.1,0.3,1.1],[0,0,0]],["ball","glow","#b8fff3",[0,2.45,0],[0.3,0.3,0.3],[0,0,0]]],"r":0.8,"light":"#78ffe4","power":9}
+{"t":"prefab","id":"wardenpost","parts":[["cyl","stone","#273946",[0,0,0],[1.8,0.6,1.8],[0,0,0]],["box","metal","#465767",[0,1.5,0],[0.8,3,0.8],[0,0,0]],["ring","metal","#ff4b7d",[0,2.5,0],[1.6,1.6,1.6],[0,0,0]],["cyl","glow","#ff477d",[0,2.5,0],[0.35,2.2,0.35],[0,0,0]],["cone","metal","#91a7b1",[0,4,0],[1.2,1.6,1.2],[0,0,0]],["ball","glow","#ffd1e6",[0,4.8,0],[0.25,0.25,0.25],[0,0,0]]],"r":0.9,"light":"#ff477d","power":7}
+{"t":"scene","id":"canal","name":"The Weeping Market","subtitle":"Where every reflection keeps a memory.","size":86,"biome":"city","time":"night","weather":"rain","hills":2,"fog":0.55,"tint":"#536b82","sky":"#111a2a","sun":"#6b8db7","sunDir":{"x":-0.4,"y":0.7,"z":-0.2},"sunSize":0.006,"grass":0.15,"mood":"tense","reveal":28,"wet":0.9,"clouds":0.8,"seed":18}
+{"t":"water","x":0,"z":8,"r":9,"w":6,"color":"#1c7188"}
+{"t":"water","x":0,"z":0,"r":0,"pts":[[-31,-25],[-8,-18],[15,-5],[34,10]],"w":7,"color":"#245d78"}
+{"t":"mound","x":-24,"z":18,"r":16,"h":4,"flat":0.2}
+{"t":"mound","x":25,"z":20,"r":13,"h":3,"flat":0.1}
+{"t":"path","pts":[[-31,31],[-20,18],[-7,10],[2,-3],[18,-12],[31,-28]],"w":4,"color":"#44515c"}
+{"t":"array","kind":"building","layout":"row","x":-24,"z":8,"n":7,"m":1,"gap":7,"r":10,"rot":0,"sweep":180,"face":"along","scale":1.1,"tint":"#263b4c","jitter":0.15}
+{"t":"array","kind":"streetlamp","layout":"row","x":-15,"z":7,"n":8,"m":1,"gap":7,"r":10,"rot":0,"sweep":180,"face":"along","scale":1,"tint":"#6fe9ff","jitter":0}
+{"t":"array","kind":"wardenpost","layout":"arc","x":2,"z":-3,"n":6,"m":1,"gap":5,"r":9,"rot":0,"sweep":220,"face":"in","scale":1,"tint":"#ff477d","jitter":0.1}
+{"t":"prop","kind":"bridge","x":-18,"z":-20,"y":0,"rot":25,"scale":1.4,"tint":"#3c5260"}
+{"t":"prop","kind":"seedlantern","x":-7,"z":10,"y":0,"rot":0,"scale":1.1,"tint":"#8dffe8"}
+{"t":"prop","kind":"seedlantern","x":18,"z":-12,"y":0,"rot":0,"scale":1.1,"tint":"#8dffe8"}
+{"t":"scatter","kind":"crate","n":55,"x":0,"z":0,"r":34,"scale":0.8,"tint":"#536574"}
+{"t":"scatter","kind":"barrel","n":42,"x":0,"z":0,"r":34,"scale":0.9,"tint":"#405966"}
+{"t":"scatter","kind":"paper_lantern","n":65,"x":0,"z":0,"r":35,"scale":0.7,"tint":"#ff70c8"}
+{"t":"scatter","kind":"rock","n":48,"x":0,"z":0,"r":36,"scale":0.7,"tint":"#344957"}
+{"t":"light","x":-7,"z":10,"y":2,"color":"#5fffe2","power":13,"r":13,"flicker":0.1}
+{"t":"light","x":2,"z":-3,"y":4,"color":"#3edcff","power":15,"r":16,"flicker":0.15}
+{"t":"light","x":18,"z":-12,"y":2,"color":"#ff4d9b","power":12,"r":12,"flicker":0.2}
+{"t":"player","x":-31,"z":31}
+{"t":"beacon","x":-20,"z":18,"name":"First Light","text":"The seed drinks this pool of light. One more crossing remains.","color":"#72ffe0"}
+{"t":"beacon","x":18,"z":-12,"name":"Market Memory","text":"The water remembers your footsteps, but not your name.","color":"#ff61c7"}
+{"t":"item","x":-23,"z":24,"name":"Rainmint","color":"#9affdf","heal":30}
+{"t":"item","x":10,"z":-8,"name":"Glass Tonic","color":"#8beaff","heal":30}
+{"t":"spawn","as":"warden","x":-12,"z":2,"n":3}
+{"t":"spawn","as":"spinner","x":13,"z":-17,"n":2}
+{"t":"say","when":"start","who":"Sable","text":"The last seed is warm. The city is colder. Move.","x":0,"z":0,"r":6}
+{"t":"say","when":"near","who":"Sable","text":"A shrine beneath the rain. Kindling it may cost us a little.","x":-20,"z":18,"r":7}
+{"t":"goal","type":"reach","text":"Cross the first drowned ward","x":-7,"z":10,"n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle two city shrines","x":0,"z":0,"n":2,"secs":40}
+{"t":"goal","type":"reach","text":"Reach the eastern lock","x":31,"z":-28,"n":1,"secs":40}
+{"t":"choice","text":"The rain carries a voice from the canal.","options":[{"text":"Follow the voice toward the drowned market.","reply":"Sable turns toward the broken bells.","add":{"mercy":10,"resolve":-5}},{"text":"Keep the seed moving toward the lock.","reply":"The voice sinks beneath the water.","add":{"resolve":10,"debt":5}},{"text":"Answer with the seed's light.","reply":"A pink spark answers from below.","add":{"mercy":5,"debt":-5}}]}
+{"t":"say","when":"near","who":"Clockwork Warden","text":"Keep moving.","x":-12,"z":2,"r":9}
+{"t":"say","when":"near","who":"Clockwork Warden","text":"The seed is not yours.","x":-12,"z":2,"r":9}
+{"t":"say","when":"near","who":"Needle Spinner","text":"Signal is clear.","x":13,"z":-17,"r":9}
+{"t":"say","when":"near","who":"Needle Spinner","text":"Target has green light.","x":13,"z":-17,"r":9}
+{"t":"scene","id":"lock","name":"The Clockwork Lock","subtitle":"A gate of iron, rain, and borrowed thunder.","size":92,"biome":"castle","time":"storm","weather":"rain","hills":3,"fog":0.7,"tint":"#53627a","sky":"#101522","sun":"#6680aa","sunDir":{"x":0.2,"y":0.6,"z":0.4},"sunSize":0.004,"grass":0.08,"mood":"battle","reveal":24,"wet":1,"clouds":1,"seed":42}
+{"t":"water","x":0,"z":0,"r":0,"pts":[[-38,-31],[-18,-18],[0,-4],[18,8],[38,25]],"w":9,"color":"#1b526e"}
+{"t":"mound","x":-25,"z":12,"r":18,"h":6,"flat":0.35}
+{"t":"mound","x":25,"z":-15,"r":17,"h":5,"flat":0.25}
+{"t":"mound","x":0,"z":34,"r":14,"h":-4,"flat":0}
+{"t":"path","pts":[[-35,32],[-22,18],[-8,7],[8,-7],[25,-22],[38,-34]],"w":4,"color":"#4d5963"}
+{"t":"array","kind":"pillar","layout":"grid","x":0,"z":8,"n":5,"m":3,"gap":8,"r":16,"rot":0,"sweep":180,"face":"in","scale":1.4,"tint":"#4b5964","jitter":0.18}
+{"t":"array","kind":"wardenpost","layout":"row","x":-20,"z":7,"n":8,"m":1,"gap":7,"r":12,"rot":0,"sweep":180,"face":"along","scale":1.15,"tint":"#ff477d","jitter":0.08}
+{"t":"array","kind":"ruin","layout":"arc","x":25,"z":-22,"n":7,"m":1,"gap":6,"r":15,"rot":0,"sweep":250,"face":"out","scale":1.5,"tint":"#415463","jitter":0.45}
+{"t":"prop","kind":"gate","x":8,"z":-7,"y":0,"rot":0,"scale":2.1,"tint":"#667681"}
+{"t":"prop","kind":"seedlantern","x":25,"z":-22,"y":0,"rot":0,"scale":1.2,"tint":"#a0ffe9"}
+{"t":"scatter","kind":"pillar","n":38,"x":0,"z":0,"r":38,"scale":1.1,"tint":"#53616b"}
+{"t":"scatter","kind":"rock","n":64,"x":0,"z":0,"r":40,"scale":0.9,"tint":"#394955"}
+{"t":"scatter","kind":"statue","n":25,"x":0,"z":0,"r":36,"scale":1.2,"tint":"#697783"}
+{"t":"scatter","kind":"paper_lantern","n":30,"x":0,"z":0,"r":34,"scale":0.6,"tint":"#ff74bd"}
+{"t":"light","x":-22,"z":18,"y":5,"color":"#51e5ff","power":15,"r":18,"flicker":0.2}
+{"t":"light","x":8,"z":-7,"y":6,"color":"#ff3f78","power":18,"r":20,"flicker":0.25}
+{"t":"light","x":25,"z":-22,"y":3,"color":"#78ffe5","power":14,"r":16,"flicker":0.1}
+{"t":"player","x":-35,"z":32}
+{"t":"beacon","x":-8,"z":7,"name":"Bridge Vigil","text":"The vigil holds. Your wounds close, but the city takes its toll.","color":"#67e8ff"}
+{"t":"beacon","x":25,"z":-22,"name":"Seedlight","text":"The seed shines through the lock. Hold the line.","color":"#7affdf"}
+{"t":"item","x":-27,"z":22,"name":"Clean Water","color":"#8eefff","heal":35}
+{"t":"item","x":18,"z":-16,"name":"Ember Capsule","color":"#ffd166","heal":35}
+{"t":"spawn","as":"warden","x":-12,"z":3,"n":3}
+{"t":"spawn","as":"spinner","x":22,"z":-27,"n":3}
+{"t":"spawn","as":"archivist","x":-24,"z":20,"n":1,"talk":["The seed is not a key. It is a promise. What promise will you keep?"]}
+{"t":"say","when":"start","who":"Sable","text":"Rain tastes like iron. Ahead, the lock is waking.","x":0,"z":0,"r":6}
+{"t":"say","when":"near","who":"The Last Archivist","text":"Every city keeps one debt. Yours is still unpaid.","x":-24,"z":20,"r":7}
+{"t":"goal","type":"reach","text":"Enter the outer lock","x":-8,"z":7,"n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle the lock beacons","x":0,"z":0,"n":2,"secs":40}
+{"t":"goal","type":"defeat","text":"Break the Harbinger's escort","x":0,"z":0,"as":"warden","n":1,"secs":40}
+{"t":"goal","type":"reach","text":"Face the Rain Harbinger","x":38,"z":-34,"n":1,"secs":40}
+{"t":"say","when":"near","who":"Clockwork Warden","text":"The gate belongs to the hours.","x":-12,"z":3,"r":9}
+{"t":"say","when":"near","who":"Clockwork Warden","text":"Turn back, courier.","x":-12,"z":3,"r":9}
+{"t":"say","when":"near","who":"Needle Spinner","text":"Locks synchronized.","x":22,"z":-27,"r":9}
+{"t":"say","when":"near","who":"Needle Spinner","text":"Rain interference detected.","x":22,"z":-27,"r":9}
+{"t":"scene","id":"heart","name":"The Drowned Heart","subtitle":"Where the city keeps its last dawn.","size":98,"biome":"moon","time":"midnight","weather":"rain","hills":4,"fog":0.8,"tint":"#566d8a","sky":"#080d1a","sun":"#7ea8d0","sunDir":{"x":-0.5,"y":0.5,"z":-0.3},"sunSize":0.003,"grass":0.05,"mood":"wonder","reveal":20,"wet":1,"clouds":0.9,"seed":77}
+{"t":"water","x":0,"z":0,"r":17,"w":6,"color":"#17627e"}
+{"t":"water","x":0,"z":0,"r":0,"pts":[[-39,28],[-20,15],[0,0],[22,-16],[40,-31]],"w":11,"color":"#1b5472"}
+{"t":"mound","x":-27,"z":-23,"r":20,"h":8,"flat":0.4}
+{"t":"mound","x":27,"z":24,"r":19,"h":7,"flat":0.35}
+{"t":"mound","x":0,"z":0,"r":14,"h":-3,"flat":0}
+{"t":"path","pts":[[-39,31],[-24,17],[-11,8],[0,0],[12,-9],[26,-20],[40,-32]],"w":4,"color":"#536879"}
+{"t":"array","kind":"pillar","layout":"ring","x":0,"z":0,"n":12,"m":1,"gap":7,"r":17,"rot":0,"sweep":360,"face":"in","scale":1.7,"tint":"#536f83","jitter":0.08}
+{"t":"array","kind":"ruin","layout":"grid","x":-20,"z":-15,"n":4,"m":3,"gap":9,"r":12,"rot":0,"sweep":180,"face":"out","scale":1.4,"tint":"#34495b","jitter":0.4}
+{"t":"prop","kind":"altar","x":0,"z":0,"y":0,"rot":0,"scale":2,"tint":"#7dffe3"}
+{"t":"prop","kind":"seedlantern","x":-11,"z":8,"y":0,"rot":0,"scale":1.4,"tint":"#a3ffe8"}
+{"t":"prop","kind":"seedlantern","x":26,"z":-20,"y":0,"rot":0,"scale":1.4,"tint":"#a3ffe8"}
+{"t":"scatter","kind":"crystal","n":45,"x":0,"z":0,"r":39,"scale":1.1,"tint":"#65e8ff"}
+{"t":"scatter","kind":"rock","n":78,"x":0,"z":0,"r":42,"scale":1,"tint":"#354858"}
+{"t":"scatter","kind":"statue","n":30,"x":0,"z":0,"r":38,"scale":1.3,"tint":"#6e8190"}
+{"t":"scatter","kind":"paper_lantern","n":24,"x":0,"z":0,"r":35,"scale":0.7,"tint":"#ff79c9"}
+{"t":"light","x":0,"z":0,"y":7,"color":"#8dffe5","power":22,"r":24,"flicker":0.08}
+{"t":"light","x":-11,"z":8,"y":4,"color":"#39dfff","power":15,"r":17,"flicker":0.12}
+{"t":"light","x":26,"z":-20,"y":4,"color":"#ff4f9b","power":16,"r":18,"flicker":0.2}
+{"t":"player","x":-39,"z":31}
+{"t":"beacon","x":-11,"z":8,"name":"Blue Promise","text":"A blue flame shelters the seed. It also remembers every road you abandoned.","color":"#56e7ff"}
+{"t":"beacon","x":26,"z":-20,"name":"Rose Promise","text":"Rose fire burns clean. The drowned heart has opened.","color":"#ff65c5"}
+{"t":"item","x":-30,"z":24,"name":"Rainmint","color":"#9affdf","heal":40}
+{"t":"item","x":14,"z":-14,"name":"Glimmer Draught","color":"#a6c9ff","heal":40}
+{"t":"spawn","as":"warden","x":-8,"z":4,"n":4}
+{"t":"spawn","as":"spinner","x":18,"z":-17,"n":3}
+{"t":"spawn","as":"harbinger","x":38,"z":-31,"n":1}
+{"t":"say","when":"start","who":"Sable","text":"Every hour has fallen. Only the seed still keeps time.","x":0,"z":0,"r":6}
+{"t":"say","when":"near","who":"Sable","text":"Blue light for the drowned. Rose light for the living. Both are asking.","x":-11,"z":8,"r":8}
+{"t":"goal","type":"reach","text":"Reach the drowned altar","x":0,"z":0,"n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle the heart shrines","x":0,"z":0,"n":2,"secs":40}
+{"t":"goal","type":"defeat","text":"Defeat the Rain Harbinger","x":0,"z":0,"as":"harbinger","n":1,"secs":40}
+{"t":"goal","type":"reach","text":"Carry the seed to the eastern dawn","x":40,"z":-32,"n":1,"secs":40}
+{"t":"choice","text":"The seed splits between two roots: one beneath the city, one beyond it.","options":[{"text":"Plant it in the drowned heart.","reply":"The canals bloom with impossible leaves.","add":{"mercy":20,"resolve":-10}},{"text":"Carry it beyond the city.","reply":"Sable turns east, refusing the city's last claim.","add":{"resolve":15,"debt":-10}},{"text":"Split its light between both roots.","reply":"Two green flames answer, fragile but alive.","add":{"mercy":10,"resolve":10,"debt":10}}]}
+{"t":"say","when":"near","who":"Clockwork Warden","text":"The seed wakes the city.","x":-8,"z":4,"r":9}
+{"t":"say","when":"near","who":"Clockwork Warden","text":"The city wakes its teeth.","x":-8,"z":4,"r":9}
+{"t":"say","when":"near","who":"Needle Spinner","text":"Rain is conductive.","x":18,"z":-17,"r":9}
+{"t":"say","when":"near","who":"Needle Spinner","text":"Heart signal locked.","x":18,"z":-17,"r":9}
+{"t":"say","when":"near","who":"Rain Harbinger","text":"I am the last hour. Give me the seed, courier.","x":38,"z":-31,"r":9}
+{"t":"say","when":"near","who":"Rain Harbinger","text":"A dawn bought with blood is still dawn.","x":38,"z":-31,"r":9}
+{"t":"ending","title":"A Dawn for the Drowned","if":{"minimum":65},"text":"The seed takes root beneath the rain. Canal glass fills with green, and the city wakes without stealing a single voice from its people."}
+{"t":"ending","title":"The Courier's Sunrise","if":{"minimum":65},"text":"Sable carries the seed beyond the final lock. At dawn, a field of silver leaves rises where the outer road should be."}
+{"t":"ending","title":"The Last Light","if":{},"text":"The seed divides, then goes dark. Somewhere in the drowned city, new roots begin their patient work, waiting for another courier."}

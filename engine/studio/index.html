@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Astrid: describe a world, then walk into it</title><link rel="icon" href="brand/mark-small.svg" type="image/svg+xml">
+<style>
+:root{--ink:#dfe8ea;--dim:#8ba0a6;--line:#2b3f45;--hot:#d8b56a;--bg:#05090bE6;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;background:#000;color:var(--ink);font:14px/1.5 Menlo,Consolas,"DejaVu Sans Mono",monospace;overflow:hidden}
+canvas{position:fixed;inset:0;display:block}
+#p{position:fixed;inset:0 auto 0 0;width:min(440px,100vw);padding:22px 22px 16px;background:linear-gradient(90deg,#05090bF2 82%,transparent);display:flex;flex-direction:column;gap:14px;overflow:auto;transition:transform .35s}
+body.play #p{transform:translateX(-102%);visibility:hidden}
+h1{margin:-26px 0 -30px -14px;line-height:0}h1 img{width:148px;height:148px}h1+p{margin:0;color:var(--dim)}
+label{display:block;margin-bottom:6px}textarea{width:100%;height:112px;resize:vertical;background:#020506;color:var(--ink);border:1px solid var(--line);padding:11px;font:inherit}
+button,.b{font:inherit;color:var(--ink);background:#0d191d;border:1px solid var(--line);padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.b:hover{border-color:var(--hot)}button:disabled{opacity:.45;cursor:default}
+.go{background:var(--hot);color:#1a0f00;border-color:var(--hot);font-weight:700}:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.r{display:flex;gap:8px;flex-wrap:wrap}.s button{font-size:12px;padding:5px 9px;color:var(--dim)}
+#st{min-height:1.5em;color:var(--hot)}#st.bad{color:#ff8f7a}
+#log{flex:1;min-height:110px;margin:0;padding:10px;overflow:auto;background:#020506;border:1px solid var(--line);font-size:11px;line-height:1.55;color:#7f979d;white-space:pre-wrap;overflow-wrap:anywhere}#log b{color:#8fd6c4;font-weight:400}#log i{color:#ff8f7a;font-style:normal}
+h2{margin:4px 0 0;font-size:12px;color:var(--dim);font-weight:400}@media(prefers-reduced-motion:reduce){#p{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Live preview of the world being built"></canvas>
+<main id="p">
+<h1><img src="brand/mark.svg" alt="Astrid" width="148" height="148"></h1><p>Describe a world. Walk into it.</p>
+<form id="f"><label for="t" id="tl">What should the game be?</label><textarea id="t" maxlength="4000" required></textarea>
+<div class="r s" id="ideas" aria-label="Example ideas"></div>
+<div class="r" style="margin-top:12px"><button class="go" id="go">Build it</button><button type="button" id="play" disabled>Play</button><button type="button" id="save" disabled>Save</button><button type="button" id="stop" hidden>Stop</button><button type="button" id="new" hidden>Start over</button></div></form>
+<div id="st" role="status"></div>
+<pre id="log" tabindex="0" aria-label="Statements written by the model"></pre>
+<h2>Play</h2><div class="r"><a class="b" href="/ghost-ronin/">Ghost Ronin</a><a class="b" href="/cold-meridian/">Cold Meridian</a></div>
+<div class="r" id="games"></div>
+</main>
+<script type="module">
+import { App, World, parseGame, generate, games, loadPlugins, mount } from '/engine/index.js';
+import { THREE, U } from '/engine/core/render.js';
+
+const $ = (id) => document.getElementById(id), esc = (s) => s.replace(/[&<]/g, (c) => (c === '&' ? '&amp;' : '&lt;')), q = new URLSearchParams(location.search);
+const app = new App($('c')); let world = null, play = null, game = null, stmts = [], ctl = null, spin = 0, pos = new THREE.Vector3(0, 14, 34), aim = new THREE.Vector3();
+const IDEAS = ['A lighthouse keeper on a drowned moon, relighting beacons while something huge circles under the water', 'Rain-soaked neon canal city where a courier carries the last seed past clockwork wardens', 'A glassblower crosses a desert of giant broken bells to silence a storm', 'Snowbound observatory ruins, a girl and her brass wolf, stars falling as enemies'];
+IDEAS.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.split(' ').slice(0, 4).join(' ') + '...'; b.title = s; b.onclick = () => { $('t').value = s; $('t').focus(); }; $('ideas').append(b); });
+const status = (s, bad) => { $('st').textContent = s; $('st').className = bad ? 'bad' : ''; };
+const ready = () => { const ok = !!game?.scenes.length && !ctl; $('play').disabled = $('save').disabled = !ok; $('new').hidden = !ok; $('go').textContent = ok ? 'Change it' : 'Build it'; $('tl').textContent = ok ? 'What should change?' : 'What should the game be?'; };
+
+// ---- live preview: every validated statement lands in the world the moment it is written
+function show(s, prefabs) { world?.dispose(); app.fx.clear(); world = new World(app.r, s, prefabs, app); world.reveal(0, 0, 90, 16); spin = Math.random() * 6; }
+const preview = (S, prefabs) => { show(S, prefabs); world.load(S.items); };
+let marks = [];
+function stmt(s, g) { stmts.push(s); if (s.t === 'scene') { if (world?.live) world.grass(); show(s, g.prefabs); world.live = true; } else if (s.t === 'prefab') g.prefabs[s.id] = s; else if (world?.live) { if (['player', 'spawn', 'beacon', 'item'].includes(s.t)) { world.keep.push([s.x, s.z, 2.6]); if (s.t === 'beacon') world.lights.push({ x: s.x, y: world.terrain(s.x, s.z) + 2, z: s.z, color: [1, .7, .35], power: 7, r: 14 }); } else world.add(s); } }
+
+async function build(prompt) {
+  ctl = new AbortController(); ready(); $('stop').hidden = false; $('go').disabled = true; $('log').innerHTML = ''; const old = game, current = game?.scenes.length ? serialise(game) : null, live = { prefabs: {} }; stmts = []; let n = 0, bad = 0; const t0 = performance.now(); status(current ? 'Rewriting the world...' : 'Imagining...');
+  const line = (h) => { const L = $('log'), end = L.scrollTop + L.clientHeight > L.scrollHeight - 30; L.insertAdjacentHTML('beforeend', h + '\n'); if (end) L.scrollTop = 1e9; };
+  let g = null; const onStatement = (s) => { n++; stmt(s, live); const { t, ...o } = s; line(`<b>${t}</b> ${esc(String(o.name || o.title || o.text || o.kind || o.id || o.as || '')).slice(0, 90)}`); status(`Building: ${n} statements, ${world ? 'scene ' + stmts.filter((x) => x.t === 'scene').length : 'cast and props'}`); }, onSkip = (l, e) => { bad++; line(`<i>skipped</i> ${esc(e)}`); };
+  try {
+    g = await generate(prompt, { current, signal: ctl.signal, onStatement, onSkip }); game = g; g.fixed.forEach((f) => line(`<i>mended</i> ${esc(f)}`)); preview(g.scenes[0], g.prefabs); $('t').value = ''; status(`${g.game.title}: ${g.scenes.length} scenes, ${n} statements in ${((performance.now() - t0) / 1000).toFixed(0)}s. Ready to play.`);
+  } catch (e) { game = old; status(e.message, true); }
+  ctl = null; done();
+}
+const done = () => { $('stop').hidden = true; $('go').disabled = false; ready(); };
+async function start(level = 0) { if (!game) return; world?.dispose(); world = null; app.fx.clear(); app.r.camera.clearViewOffset(); app.r.shadowSpan = 34; document.body.classList.add('play'); document.activeElement?.blur(); const a = await mount($('c'), { app, game, level, installed: false, onExit: () => { a.destroy(); play = null; window.game = null; document.exitPointerLock?.(); document.body.classList.remove('play'); app.slow = 1; app.in.fight = false; app.audio.places(); app.audio.mood({ intensity: .05 }); preview(game.scenes[0], game.prefabs); $('play').focus(); } }); window.game = play = a.play; }
+async function open(id, go) { try { game = await games.get(id); } catch { return status('Could not open that game.', true); } ready(); status(`${game.game.title}: ${game.game.tagline || ''}`); if (go) await start(+q.get('level') || 0); else preview(game.scenes[0], game.prefabs); }
+async function list() { const L = await games.list(); $('games').replaceChildren(...L.map((g) => { const b = document.createElement('button'); b.textContent = g.title; b.title = g.tagline; b.onclick = () => open(g.id); return b; })); }
+
+$('f').onsubmit = (e) => { e.preventDefault(); const v = $('t').value.trim(); if (v && !ctl) build(v); }; $('t').onkeydown = (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('f').requestSubmit(); };
+$('stop').onclick = () => ctl?.abort(); $('new').onclick = () => { game = null; ready(); status(''); $('log').textContent = ''; $('t').focus(); }; $('play').onclick = () => start(); $('save').onclick = async () => { try { await games.save(game.game.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'untitled', game); status('Saved.'); } catch (e) { status(e.message, true); } list(); };
+await loadPlugins().catch((e) => status(e.message, true)); fetch('/api/v1/status').then((r) => r.json()).then((s) => { if (!s.llm) { status('No model configured. Add LLM_API_KEY, LLM_BASE_URL and LLM_MODEL to .env, then restart.', true); $('go').disabled = true; } });
+list().catch(() => {});
+
+if (q.get('game')) await open(q.get('game'), q.has('play')); else { const g = parseGame(await (await fetch('/ghost-ronin/game.jsonl')).text()); if (!game && !world) preview(g.scenes[1], g.prefabs); }
+window.studio = { build, start, open, get game() { return game; }, get busy() { return !!ctl; } };
+app.run((dt, real) => {
+  if (play) return play.tick(dt, real); if (!world) return; spin += dt * .07; if (app.in.mouse.down) spin -= app.in.look[0] * .005;
+  const c = app.r.camera, mid = world.paths[0]?.pts, [mx, mz] = mid ? mid[mid.length >> 1] : [0, 0], half = world.size * .25, y = Math.max(0, world.terrain(mx, mz)), P = new THREE.Vector3(mx + Math.sin(spin) * half, 0, mz + Math.cos(spin) * half); P.y = Math.max(y + 7, world.terrain(P.x, P.z) + 4.5) + Math.sin(spin * 2) * 1.2;
+  pos.lerp(P, 1 - Math.exp(-real * 1.5)); aim.lerp(new THREE.Vector3(mx, y + 2.6, mz), 1 - Math.exp(-real * 1.5)); c.position.copy(pos); c.lookAt(aim); c.setViewOffset(innerWidth, innerHeight, innerWidth > 900 ? -200 : 0, 0, innerWidth, innerHeight); app.r.focus.set(mx, y, mz); app.r.shadowSpan = 46; U.uFocus.value.set(0, -99, 0); U.uCut.value = 0; world.update(dt);
+});
+// ponytail: one fixed orbit for the preview; press Play to walk around
+</script>
+</body>
+</html>

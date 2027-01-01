@@ -1,0 +1,10 @@
+// node cold-meridian/check.mjs  Balance and safety of the rules, without a browser or a model.
+import assert from 'node:assert/strict';
+import { Sim, offlineScenario, offlineTurn, IDS, defconOf } from './sim.js';
+const seeded = (a) => () => ((a = Math.imul(a ^ (a >>> 15), 2246822519) + 0x6d2b79f5 | 0) >>> 0) / 4294967296;
+const others = (s) => IDS.filter((k) => k !== s.seat), PLAY = { careful: (s, w) => (s.tension > 50 ? [['down'], ['talks', others(s)[w % 8]], ['recon']][w % 3] : ['talks', others(s)[w % 8]]), passive: () => ['hold'], parrot: (s) => ['talks', others(s)[0]], hawk: () => ['up'] }, war = {};
+for (const n in PLAY) { war[n] = 0; for (let g = 0; g < 800; g++) { const s = new Sim(IDS[g % 9], seeded(g * 7919 + 13)); s.scenario(offlineScenario(s.rand)); let l = null; for (let w = 0; w < 20 && !s.over && !l; w++) { const [o, k] = PLAY[n](s, w); s.order(o, k); const d = s.defcon; l = s.respond(offlineTurn(s, o)).launch; if (l) assert(s.tension >= 84, 'no launch from a calm sky'); } if (l) { war[n]++; s.exchange(l.from, l.to, l.scale).forEach((m) => s.impact(m)); s.winter(); assert(s.living > 0 && s.dead >= 0 && (s.dead > 0 || !s.dets)); } else assert.equal(s.over, 'dawn'); } war[n] /= 800; }
+console.log('war rate', war); assert(war.careful < .4 && war.careful > .05, 'careful play usually works, not always'); assert(war.hawk > .9); assert(war.passive > war.careful && war.parrot > war.careful);
+// whatever the model says, the rules hold
+const s = new Sim('us'); s.tension = 20; const r = s.respond({ tension: '1e99', launch: { from: 'ru', to: 'us', scale: 'full' }, events: [{ title: {}, lat: 'x', lon: 3 }, null, 7], powers: { ru: { trust: -9999, alert: -4, line: 'x'.repeat(9999) }, zz: 1 } });
+assert(!r.launch && !s.warning && s.p.ru.trust >= -100 && s.p.ru.line.length <= 150 && s.flash.length === 0); for (const j of [null, 7, 'x', [], { events: 'no' }]) { s.respond(j); s.scenario(j); } assert.deepEqual([10, 30, 55, 75, 90].map(defconOf), [5, 4, 3, 2, 1]); console.log('ok');
