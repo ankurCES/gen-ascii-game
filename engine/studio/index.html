@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Astrid: describe a world, then walk into it</title><link rel="icon" href="brand/mark-small.svg" type="image/svg+xml">
+<title>Astrid: describe a game, then play it</title><link rel="icon" href="brand/mark-small.svg" type="image/svg+xml">
 <style>
 :root{--ink:#dfe8ea;--dim:#8ba0a6;--line:#2b3f45;--hot:#d8b56a;--bg:#05090bE6;color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;background:#000;color:var(--ink);font:14px/1.5 Menlo,Consolas,"DejaVu Sans Mono",monospace;overflow:hidden}
@@ -11,7 +11,7 @@ canvas{position:fixed;inset:0;display:block}
 body.play #p{transform:translateX(-102%);visibility:hidden}
 h1{margin:-26px 0 -30px -14px;line-height:0}h1 img{width:148px;height:148px}h1+p{margin:0;color:var(--dim)}
 label{display:block;margin-bottom:6px}textarea{width:100%;height:112px;resize:vertical;background:#020506;color:var(--ink);border:1px solid var(--line);padding:11px;font:inherit}
-button,.b{font:inherit;color:var(--ink);background:#0d191d;border:1px solid var(--line);padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.b:hover{border-color:var(--hot)}button:disabled{opacity:.45;cursor:default}
+button,.b{font:inherit;color:var(--ink);background:#0d191d;border:1px solid var(--line);padding:8px 13px;cursor:pointer;text-decoration:none;display:inline-block}select{font:inherit;color:var(--ink);background:#0d191d;border:1px solid var(--line);padding:7px 9px}.d{margin:8px 0 0;color:var(--dim);font-size:12px}button:hover,.b:hover{border-color:var(--hot)}button:disabled{opacity:.45;cursor:default}
 .go{background:var(--hot);color:#1a0f00;border-color:var(--hot);font-weight:700}:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
 .r{display:flex;gap:8px;flex-wrap:wrap}.s button{font-size:12px;padding:5px 9px;color:var(--dim)}
 #st{min-height:1.5em;color:var(--hot)}#st.bad{color:#ff8f7a}
@@ -22,9 +22,11 @@ h2{margin:4px 0 0;font-size:12px;color:var(--dim);font-weight:400}@media(prefers
 <body>
 <canvas id="c" aria-label="Live preview of the world being built"></canvas>
 <main id="p">
-<h1><img src="brand/mark.svg" alt="Astrid" width="148" height="148"></h1><p>Describe a world. Walk into it.</p>
+<h1><img src="brand/mark.svg" alt="Astrid" width="148" height="148"></h1><p>Describe any game. Play it a minute later.</p>
 <form id="f"><label for="t" id="tl">What should the game be?</label><textarea id="t" maxlength="4000" required></textarea>
 <div class="r s" id="ideas" aria-label="Example ideas"></div>
+<div class="r" style="margin-top:12px;align-items:center"><label for="k" style="margin:0">Kind</label><select id="k"><option value="auto">let Astrid choose</option></select><button type="button" id="try" hidden>Try an example</button></div>
+<p id="kd" class="d" hidden></p>
 <div class="r" style="margin-top:12px"><button class="go" id="go">Build it</button><button type="button" id="play" disabled>Play</button><button type="button" id="save" disabled>Save</button><button type="button" id="stop" hidden>Stop</button><button type="button" id="new" hidden>Start over</button></div></form>
 <div id="st" role="status"></div>
 <pre id="log" tabindex="0" aria-label="Statements written by the model"></pre>
@@ -32,13 +34,15 @@ h2{margin:4px 0 0;font-size:12px;color:var(--dim);font-weight:400}@media(prefers
 <div class="r" id="games"></div>
 </main>
 <script type="module">
-import { App, World, parseGame, generate, games, loadPlugins, mount } from '/engine/index.js';
+import { App, World, KITS, parseGame, mend, isRules, generate, games, loadPlugins, mount } from '/engine/index.js';
 import { THREE, U } from '/engine/core/render.js';
 
 const $ = (id) => document.getElementById(id), esc = (s) => s.replace(/[&<]/g, (c) => (c === '&' ? '&amp;' : '&lt;')), q = new URLSearchParams(location.search);
 const app = new App($('c')); let world = null, play = null, game = null, stmts = [], ctl = null, spin = 0, pos = new THREE.Vector3(0, 14, 34), aim = new THREE.Vector3();
-const IDEAS = ['A lighthouse keeper on a drowned moon, relighting beacons while something huge circles under the water', 'Rain-soaked neon canal city where a courier carries the last seed past clockwork wardens', 'A glassblower crosses a desert of giant broken bells to silence a storm', 'Snowbound observatory ruins, a girl and her brass wolf, stars falling as enemies'];
+const IDEAS = ['A lighthouse keeper on a drowned moon, relighting beacons while something huge circles under the water', 'Hovercraft race through a canyon of frozen waterfalls, rivals cheat, the ice cracks a little more each lap', 'Defend a greenhouse on Mars from dust beetles by planting strange flowers that shoot', 'A beekeeper moves hives through a walled garden puzzle, every step wakes the wasps', 'You run a night train through a country that is falling apart, one decision per station', 'A burglar cat in a sleeping palace, avoiding lamps and boots', 'Kite pilots fight over a salt desert in a thunderstorm'];
 IDEAS.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.split(' ').slice(0, 4).join(' ') + '...'; b.title = s; b.onclick = () => { $('t').value = s; $('t').focus(); }; $('ideas').append(b); });
+for (const k in KITS) $('k').add(new Option(k, k)); $('k').onchange = () => { const k = KITS[$('k').value]; $('kd').hidden = !k; $('kd').textContent = k ? k.doc : ''; $('try').hidden = !k?.example; }; $('try').onclick = () => sample($('k').value);
+async function sample(k, go = true) { game = parseGame(KITS[k].example); mend(game); ready(); status(`${game.game.title}: ${game.game.tagline}`); if (go) await start(+q.get('level') || 0); else preview(game.scenes[0], game.prefabs); }
 const status = (s, bad) => { $('st').textContent = s; $('st').className = bad ? 'bad' : ''; };
 const ready = () => { const ok = !!game?.scenes.length && !ctl; $('play').disabled = $('save').disabled = !ok; $('new').hidden = !ok; $('go').textContent = ok ? 'Change it' : 'Build it'; $('tl').textContent = ok ? 'What should change?' : 'What should the game be?'; };
 
@@ -53,21 +57,21 @@ async function build(prompt) {
   const line = (h) => { const L = $('log'), end = L.scrollTop + L.clientHeight > L.scrollHeight - 30; L.insertAdjacentHTML('beforeend', h + '\n'); if (end) L.scrollTop = 1e9; };
   let g = null; const onStatement = (s) => { n++; stmt(s, live); const { t, ...o } = s; line(`<b>${t}</b> ${esc(String(o.name || o.title || o.text || o.kind || o.id || o.as || '')).slice(0, 90)}`); status(`Building: ${n} statements, ${world ? 'scene ' + stmts.filter((x) => x.t === 'scene').length : 'cast and props'}`); }, onSkip = (l, e) => { bad++; line(`<i>skipped</i> ${esc(e)}`); };
   try {
-    g = await generate(prompt, { current, signal: ctl.signal, onStatement, onSkip }); game = g; g.fixed.forEach((f) => line(`<i>mended</i> ${esc(f)}`)); preview(g.scenes[0], g.prefabs); $('t').value = ''; status(`${g.game.title}: ${g.scenes.length} scenes, ${n} statements in ${((performance.now() - t0) / 1000).toFixed(0)}s. Ready to play.`);
+    g = await generate(prompt, { kit: $('k').value, current, signal: ctl.signal, onStatement, onSkip, onPhase: (p, kit, notes) => { line(`<b>${p}</b> ${esc(p === 'writing' ? `a ${kit} game` : p === 'repairing' ? `${notes.length} things the play-test found` : p === 'testing' ? 'playing it without a screen' : 'what kind of game this is')}`); if (p !== 'writing') status({ choosing: 'Choosing the kind of game...', testing: 'Play-testing...', repairing: 'Repairing what the play-test found...' }[p]); if (p === 'repairing') notes.forEach((x) => line(`<i>found</i> ${esc(x)}`)); } }); game = g; g.fixed.forEach((f) => line(`<i>mended</i> ${esc(f)}`)); preview(g.scenes[0], g.prefabs); $('t').value = ''; g.trial?.problems.forEach((x) => line(`<i>still open</i> ${esc(x)}`)); status(`${g.game.title} (${g.game.kit || 'adventure'}): ${g.scenes.length} scene${g.scenes.length > 1 ? 's' : ''}, ${n} statements in ${((performance.now() - t0) / 1000).toFixed(0)}s. Ready to play.`);
   } catch (e) { game = old; status(e.message, true); }
   ctl = null; done();
 }
 const done = () => { $('stop').hidden = true; $('go').disabled = false; ready(); };
 async function start(level = 0) { if (!game) return; world?.dispose(); world = null; app.fx.clear(); app.r.camera.clearViewOffset(); app.r.shadowSpan = 34; document.body.classList.add('play'); document.activeElement?.blur(); const a = await mount($('c'), { app, game, level, installed: false, onExit: () => { a.destroy(); play = null; window.game = null; document.exitPointerLock?.(); document.body.classList.remove('play'); app.slow = 1; app.in.fight = false; app.audio.places(); app.audio.mood({ intensity: .05 }); preview(game.scenes[0], game.prefabs); $('play').focus(); } }); window.game = play = a.play; }
 async function open(id, go) { try { game = await games.get(id); } catch { return status('Could not open that game.', true); } ready(); status(`${game.game.title}: ${game.game.tagline || ''}`); if (go) await start(+q.get('level') || 0); else preview(game.scenes[0], game.prefabs); }
-async function list() { const L = await games.list(); $('games').replaceChildren(...L.map((g) => { const b = document.createElement('button'); b.textContent = g.title; b.title = g.tagline; b.onclick = () => open(g.id); return b; })); }
+async function list() { const L = await games.list(); $('games').replaceChildren(...L.map((g) => { const b = document.createElement('button'); b.textContent = `${g.title} · ${g.kind}`; b.title = g.tagline; b.onclick = () => open(g.id); return b; })); }
 
 $('f').onsubmit = (e) => { e.preventDefault(); const v = $('t').value.trim(); if (v && !ctl) build(v); }; $('t').onkeydown = (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('f').requestSubmit(); };
 $('stop').onclick = () => ctl?.abort(); $('new').onclick = () => { game = null; ready(); status(''); $('log').textContent = ''; $('t').focus(); }; $('play').onclick = () => start(); $('save').onclick = async () => { try { await games.save(game.game.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'untitled', game); status('Saved.'); } catch (e) { status(e.message, true); } list(); };
 await loadPlugins().catch((e) => status(e.message, true)); fetch('/api/v1/status').then((r) => r.json()).then((s) => { if (!s.llm) { status('No model configured. Add LLM_API_KEY, LLM_BASE_URL and LLM_MODEL to .env, then restart.', true); $('go').disabled = true; } });
 list().catch(() => {});
 
-if (q.get('game')) await open(q.get('game'), q.has('play')); else { const g = parseGame(await (await fetch('/ghost-ronin/game.jsonl')).text()); if (!game && !world) preview(g.scenes[1], g.prefabs); }
+if (KITS[q.get('kit')]?.example) await sample(q.get('kit'), q.has('play')); else if (q.get('game')) await open(q.get('game'), q.has('play')); else { const g = parseGame(await (await fetch('/ghost-ronin/game.jsonl')).text()); if (!game && !world) preview(g.scenes[1], g.prefabs); }
 window.studio = { build, start, open, get game() { return game; }, get busy() { return !!ctl; } };
 app.run((dt, real) => {
   if (play) return play.tick(dt, real); if (!world) return; spin += dt * .07; if (app.in.mouse.down) spin -= app.in.look[0] * .005;

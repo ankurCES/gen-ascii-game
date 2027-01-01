@@ -1,0 +1,142 @@
+{"t":"game","title":"Starfall at Veyra","tagline":"Follow the falling stars. Keep the old observatory awake.","premise":"Mira, a lantern-bearing mapmaker, travels with Orrin, her mechanical brass wolf, through snowbound observatory ruins while hostile fallen stars corrupt the mountain. Each beacon rekindles a lost sightline, revealing both the route forward and a costly truth about Mira's missing sister."}
+{"t":"stat","id":"mercy","name":"Mercy","start":50}
+{"t":"stat","id":"resolve","name":"Resolve","start":50}
+{"t":"stat","id":"truth","name":"Truth","start":50}
+{"t":"actor","id":"player","name":"Mira","body":"humanoid","main":"#39577d","trim":"#d8e8f3","accent":"#f2b85b","skin":"#d7a989","glow":"#ffd27a","head":"hood","weapon":"staff","cape":true,"wisp":false,"scale":1,"ai":"npc","hp":120,"speed":3.1,"dmg":12,"boss":false}
+{"t":"actor","id":"orrin","name":"Orrin","body":"beast","main":"#9b6a32","trim":"#e2aa4e","accent":"#4b3424","skin":"#6e4928","glow":"#ffd66d","head":"mask","weapon":"claws","cape":false,"wisp":false,"scale":0.85,"ai":"melee","hp":75,"speed":4.2,"dmg":10,"boss":false}
+{"t":"actor","id":"frostmoth","name":"Frostmoth","body":"beast","main":"#8ebfd4","trim":"#e5f7ff","accent":"#546bd2","skin":"#7ca8bb","glow":"#9de8ff","head":"mask","weapon":"none","cape":false,"wisp":false,"scale":0.55,"ai":"ranged","hp":28,"speed":2.5,"dmg":8,"boss":false}
+{"t":"actor","id":"rimehusk","name":"Rimehusk","body":"humanoid","main":"#65788d","trim":"#d9eef5","accent":"#6476c7","skin":"#8296a5","glow":"#8de8ff","head":"helm","weapon":"club","cape":false,"wisp":false,"scale":1.05,"ai":"charger","hp":55,"speed":3.3,"dmg":13,"boss":false}
+{"t":"actor","id":"starhusk","name":"Starhusk","body":"humanoid","main":"#46395f","trim":"#c89be9","accent":"#f0b6ff","skin":"#574a70","glow":"#d38cff","head":"horns","weapon":"axe","cape":true,"wisp":false,"scale":1.15,"ai":"brute","hp":85,"speed":2.8,"dmg":17,"boss":false}
+{"t":"actor","id":"nullwolf","name":"The Null Wolf","body":"beast","main":"#1e2839","trim":"#8e79bd","accent":"#f5d38b","skin":"#202638","glow":"#b391ff","head":"horns","weapon":"claws","cape":false,"wisp":false,"scale":1.7,"ai":"charger","hp":240,"speed":4.6,"dmg":22,"boss":true}
+{"t":"prefab","id":"beacon","parts":[["cyl","stone","#4f6072",[0,0.35,0],[0.72,0.7,0.72],[0,0,0]],["cyl","metal","#a87b3f",[0,0.78,0],[0.48,0.22,0.48],[0,0,0]],["ball","glow","#ffd56b",[0,1.05,0],[0.38,0.38,0.38],[0,0,0]],["ring","metal","#e3b65e",[0,1.02,0],[0.9,0.9,0.9],[0,0,0]],["blade","metal","#c8954b",[0,1.3,0],[0.18,0.75,0.18],[0,0,7]],["cone","glow","#fff0aa",[0,1.55,0],[0.22,0.35,0.22],[0,0,0]]],"r":0.7,"light":"#ffd56b","power":10}
+{"t":"prefab","id":"orrin","parts":[["blob","metal","#9b6a32",[0,0.48,0],[0.62,0.42,1.05],[0,0,0]],["ball","metal","#b9823d",[0,0.78,0.72],[0.48,0.45,0.48],[0,0,0]],["cone","metal","#80552d",[-0.26,1.06,0.62],[0.18,0.55,0.18],[-7,0,-7]],["cone","metal","#80552d",[0.26,1.06,0.62],[0.18,0.55,0.18],[-7,0,7]],["ball","glow","#ffd66d",[-0.2,0.84,1.08],[0.08,0.08,0.08],[0,0,0]],["ball","glow","#ffd66d",[0.2,0.84,1.08],[0.08,0.08,0.08],[0,0,0]],["cyl","metal","#5d3d25",[-0.32,0.25,0],[0.18,0.5,0.18],[0,0,0]],["cyl","metal","#5d3d25",[0.32,0.25,0],[0.18,0.5,0.18],[0,0,0]],["ring","metal","#d7a34a",[0,0.62,-0.75],[0.42,0.42,0.42],[0,0,0]]],"r":0.65,"light":"#ffbd4f","power":4}
+{"t":"prefab","id":"starfall","parts":[["crystal","holo","#8de8ff",[0,1.2,0],[0.32,2.2,0.32],[0,0,0]],["crystal","holo","#a77dff",[0.55,0.8,0],[0.18,1.4,0.18],[0,0,7]],["crystal","holo","#62d9f4",[-0.5,0.75,0],[0.18,1.25,0.18],[0,0,-7]],["ring","glow","#b9f3ff",[0,0.2,0],[0.8,0.8,0.8],[0,0,0]],["blade","holo","#d8c2ff",[0,0.8,0],[0.12,1.4,0.12],[0,0,7]]],"r":0.55,"light":"#8de8ff","power":7}
+{"t":"prefab","id":"orrin_kennel","parts":[["cyl","stone","#4e5d70",[0,0.25,0],[1.3,0.5,1.1],[0,0,0]],["cyl","metal","#9b6a32",[0,0.6,0],[0.8,0.3,0.7],[0,0,0]],["box","wood","#5d3d25",[0,1.2,0],[1.7,1.3,1.4],[0,0,0]],["roof","tile","#29374c",[0,2.05,0],[2,0.65,1.7],[0,0,0]],["ring","glow","#ffd56b",[0,1.45,0.72],[0.38,0.38,0.38],[0,0,0]],["cyl","metal","#c79545",[-0.65,0.8,0.55],[0.14,1.1,0.14],[0,0,0]],["cyl","metal","#c79545",[0.65,0.8,0.55],[0.14,1.1,0.14],[0,0,0]]],"r":1,"light":"#ffbd4f","power":5}
+{"t":"prefab","id":"observatory_dome","parts":[["cyl","stone","#47566b",[0,1.1,0],[4.8,2.2,4.8],[0,0,0]],["dome","metal","#6c7d93",[0,2.8,0],[5.1,2.5,5.1],[0,0,0]],["cyl","stone","#303d50",[0,4.2,0],[1.2,0.8,1.2],[0,0,0]],["blade","glow","#8de8ff",[0,2.7,4.75],[0.18,3.5,0.18],[0,0,7]],["ring","metal","#d8a64d",[0,3.55,0],[2.3,2.3,2.3],[0,0,0]],["cyl","metal","#c8954b",[1.8,1.2,0],[0.15,1.3,0.15],[0,0,0]],["cyl","metal","#c8954b",[-1.8,1.2,0],[0.15,1.3,0.15],[0,0,0]]],"r":4.5,"light":"#77ddff","power":8}
+{"t":"prefab","id":"signal_mast","parts":[["cyl","stone","#344258",[0,0.35,0],[1.5,0.7,1.5],[0,0,0]],["cyl","metal","#8b6a39",[0,2.4,0],[0.24,4.2,0.24],[0,0,0]],["blade","metal","#cfa050",[0.7,3.2,0],[0.14,2.2,0.14],[0,0,7]],["blade","metal","#cfa050",[-0.7,3.2,0],[0.14,2.2,0.14],[0,0,-7]],["ball","glow","#ffd56b",[0,4.7,0],[0.42,0.42,0.42],[0,0,0]],["ring","glow","#8de8ff",[0,4.7,0],[1.2,1.2,1.2],[0,0,0]]],"r":0.8,"light":"#ffd56b","power":9}
+{"t":"scene","id":"approach","name":"The White Approach","subtitle":"Where the first star struck","size":84,"biome":"snow","time":"dusk","weather":"snow","hills":4,"fog":0.55,"tint":"#8299b5","sky":"#26364f","sun":"#d6e7ff","sunDir":{"x":-0.4,"y":0.35,"z":-0.8},"sunSize":0.009,"grass":0.05,"mood":"mystery","reveal":42,"wet":0.35,"clouds":0.8,"seed":19}
+{"t":"music","key":"D:minor pentatonic","bpm":72,"chords":"Dm Dm Bb F Dm Gm A Dm","lead":"<[0 2 3 ~ 5 ~ 3 2] [0 2 4 ~ 3 ~ 2 0] [5 7 5 3 2 ~ 0 2] [3 2 0 ~ 2 3 5 ~]>","voice":"bell","pad":"breath","bass":"drone","drums":"heart","echo":0.45}
+{"t":"sound","kind":"wind","x":-18,"z":-24,"r":34,"vol":0.5}
+{"t":"water","x":-24,"z":18,"r":12,"w":6,"color":"#496f8a"}
+{"t":"mound","x":-25,"z":-22,"r":18,"h":8,"flat":0.35}
+{"t":"mound","x":25,"z":-20,"r":16,"h":7,"flat":0.25}
+{"t":"mound","x":28,"z":18,"r":15,"h":5,"flat":0.2}
+{"t":"path","pts":[[-29,30],[-18,18],[-8,10],[2,0],[10,-10],[20,-24],[28,-34]],"w":4,"color":"#b7c8d7"}
+{"t":"array","kind":"pillar","layout":"row","x":-14,"z":8,"n":8,"m":3,"gap":5,"r":10,"rot":0,"sweep":180,"face":"along","scale":1.1,"tint":"#71839a","jitter":0.18}
+{"t":"array","kind":"statue","layout":"arc","x":22,"z":-25,"n":7,"m":3,"gap":4,"r":9,"rot":0,"sweep":210,"face":"out","scale":0.9,"tint":"#63758d","jitter":0.12}
+{"t":"prop","kind":"observatory_dome","x":27,"z":-34,"y":2,"rot":0,"scale":1.25,"tint":"#8498b1"}
+{"t":"prop","kind":"signal_mast","x":3,"z":1,"y":0,"rot":10,"scale":1.15,"tint":"#b78a47"}
+{"t":"prop","kind":"bridge","x":-24,"z":18,"y":0.5,"rot":90,"scale":1,"tint":"#9aaabd"}
+{"t":"prop","kind":"orrin_kennel","x":-30,"z":27,"y":0,"rot":0,"scale":1,"tint":"#a4793d"}
+{"t":"scatter","kind":"pine","n":95,"x":0,"z":0,"r":39,"scale":0.8,"tint":"#33485c"}
+{"t":"scatter","kind":"rock","n":75,"x":0,"z":0,"r":38,"scale":0.7,"tint":"#6e8093"}
+{"t":"scatter","kind":"deadtree","n":38,"x":0,"z":0,"r":34,"scale":0.8,"tint":"#445365"}
+{"t":"scatter","kind":"starfall","n":26,"x":0,"z":0,"r":35,"scale":0.55,"tint":"#91e9ff"}
+{"t":"light","x":3,"z":1,"y":3,"color":"#ffd56b","power":13,"r":16,"flicker":0.12}
+{"t":"light","x":27,"z":-34,"y":7,"color":"#77ddff","power":18,"r":24,"flicker":0.08}
+{"t":"light","x":-24,"z":18,"y":3,"color":"#6d8fff","power":9,"r":14,"flicker":0.15}
+{"t":"player","x":-30,"z":30}
+{"t":"spawn","as":"orrin","x":-28,"z":28,"n":1}
+{"t":"spawn","as":"frostmoth","x":-8,"z":10,"n":3}
+{"t":"spawn","as":"rimehusk","x":7,"z":-8,"n":3}
+{"t":"beacon","x":3,"z":1,"name":"First Sightline","text":"The summit signal wakes. Somewhere beyond the dome, a bell answers in blue light.","color":"#ffd56b"}
+{"t":"item","x":-16,"z":16,"name":"Warming Lens","color":"#ff9f68","heal":25}
+{"t":"item","x":12,"z":-14,"name":"Warming Lens","color":"#ff9f68","heal":25}
+{"t":"say","when":"start","who":"Mira","text":"Orrin, two lights: warm above the path, cold inside the ruin. We follow the warm one.","x":0,"z":0,"r":6}
+{"t":"say","when":"near","who":"Orrin","text":"This mast still remembers the route. Light it, and the mountain will show us where to climb.","x":3,"z":1,"r":8}
+{"t":"goal","type":"reach","text":"Reach the first signal mast","x":3,"z":1,"n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle the First Sightline","x":3,"z":1,"n":1,"secs":40}
+{"t":"goal","type":"defeat","text":"Clear the fallen stars from the approach","x":0,"z":0,"as":"rimehusk","n":3,"secs":40}
+{"t":"goal","type":"reach","text":"Enter the observatory ruins","x":28,"z":-34,"n":1,"secs":40}
+{"t":"choice","text":"The first sightline shows two routes to the ruins. Which truth do you take?","options":[{"text":"Follow Luma's cyan coordinates","reply":"Her ink is still warm. I will trust it.","add":{"truth":10,"resolve":-5}},{"text":"Follow the old brass bearings","reply":"Machines do not lie to protect us. Not Mira's machines.","add":{"mercy":-5,"truth":-5,"resolve":5}}]}
+{"t":"say","when":"near","who":"Orrin","text":"The sky is dropping teeth, Mira. I prefer snow that stays above ground.","x":-28,"z":28,"r":9}
+{"t":"scene","id":"ruins","name":"The Collapsed Meridian","subtitle":"A broken instrument beneath the stars","size":92,"biome":"snow","time":"night","weather":"embers","hills":5,"fog":0.48,"tint":"#5b678b","sky":"#101827","sun":"#b4caff","sunDir":{"x":0.2,"y":0.5,"z":-0.6},"sunSize":0.007,"grass":0,"mood":"dread","reveal":36,"wet":0.28,"clouds":0.7,"seed":41}
+{"t":"music","key":"A:harmonic minor","bpm":84,"chords":"Am F Dm E Am Dm E E","lead":"<[4 5 4 2 ~ 0 ~ 2] [4 6 5 4 2 ~ 1 0] [7 6 5 4 2 ~ 4 5] [4 2 0 ~ 2 4 5 ~]>","voice":"choir","pad":"strings","bass":"pulse","drums":"ritual","echo":0.62}
+{"t":"sound","kind":"hum","x":0,"z":-20,"r":28,"vol":0.55}
+{"t":"water","x":-30,"z":-12,"r":15,"w":6,"color":"#274d69"}
+{"t":"mound","x":-29,"z":-25,"r":21,"h":11,"flat":0.4}
+{"t":"mound","x":30,"z":-26,"r":19,"h":10,"flat":0.3}
+{"t":"mound","x":31,"z":25,"r":17,"h":7,"flat":0.25}
+{"t":"path","pts":[[28,-34],[18,-27],[7,-19],[-4,-10],[-14,0],[-19,12],[-24,24],[-29,34]],"w":4.5,"color":"#8795a7"}
+{"t":"array","kind":"pillar","layout":"ring","x":0,"z":-19,"n":14,"m":3,"gap":4,"r":13,"rot":0,"sweep":180,"face":"in","scale":1.15,"tint":"#53647b","jitter":0.22}
+{"t":"array","kind":"ruin","layout":"grid","x":-16,"z":10,"n":4,"m":3,"gap":6,"r":10,"rot":20,"sweep":180,"face":"along","scale":1,"tint":"#596a80","jitter":0.42}
+{"t":"array","kind":"statue","layout":"row","x":24,"z":30,"n":7,"m":3,"gap":5,"r":10,"rot":90,"sweep":180,"face":"along","scale":0.8,"tint":"#596a80","jitter":0.1}
+{"t":"prop","kind":"orrin_kennel","x":28,"z":-34,"y":0,"rot":180,"scale":1.15,"tint":"#a67d43"}
+{"t":"prop","kind":"observatory_dome","x":0,"z":-19,"y":0,"rot":0,"scale":1.65,"tint":"#667b97"}
+{"t":"prop","kind":"signal_mast","x":-18,"z":8,"y":0,"rot":-18,"scale":1.35,"tint":"#b88b48"}
+{"t":"prop","kind":"bridge","x":-30,"z":-12,"y":0.5,"rot":90,"scale":1.1,"tint":"#8494a8"}
+{"t":"prop","kind":"altar","x":0,"z":-19,"y":0,"rot":0,"scale":1.6,"tint":"#7b718e"}
+{"t":"scatter","kind":"ruin","n":110,"x":0,"z":0,"r":43,"scale":0.75,"tint":"#596a80"}
+{"t":"scatter","kind":"rock","n":80,"x":0,"z":0,"r":42,"scale":0.65,"tint":"#64758a"}
+{"t":"scatter","kind":"crystal","n":44,"x":0,"z":0,"r":38,"scale":0.55,"tint":"#a77dff"}
+{"t":"scatter","kind":"deadtree","n":32,"x":0,"z":0,"r":36,"scale":0.9,"tint":"#394454"}
+{"t":"light","x":0,"z":-19,"y":8,"color":"#8de8ff","power":22,"r":28,"flicker":0.08}
+{"t":"light","x":-18,"z":8,"y":5,"color":"#ffd56b","power":16,"r":20,"flicker":0.12}
+{"t":"light","x":-30,"z":-12,"y":4,"color":"#6c76ff","power":13,"r":18,"flicker":0.18}
+{"t":"light","x":29,"z":27,"y":4,"color":"#d689ff","power":10,"r":15,"flicker":0.22}
+{"t":"player","x":28,"z":-34}
+{"t":"spawn","as":"orrin","x":29,"z":-32,"n":1}
+{"t":"spawn","as":"frostmoth","x":5,"z":-15,"n":4}
+{"t":"spawn","as":"rimehusk","x":-8,"z":-3,"n":4}
+{"t":"spawn","as":"starhusk","x":-19,"z":19,"n":3}
+{"t":"beacon","x":-18,"z":8,"name":"Meridian Lantern","text":"The broken dial turns. A voice says Luma's name, then goes quiet.","color":"#ffd56b"}
+{"t":"beacon","x":-24,"z":24,"name":"Outer Lens","text":"A warm lens lights the southern path. Beyond it, something enormous moves beneath the snow.","color":"#8de8ff"}
+{"t":"item","x":5,"z":-15,"name":"Cyan Lens","color":"#8de8ff","heal":35}
+{"t":"item","x":-19,"z":19,"name":"Amber Lens","color":"#ffb45f","heal":35}
+{"t":"say","when":"start","who":"Mira","text":"Luma recorded a route through this meridian. If the stars took her, her trail may be all that remains.","x":0,"z":0,"r":6}
+{"t":"say","when":"near","who":"Orrin","text":"Do not touch the violet crystals. They carry voices without owners.","x":0,"z":-19,"r":10}
+{"t":"say","when":"near","who":"Mira","text":"That voice was Luma. It said the southern lens was a trap.","x":-18,"z":8,"r":8}
+{"t":"goal","type":"reach","text":"Reach the collapsed meridian","x":0,"z":-19,"n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle both ruined sightlines","x":-18,"z":8,"n":2,"secs":40}
+{"t":"goal","type":"defeat","text":"Break the starfallen siege","x":0,"z":0,"as":"starhusk","n":3,"secs":40}
+{"t":"goal","type":"reach","text":"Find the buried observatory gate","x":-24,"z":24,"n":1,"secs":40}
+{"t":"choice","text":"Luma's final lens-map can guide you through the gate, but the false stars will hear it. Orrin can burn his own navigator to blind them.","options":[{"text":"Use Luma's lens-map","reply":"Her last route deserves one more journey.","add":{"truth":15,"mercy":5,"resolve":-10}},{"text":"Let Orrin burn his navigator","reply":"We remember the way without a machine.","add":{"mercy":10,"truth":-10,"resolve":10}}]}
+{"t":"say","when":"near","who":"Orrin","text":"The dome is singing to the empty sky. I would rather it screamed.","x":29,"z":-32,"r":9}
+{"t":"scene","id":"crown","name":"The Starless Crown","subtitle":"Where the oldest silence listens","size":100,"biome":"snow","time":"midnight","weather":"snow","hills":6,"fog":0.62,"tint":"#4b5c83","sky":"#080d1b","sun":"#d9e8ff","sunDir":{"x":0,"y":0.7,"z":0.2},"sunSize":0.005,"grass":0,"mood":"battle","reveal":28,"wet":0.4,"clouds":0.9,"seed":73}
+{"t":"music","key":"E:phrygian","bpm":112,"chords":"Em F Em D# Em G F D# Em","lead":"<[0 1 0 4 3 1 0 ~] [0 3 4 3 1 0 1 ~] [4 6 5 4 3 1 0 ~] [7 5 4 3 1 0 1 0]>","voice":"lead","pad":"choir","bass":"drive","drums":"taiko","echo":0.72}
+{"t":"sound","kind":"chimes","x":0,"z":-28,"r":32,"vol":0.48}
+{"t":"water","x":-34,"z":10,"r":17,"w":6,"color":"#243f5b"}
+{"t":"mound","x":-33,"z":-25,"r":24,"h":13,"flat":0.42}
+{"t":"mound","x":31,"z":-28,"r":23,"h":12,"flat":0.38}
+{"t":"mound","x":-34,"z":29,"r":21,"h":10,"flat":0.32}
+{"t":"mound","x":33,"z":29,"r":22,"h":11,"flat":0.34}
+{"t":"path","pts":[[-24,24],[-16,15],[-8,5],[0,-7],[9,-17],[17,-27],[25,-37]],"w":5,"color":"#74849a"}
+{"t":"array","kind":"pillar","layout":"ring","x":0,"z":-28,"n":18,"m":3,"gap":4,"r":18,"rot":0,"sweep":180,"face":"in","scale":1.35,"tint":"#45536c","jitter":0.18}
+{"t":"array","kind":"crystal","layout":"spiral","x":0,"z":-28,"n":20,"m":3,"gap":4,"r":13,"rot":0,"sweep":180,"face":"along","scale":0.8,"tint":"#8e72c4","jitter":0.16}
+{"t":"array","kind":"statue","layout":"arc","x":17,"z":-27,"n":8,"m":3,"gap":4,"r":10,"rot":0,"sweep":220,"face":"out","scale":1,"tint":"#49566d","jitter":0.12}
+{"t":"prop","kind":"observatory_dome","x":0,"z":-28,"y":0,"rot":0,"scale":2,"tint":"#647a98"}
+{"t":"prop","kind":"signal_mast","x":-16,"z":15,"y":0,"rot":0,"scale":1.5,"tint":"#bd914f"}
+{"t":"prop","kind":"altar","x":0,"z":-28,"y":0,"rot":0,"scale":2,"tint":"#6c6684"}
+{"t":"prop","kind":"bridge","x":-34,"z":10,"y":0.5,"rot":90,"scale":1.15,"tint":"#798ba1"}
+{"t":"prop","kind":"orrin_kennel","x":-24,"z":24,"y":0,"rot":180,"scale":1.2,"tint":"#ad8044"}
+{"t":"scatter","kind":"crystal","n":135,"x":0,"z":0,"r":45,"scale":0.7,"tint":"#8d70c5"}
+{"t":"scatter","kind":"rock","n":95,"x":0,"z":0,"r":46,"scale":0.8,"tint":"#596b84"}
+{"t":"scatter","kind":"pine","n":55,"x":0,"z":0,"r":43,"scale":0.9,"tint":"#293c52"}
+{"t":"scatter","kind":"starfall","n":48,"x":0,"z":0,"r":42,"scale":0.7,"tint":"#91e9ff"}
+{"t":"light","x":0,"z":-28,"y":10,"color":"#9b7bff","power":26,"r":30,"flicker":0.18}
+{"t":"light","x":-16,"z":15,"y":6,"color":"#ffd56b","power":20,"r":23,"flicker":0.1}
+{"t":"light","x":-34,"z":10,"y":4,"color":"#5bdcff","power":15,"r":20,"flicker":0.2}
+{"t":"light","x":17,"z":-27,"y":5,"color":"#e07cff","power":14,"r":18,"flicker":0.24}
+{"t":"player","x":-24,"z":24}
+{"t":"spawn","as":"orrin","x":-22,"z":23,"n":1}
+{"t":"spawn","as":"frostmoth","x":-7,"z":4,"n":4}
+{"t":"spawn","as":"rimehusk","x":8,"z":-15,"n":4}
+{"t":"spawn","as":"starhusk","x":-12,"z":11,"n":4}
+{"t":"spawn","as":"nullwolf","x":0,"z":-28,"n":1}
+{"t":"beacon","x":-16,"z":15,"name":"Crown Beacon","text":"The old observatory opens its western eye. In its glass, Mira sees Luma waiting beneath a violet sky.","color":"#ffd56b"}
+{"t":"beacon","x":25,"z":-37,"name":"Last Signal","text":"The mountain holds its breath. The final signal answers from inside the fallen star.","color":"#8de8ff"}
+{"t":"item","x":-7,"z":4,"name":"Amber Lens","color":"#ffb45f","heal":40}
+{"t":"item","x":8,"z":-15,"name":"Cyan Lens","color":"#8de8ff","heal":40}
+{"t":"item","x":17,"z":-27,"name":"Luma's Lens","color":"#e5c7ff","heal":50}
+{"t":"say","when":"start","who":"Mira","text":"There are two Lumas in the glass. One asks me to kill the wolf. One asks me to trust him.","x":0,"z":0,"r":6}
+{"t":"say","when":"boss","who":"The Null Wolf","text":"The sky chose its shepherd. The shepherd must choose what falls.","x":0,"z":0,"r":6}
+{"t":"goal","type":"reach","text":"Reach the crown of the observatory","x":0,"z":-28,"n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Kindle the Crown Beacon","x":-16,"z":15,"n":1,"secs":40}
+{"t":"goal","type":"defeat","text":"Destroy the Null Wolf","x":0,"z":-28,"as":"nullwolf","n":1,"secs":40}
+{"t":"goal","type":"kindle","text":"Light the Last Signal","x":25,"z":-37,"n":1,"secs":40}
+{"t":"choice","text":"The Last Signal shows a place to seal the falling stars, but sealing it will erase every recorded voice, including Luma's. Orrin offers to carry the surviving memories in his brass heart.","options":[{"text":"Seal the sky; let the voices fade","reply":"A clear night matters more than echoes.","add":{"resolve":15,"mercy":-15,"truth":-10}},{"text":"Let Orrin carry the voices","reply":"We keep the people who cannot keep themselves.","add":{"mercy":15,"truth":10,"resolve":-5}}]}
+{"t":"say","when":"near","who":"Orrin","text":"At the crown, every promise takes a shape. Be careful which ones you answer.","x":-22,"z":23,"r":9}
+{"t":"ending","title":"The Quiet Constellation","if":{"minimum":60},"text":"Mira seals the wound in the sky, and the snow finally falls without burning. Orrin carries Luma's last recording: laughter, a map, and the sound of her saying, Come home. The stars return to their proper courses, but the observatory keeps one blue lamp burning for every traveler who might need a guide."}
+{"t":"ending","title":"A Luminous Wound","if":{"minimum":60},"text":"Mira reads the hidden observation beneath the shattered dome and discovers the falling stars are not invaders but fleeing messages from a broken future. She redirects them beyond the mountain. Luma lives on inside the signal, unable to return, but finally able to show Mira the way home."}
+{"t":"ending","title":"The Shepherd's Choice","if":{"minimum":60},"text":"Mira severs the corrupted constellation and binds the observatory's final power to one clean route. The mountain is quiet, clear, and safe, though every lens reflects only snow. Mira climbs down with Orrin and an empty sky, certain that strength is enough to carry what remains."}
+{"t":"ending","title":"Stars Under Snow","if":{},"text":"Mira reaches the Last Signal as the Null Wolf collapses into a cage of blue fire. She cannot close the sky and cannot preserve every memory, so she keeps only one: Orrin's steady paw on the ice beside her. Dawn finds them descending alone, while pale stars circle beneath the snow like lanterns waiting for another journey."}

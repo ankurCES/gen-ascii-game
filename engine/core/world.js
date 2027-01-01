@@ -30,14 +30,15 @@ export class World {
     this.app = app; this.ticks = [];
     this.e = engine; this.s = scene; this.size = scene.size || 84; this.root = new THREE.Group(); engine.scene.add(this.root);
     this.R = rng(scene.seed || 7); this.N = noise2(scene.seed || 7); this.custom = prefabs; this.paths = []; this.waters = []; this.mounds = []; this.circles = []; this.boxes = []; this.decks = []; this.fires = []; this.cuts = []; this.keep = []; this.geo = {};
-    this.mInst = surfaceMaterial('inst'); this.mPts = surfaceMaterial('pts'); this.lights = []; this.points = 0;
+    this.mInst = surfaceMaterial('inst'); this.mPts = surfaceMaterial('pts'); this.lights = []; this.points = 0; this.chunks = [];
     const t = TIME[scene.time] || TIME.night, env = { ...engine.env, ...structuredClone(t), fog: .004 + (scene.fog ?? .4) * .032, volume: .5 + (scene.fog ?? .4) * 1.5, wind: scene.time === 'storm' ? 2.2 : 1, gi: 1, saturation: 1.22, sunSize: scene.sunSize || (scene.time === 'day' ? .0016 : .0042) };
+    const ease = (c, k) => { const l = c[0] * .3 + c[1] * .59 + c[2] * .11; return c.map((v) => v + (l - v) * k); }; env.sun = ease(env.sun, .42); env.fogColor = ease(env.fogColor, .4); env.horizon = ease(env.horizon, .3); // tinted, not dyed: things keep their own colours
     if (scene.sun) env.sun = rgb(scene.sun).map((c, i) => c * Math.max(...t.sun) * 1.25); if (scene.sky) { const c = rgb(scene.sky); env.horizon = c.slice(); env.zenith = c.map((v) => v * .22); env.ambient = c.map((v, i) => v * .4 + t.ambient[i] * .5); env.fogColor = c.map((v) => v * .45); }
     if (scene.clouds !== undefined) env.clouds = scene.clouds; if (scene.sunDir?.length === 3) env.sunDir = scene.sunDir; if (scene.biome === 'cave') { env.stars = 0; env.clouds = 0; env.sun = env.sun.map((v) => v * .15); env.sunSize = 0; } env.ridge = { cave: 0, city: .4, moon: .5, beach: .35, snow: 1.3, volcanic: 1.3 }[scene.biome] ?? 1;
     Object.assign(engine.env, env); engine.lights = this.lights;
     this.reveals = []; U.uRev.value.forEach((v) => v.set(0, 0, 0, 0));
     U.uWet.value = scene.wet ?? (/rain|storm/.test(scene.weather + scene.time) ? .9 : scene.biome === 'marsh' || scene.biome === 'city' ? .55 : 0); // puddles and sheen
-    this.ground(); if (scene.weather && scene.weather !== 'none') { this.weather = new Weather(scene.weather); this.root.add(this.weather.obj); }
+    this.ground(); if (scene.weather && scene.weather !== 'none') { this.weather = new Weather(scene.weather); if (scene.calm !== undefined) { const g = this.weather.obj.geometry; if (g.instanceCount > 9 && Number.isFinite(g.instanceCount)) g.instanceCount = g.instanceCount * .4 | 0; else if (g.attributes.position) g.setDrawRange(0, g.attributes.position.count * .4 | 0); } this.root.add(this.weather.obj); }
   }
   // ---- terrain
   raw(x, z) {
@@ -49,17 +50,18 @@ export class World {
     return [h, p];
   }
   ground() {
-    if (this.gmesh) { this.root.remove(this.gmesh, this.gpts, this.wmesh); this.gmesh.geometry.dispose(); this.gpts.geometry.dispose(); }
+    if (this.gmesh) { this.root.remove(this.gmesh, this.wmesh); this.gmesh.traverse((o) => o.geometry?.dispose()); this.chunks = this.chunks.filter((c) => !c.ground); }
     const S = this.size * 1.55, n = (this.n = Math.min(260, Math.round(S / .55))), st = (this.st = S / n), H = (this.H = new Float32Array((n + 1) * (n + 1))), Q = new Float32Array(H.length); this.S = S;
     for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const [h, p] = this.raw(i * st - S / 2, j * st - S / 2); H[j * (n + 1) + i] = h; Q[j * (n + 1) + i] = p; }
-    const [A, B, C0, mat] = BIOME[this.s.biome] || BIOME.forest, tint = this.s.tint ? rgb(this.s.tint).map((c) => c * 2.2) : [1, 1, 1], a = rgb(A).map((c, i) => c * tint[i]), b = rgb(B).map((c, i) => c * tint[i]), c = rgb(this.paths.find((p) => p.color)?.color || C0);
+    const [A, B, C0, mat0] = BIOME[this.s.biome] || BIOME.forest, mat = this.s.calm && mat0 === 14 ? 4 : mat0 /* seen from above, glowing cracks would hide everything that matters */, tint = this.s.tint ? rgb(this.s.tint).map((c) => c * 2.2) : [1, 1, 1], a = rgb(A).map((c, i) => c * tint[i]), b = rgb(B).map((c, i) => (this.s.calm ? c * .35 + rgb(A)[i] * .65 : c) * tint[i]), c = rgb(this.paths.find((p) => p.color)?.color || C0);
     const pos = new Float32Array(n * n * 18), nor = new Float32Array(n * n * 18), col = new Float32Array(n * n * 18), mt = new Float32Array(n * n * 6); let k = 0;
     const vtx = (i, j, id) => { const q = j * (n + 1) + i, x = i * st - S / 2, z = j * st - S / 2, h = H[q], hx = (H[j * (n + 1) + Math.min(n, i + 1)] - H[j * (n + 1) + Math.max(0, i - 1)]) / (2 * st), hz = (H[Math.min(n, j + 1) * (n + 1) + i] - H[Math.max(0, j - 1) * (n + 1) + i]) / (2 * st), l = Math.hypot(hx, 1, hz);
       pos.set([x, h, z], k * 3); nor.set([-hx / l, 1 / l, -hz / l], k * 3); const on = id === 6 && mat !== 6 && h < WATER_Y + .12 && this.waters.length ? 1 : sm(.9, -.7, Q[q] + (this.N(x * 1.3, z * 1.3) - .5) * 1.6), m = this.N(x * .3 + 9, z * .3), cliff = sm(.9, 1.6, Math.hypot(hx, hz)); for (let t = 0; t < 3; t++) col[k * 3 + t] = lerp(lerp(lerp(a[t], b[t], m), c[t] * (.8 + m * .4), on), .16, cliff * .7); mt[k++] = id; };
-    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const p = Q[j * (n + 1) + i] + (this.N(i * .8, j * .8) - .5) * 1.1, id = p < 0 ? (mat === 4 ? 9 : 6) : this.waters.length && H[j * (n + 1) + i] < WATER_Y + .12 ? 6 : mat; vtx(i, j, id); vtx(i, j + 1, id); vtx(i + 1, j, id); vtx(i + 1, j, id); vtx(i, j + 1, id); vtx(i + 1, j + 1, id); }
-    const g = new THREE.BufferGeometry(); for (const [nm, ar, s] of [['position', pos, 3], ['normal', nor, 3], ['aCol', col, 3], ['aMat', mt, 1]]) g.setAttribute(nm, new THREE.BufferAttribute(ar, s));
-    this.gmesh = new THREE.Mesh(g, (this.mMesh ||= surfaceMaterial('mesh'))); this.gmesh.frustumCulled = false; this.gmesh.layers.set(1); this.root.add(this.gmesh); // layer 1: seen by the camera, casts no shadow (the rim would black out the map)
-    this.gpts = this.cloud(sample(g, 60000, this.R).geo, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), new Float32Array([1, 1, 1])); this.root.add(this.gpts);
+    this.gmesh = new THREE.Group(); this.root.add(this.gmesh); const T = 7; this.mMesh ||= surfaceMaterial('mesh');
+    for (let q = 0; q < T * T; q++) { const k0 = k, i0 = Math.floor(q % T * n / T), i1 = Math.floor((q % T + 1) * n / T), j0 = Math.floor(Math.floor(q / T) * n / T), j1 = Math.floor((Math.floor(q / T) + 1) * n / T);
+      for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) { const p = Q[j * (n + 1) + i] + (this.N(i * .8, j * .8) - .5) * 1.1, id = p < 0 ? (mat === 4 ? 9 : 6) : this.waters.length && H[j * (n + 1) + i] < WATER_Y + .12 ? 6 : mat; vtx(i, j, id); vtx(i, j + 1, id); vtx(i + 1, j, id); vtx(i + 1, j, id); vtx(i, j + 1, id); vtx(i + 1, j + 1, id); }
+      const g = new THREE.BufferGeometry(); for (const [nm, ar, s] of [['position', pos, 3], ['normal', nor, 3], ['aCol', col, 3], ['aMat', mt, 1]]) g.setAttribute(nm, new THREE.BufferAttribute(ar.subarray(k0 * s, k * s), s)); g.computeBoundingSphere();
+      const mesh = new THREE.Mesh(g, this.mMesh), pts = this.cloud(sample(g, Math.round(60000 / T / T), this.R).geo, new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]), new Float32Array([1, 1, 1])); mesh.layers.set(1); this.gmesh.add(mesh, pts); this.chunk(mesh, pts, g.boundingSphere, { ground: true }); } // layer 1: seen by the camera, casts no shadow (the rim would black out the map)
     if (this.waters.length) { const c2 = this.waters[0].color || '#0c3a48'; this.wmesh = new THREE.Mesh(build([['box', 'water', c2, [0, WATER_Y - .02, 0], [S, .04, S]]]), this.mMesh); this.wmesh.frustumCulled = false; this.root.add(this.wmesh); }
   }
   terrain(x, z) { const { n, st, S, H } = this, u = clamp((x + S / 2) / st, 0, n - .001), v = clamp((z + S / 2) / st, 0, n - .001), i = u | 0, j = v | 0, f = u - i, g = v - j, k = j * (n + 1) + i; return lerp(lerp(H[k], H[k + 1], f), lerp(H[k + n + 1], H[k + n + 2], f), g); }
@@ -82,7 +84,10 @@ export class World {
     const g = build(p.parts), { area } = sample(g, 1, this.R); return (this.geo[kind] = { ...p, g, pts: sample(g, Math.round(clamp(area * 8, 40, 420)), this.R).geo });
   }
   cloud(geo, mats, cols) { const g = new THREE.InstancedBufferGeometry(); for (const k in geo.attributes) g.setAttribute(k, geo.attributes[k]); g.setAttribute('iMat', new THREE.InstancedBufferAttribute(mats, 16)); g.setAttribute('iCol', new THREE.InstancedBufferAttribute(cols, 3)); g.instanceCount = mats.length / 16; const p = new THREE.Points(g, this.mPts); p.frustumCulled = false; p.layers.set(1); return p; }
-  place(kind, list) {
+  chunk(mesh, pts, ball, o = {}) { mesh.geometry.boundingSphere = ball; pts.geometry.boundingSphere = new THREE.Sphere(ball.center, ball.radius + 10); mesh.frustumCulled = pts.frustumCulled = true; this.chunks.push({ mesh, pts, x: ball.center.x, z: ball.center.z, r: ball.radius, ...o }); }
+  /** Many props are stored in 18 m tiles, so whatever is off screen, still unrevealed or far away costs nothing. */
+  place(kind, list) { if (list.length < 9) return this.group(kind, list); const T = new Map(); for (const o of list) { const k = Math.floor(o.x / 18) + ',' + Math.floor(o.z / 18); T.get(k)?.push(o) || T.set(k, [o]); } let ok = false; for (const L of T.values()) ok = this.group(kind, L) || ok; return ok; }
+  group(kind, list) {
     const P = this.prefab(kind); if (!P || !list.length) return false; const n = list.length, M = new Float32Array(n * 16), C = new Float32Array(n * 3), m = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0);
     list.forEach((o, i) => {
       const s = o.s || 1, a = o.a || 0, y = o.y ?? this.terrain(o.x, o.z) - .06; m.compose(new THREE.Vector3(o.x, y, o.z), q.setFromAxisAngle(Y, a), new THREE.Vector3(s, s * (o.sy || 1), s)); m.toArray(M, i * 16); C.set(o.tint || [1, 1, 1], i * 3);
@@ -93,7 +98,8 @@ export class World {
       if (P.fire) this.fires.push([o.x, y + P.fire * s, o.z, s]); if (P.cut) this.cuts.push({ kind, i, x: o.x, y, z: o.z, s, a, tint: o.tint, circ, live: true, M });
     });
     const g = new THREE.InstancedBufferGeometry(); for (const k in P.g.attributes) g.setAttribute(k, P.g.attributes[k]); const im = new THREE.InstancedBufferAttribute(M, 16); g.setAttribute('iMat', im); g.setAttribute('iCol', new THREE.InstancedBufferAttribute(C, 3)); g.instanceCount = n;
-    const mesh = new THREE.Mesh(g, this.mInst); mesh.frustumCulled = false; this.root.add(mesh); const pts = this.cloud(P.pts, M, C); pts.geometry.setAttribute('iMat', im); this.points += n * P.pts.attributes.position.count; if (this.points < 900000) this.root.add(pts);
+    P.g.boundingSphere || P.g.computeBoundingSphere(); const b = P.g.boundingSphere, box = new THREE.Box3(); let s = 0; list.forEach((o, i) => { box.expandByPoint(new THREE.Vector3(o.x, M[i * 16 + 13], o.z)); s = Math.max(s, (o.s || 1) * Math.max(1, o.sy || 1)); }); const ball = box.getBoundingSphere(new THREE.Sphere()); ball.radius += (b.radius + b.center.length()) * s + .6; g.boundingSphere = ball;
+    const mesh = new THREE.Mesh(g, this.mInst), pts = this.cloud(P.pts, M, C); pts.geometry.setAttribute('iMat', im); this.root.add(mesh); if (kind === 'grass') mesh.layers.set(1); /* blades cast no shadow */ this.points += n * P.pts.attributes.position.count; if (this.points < 900000) this.root.add(pts); this.chunk(mesh, pts, ball, kind === 'grass' ? { thin: n } : {});
     for (const c of this.cuts) if (c.M === M) c.attr = im; return true;
   }
   /** Cut one prop down to a stump; returns a loose mesh of the part that falls. */
@@ -130,12 +136,14 @@ export class World {
   /** Load a whole scene: terrain shaping first, so props sit on the final ground. */
   load(items) {
     this.mounds = items.filter((i) => i.t === 'mound'); const shape = items.filter((i) => i.t === 'path' || i.t === 'water'); for (const s of shape) if (s.t === 'path' ? s.pts.length > 1 : s.r || s.pts?.length > 1) (s.t === 'path' ? this.paths : this.waters).push(s); if (shape.length || this.mounds.length) this.ground();
-    for (const i of items) if (['player', 'spawn', 'beacon', 'item'].includes(i.t) || (i.t === 'goal' && i.type === 'reach')) this.keep.push([i.x, i.z, 2.6]);
+    for (const i of items) if (['player', 'spawn', 'horse', 'beacon', 'item'].includes(i.t) || (i.t === 'goal' && i.type === 'reach')) this.keep.push([i.x, i.z, 2.6]);
     for (const i of items) if (i.t === 'prop' || i.t === 'light' || i.t === 'array') this.add(i); for (const i of items) if (LIB[i.t]?.apply) this.add(i); for (const i of items) if (i.t === 'scatter') this.add(i); this.grass();
   }
   reveal(x, z, r, speed = 9) { const c = { x, z, r: .01, to: r, speed }; this.reveals.push(c); return c; }
   /** Run fn(dt) every frame until this world is gone. */
   onUpdate(fn) { this.ticks.push(fn); }
-  update(dt) { for (const f of this.ticks) f(dt); this.reveals.slice(-NR).forEach((c, i) => { c.r += clamp(c.to - c.r, -c.speed * dt, c.speed * dt); U.uRev.value[i].set(c.x, c.z, 0, c.r); }); this.weather?.update(this.e.time, this.e.focus); }
-  dispose() { this.e.scene.remove(this.root); this.root.traverse((o) => o.geometry?.dispose()); this.e.lights = []; }
+  update(dt) { for (const f of this.ticks) f(dt); this.reveals.slice(-NR).forEach((c, i) => { c.r += clamp(c.to - c.r, -c.speed * dt, c.speed * dt); U.uRev.value[i].set(c.x, c.z, 0, c.r); }); this.weather?.update(this.e.time, this.e.focus); this.lod(); }
+  /** Solid where revealed, motes at the frontier, nothing beyond it; grass thins with distance. */
+  lod() { const R = U.uRev.value, cam = this.e.camera.position; for (const c of this.chunks) { let v = -1e3; for (const q of R) if (q.w > 0) v = Math.max(v, q.w - Math.hypot(c.x - q.x, c.z - q.y)); c.mesh.visible = v + c.r > -5; c.pts.visible = v + c.r > -13 && v - c.r < 5.5; if (c.thin) { const d = Math.hypot(c.x - cam.x, c.z - cam.z) - c.r, k = d < 10 ? 1 : d < 24 ? .62 : d < 40 ? .36 : .2; c.mesh.geometry.instanceCount = Math.ceil(c.thin * k); } } }
+  dispose() { this.chunks = []; this.e.scene.remove(this.root); this.root.traverse((o) => o.geometry?.dispose()); this.e.lights = []; }
 }

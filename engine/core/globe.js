@@ -1,29 +1,45 @@
-// A planet made of tiles, lit by the same renderer as everything else. Generic: give it a land test,
-// a colour per tile, and markers; it does day/night, arcs, detonations and scorched ground.
+// A planet painted from maps and lit by its own sun, drawn by the same glyph renderer as everything else.
+// Generic: give it canvases or image URLs; it does day and night, clouds, sea glint, arcs, detonations and scorched ground.
 import { THREE, surfaceMaterial } from './render.js';
 import { build, rgb } from './geo.js';
 import { Ribbon } from './fx.js';
 
 const D = Math.PI / 180;
+const VS = 'out vec3 vP,vN;void main(){vP=position;vN=mat3(modelMatrix)*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+const FS = `precision highp float;layout(location=0) out vec4 a;layout(location=1) out vec4 b;in vec3 vP,vN;uniform sampler2D tDay,tNight,tSky,tMark,tBurn;uniform vec3 uSunL,uCamL;uniform float uCloud,uSoot,uHot,uTime;
+float cl(vec2 u,float l){vec3 s=textureLod(tSky,u,l).rgb;return smoothstep(.5,1.,min(s.r,min(s.g,s.b)));}
+void main(){vec3 n=normalize(vP),v=normalize(uCamL-vP);vec2 uv=vec2(atan(n.x,n.z)/6.283185+.5,asin(clamp(n.y,-1.,1.))/3.141593+.5);
+  float lod=log2(max(max(length(dFdx(n)),length(dFdy(n)))*326.,1.));vec3 m=textureLod(tDay,uv,lod).rgb,day=pow(m,vec3(1.7))*1.12;
+  float land=smoothstep(-.03,.05,m.r-m.b*.86),nd=dot(n,uSunL),lit=smoothstep(-.12,.3,nd),nv=max(dot(n,v),0.);
+  float c=cl(uv,lod)*uCloud*smoothstep(1.45,1.3,abs(n.y)*1.5),sh=cl(uv+vec2(.004,-.004),lod)*uCloud;
+  day=mix(day*vec3(.75,1.,1.15)+vec3(.0,.012,.03),day,land); // the sea a touch brighter than the map has it
+  vec4 k=texture(tMark,uv);day=mix(day,k.rgb*(.25+1.1*dot(day,vec3(.33))),k.a*land*.55);
+  vec3 col=day*mix(.27,1.,lit)*(1.-.4*sh*lit);col+=vec3(1.,.9,.7)*pow(max(dot(n,normalize(uSunL+v)),0.),70.)*(1.-land)*(1.-c)*lit*.7;
+  float bn=texture(tBurn,uv).r;vec3 nt=textureLod(tNight,uv,max(lod-.6,0.)).rgb;col+=vec3(1.,.66,.28)*smoothstep(.3,.75,nt.r)*(1.-lit)*(1.-c*.5)*(1.-bn)*1.5;
+  col=mix(col,vec3(.86,.93,1.)*mix(.07,.62,lit),c*.42);
+  col=mix(col,vec3(.02,.015,.012),bn*.93)+vec3(1.,.24,.04)*bn*uHot*(.6+.4*sin(uTime*7.+n.x*60.+n.y*47.));
+  col=mix(col,vec3(dot(col,vec3(.3,.5,.2)))*vec3(.62,.5,.42)+vec3(.02,.012,.008),uSoot*.8);
+  col+=vec3(.16,.42,1.)*pow(1.-nv,3.2)*(.1+lit)*(1.-uSoot*.7); // air, seen edge on
+  a=vec4(col,.92);b=vec4(normalize(vN),.37);}`;
 export class Globe {
-  /** land(lat, lon) -> null | '#rrggbb'. cities: [{lat, lon, size}] */
-  constructor(app, { land, cities = [], radius = 4.2, center = [0, 6, 0], n = 46000 }) {
-    this.app = app; this.R = radius; this.g = new THREE.Group(); this.g.position.set(...center); app.r.scene.add(this.g); this.spin = 0; this.tiles = []; this.arcs = []; this.soot = 0;
-    const sea = new THREE.Mesh(new THREE.SphereGeometry(radius * .985, 64, 40), surfaceMaterial('mesh')), sg = sea.geometry, vc = sg.attributes.position.count; sg.setAttribute('aCol', new THREE.BufferAttribute(new Float32Array(vc * 3).map((_, i) => [.02, .075, .12][i % 3]), 3)); sg.setAttribute('aMat', new THREE.BufferAttribute(new Float32Array(vc), 1)); sea.frustumCulled = false; this.g.add(sea); this.sea = sea;
-    const M = [], C = [], m = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), s = radius * 2.15 / Math.sqrt(n / 6.2);
-    for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, lat = Math.asin(y) / D, lon = ((i * 222.49223594996) % 360) - 180, c = land(lat, lon); if (!c) continue; const p = this.pos(lat, lon, 0), nrm = p.clone().normalize(), h = .6 + Math.abs(Math.sin(lat * .31 + lon * .17) * Math.sin(lon * .23 - lat * .11)) * 1.5; q.setFromUnitVectors(Y, nrm); m.compose(p, q, new THREE.Vector3(s, .035 * h * radius / 4, s)); M.push(...m.elements); const k = .75 + Math.random() * .5, col = rgb(c).map((v) => v * k); C.push(...col); this.tiles.push({ lat, lon, p, col, burn: 0 }); }
-    const box = build([['cyl', 'plain', '#ffffff', [0, 0, 0], [1, 1, 1]]]), ig = new THREE.InstancedBufferGeometry(); for (const k in box.attributes) ig.setAttribute(k, box.attributes[k]); ig.setAttribute('iMat', new THREE.InstancedBufferAttribute(new Float32Array(M), 16)); this.col = new THREE.InstancedBufferAttribute(new Float32Array(C), 3).setUsage(THREE.DynamicDrawUsage); ig.setAttribute('iCol', this.col); ig.instanceCount = this.tiles.length; const land3 = new THREE.Mesh(ig, surfaceMaterial('inst')); land3.frustumCulled = false; this.g.add(land3);
-    // ocean graticule of faint motes, then city lights
-    const dots = []; for (let la = -75; la <= 75; la += 15) for (let lo = -180; lo < 180; lo += 2.5 / Math.max(.2, Math.cos(la * D))) dots.push([la, lo]); for (let lo = -180; lo < 180; lo += 15) for (let la = -75; la < 75; la += 2.5) dots.push([la, lo]); this.g.add(this.points(dots.filter(([a, b]) => !land(a, b)).map(([a, b]) => ({ lat: a, lon: b, c: [.05, .32, .4], h: .01 })), .35).o);
-    this.cities = cities.map((c) => ({ ...c, dead: false })); const lamps = this.cities.flatMap((c, k) => Array.from({ length: Math.round(10 + (c.size || 1) * 9) }, () => { const a = Math.random() * 6.28, d = Math.random() ** 1.5 * (1 + (c.size || 1) * .25); return { lat: c.lat + Math.sin(a) * d, lon: c.lon + Math.cos(a) * d / Math.cos(c.lat * D), c: [1, .68, .3], h: .06, k }; })); this.lampList = lamps; this.lamps = this.points(lamps, .7); this.g.add(this.lamps.o);
+  /** day, night: canvas to start from. maps({day, night, sky}) swaps in image URLs when they arrive. */
+  constructor(app, { day, night, radius = 4.2, center = [0, 6, 0] }) {
+    this.app = app; this.R = radius; this.g = new THREE.Group(); this.g.position.set(...center); app.r.scene.add(this.g); this.spin = 0; this.arcs = []; this.soot = 0; this.hot = 0; this.cloud = 0;
+    const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }; this.markC = cv(512, 256); this.burnC = cv(1024, 512);
+    this.u = { tDay: { value: this.tex(day) }, tNight: { value: this.tex(night) }, tSky: { value: this.tex(cv(2, 2)) }, tMark: { value: this.tex(this.markC) }, tBurn: { value: this.tex(this.burnC) }, uSunL: { value: new THREE.Vector3(1, 0, 0) }, uCamL: { value: new THREE.Vector3() }, uCloud: { value: 0 }, uSoot: { value: 0 }, uHot: { value: 0 }, uTime: { value: 0 } };
+    const m = new THREE.Mesh(new THREE.SphereGeometry(radius, 128, 80), new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: this.u, vertexShader: VS, fragmentShader: FS })); m.frustumCulled = false; m.layers.set(1); this.g.add(m);
   }
-  points(list, glow) { const g = new THREE.BufferGeometry(), P = [], N = [], C = []; for (const d of list) { const p = this.pos(d.lat, d.lon, d.h); P.push(p.x, p.y, p.z); p.normalize(); N.push(p.x, p.y, p.z); C.push(...d.c); } const F = (a, n) => new THREE.BufferAttribute(new Float32Array(a), n); g.setAttribute('position', F(P, 3)); g.setAttribute('normal', F(N, 3)); g.setAttribute('aCol', F(C, 3)); g.setAttribute('aMat', F(list.map(() => 8), 1)); const m = new THREE.ShaderMaterial({ glslVersion: THREE.GLSL3, uniforms: { uG: { value: glow } }, vertexShader: 'attribute vec3 aCol;varying vec3 vC,vN;void main(){vC=aCol;vN=mat3(modelMatrix)*normal;vec4 v=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*v;gl_PointSize=clamp(22./-v.z,1.5,5.);}', fragmentShader: 'precision highp float;layout(location=0) out vec4 a;layout(location=1) out vec4 b;varying vec3 vC,vN;uniform float uG;void main(){if(vC.r+vC.g+vC.b<.02)discard;a=vec4(vC,8.);b=vec4(normalize(vN),uG);}' }); const o = new THREE.Points(g, m); o.frustumCulled = false; o.layers.set(1); return { o, g }; }
+  tex(src) { const t = new THREE.Texture(src); t.wrapS = THREE.RepeatWrapping; t.minFilter = THREE.LinearMipmapLinearFilter; t.needsUpdate = true; return t; }
+  /** Load real maps; whatever fails keeps the drawing that is already there. Resolves to the names that arrived. */
+  async maps(list) { const got = await Promise.all(Object.entries(list).map(async ([k, url]) => { try { const i = new Image(); i.src = url; await i.decode(); const u = this.u['t' + k[0].toUpperCase() + k.slice(1)], old = u.value; u.value = this.tex(i); old.dispose(); if (k === 'sky') this.cloud = 1; return k; } catch { return null; } })); return got.filter(Boolean); }
+  /** Tint ground: paint(ctx, w, h) draws on a plate-carree canvas (lon -180..180 left to right, lat 90..-90 top down). */
+  mark(paint) { const c = this.markC.getContext('2d'); c.clearRect(0, 0, 512, 256); paint(c, 512, 256); this.u.tMark.value.needsUpdate = true; }
   /** Local position of lat/lon at altitude h (fraction of radius). */
   pos(lat, lon, h = 0) { const r = this.R * (1 + h), c = Math.cos(lat * D); return new THREE.Vector3(c * Math.sin(lon * D) * r, Math.sin(lat * D) * r, c * Math.cos(lon * D) * r); }
   world(lat, lon, h = 0) { return this.g.localToWorld(this.pos(lat, lon, h)); }
-  /** Sun direction from real UTC time, in world space. */
-  sun(date = new Date()) { const h = date.getUTCHours() + date.getUTCMinutes() / 60, doy = (date - Date.UTC(date.getUTCFullYear(), 0, 0)) / 864e5, v = this.pos(-23.4 * Math.cos((doy + 10) / 365 * 6.283), (12 - h) * 15).normalize(); return v.applyQuaternion(this.g.quaternion); }
-  scorch(lat, lon, deg = 4) { const p = this.pos(lat, lon).normalize(), lim = Math.cos(deg * D); for (const t of this.tiles) { const d = t.p.dot(p) / t.p.length(); if (d > lim) t.burn = Math.max(t.burn, Math.min(1, (d - lim) / (1 - lim) * 2)); } this.cities.forEach((c, k) => { if (this.pos(c.lat, c.lon).normalize().dot(p) > Math.cos(2.5 * D)) c.dead = true; }); const a = this.lamps.g.attributes.aCol; this.lampList.forEach((l, i) => { if (this.cities[l.k].dead) a.setXYZ(i, 0, 0, 0); }); a.needsUpdate = true; this.dirty = 4; }
+  /** Direction of the real sun at this moment, in the planet's own space. */
+  sun(date = new Date()) { const h = date.getUTCHours() + date.getUTCMinutes() / 60, doy = (date - Date.UTC(date.getUTCFullYear(), 0, 0)) / 864e5; return this.pos(-23.4 * Math.cos((doy + 10) / 365 * 6.283), (12 - h) * 15).normalize(); }
+  scorch(lat, lon, deg = 4) { const c = this.burnC.getContext('2d'), k = 1024 / 360, r = deg * k; for (const o of [-360, 0, 360]) { c.save(); c.translate((lon + 180 + o) * k, (90 - lat) * k); c.scale(1 / Math.max(.15, Math.cos(lat * D)), 1); const g = c.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(255,0,0,1)'); g.addColorStop(.5, 'rgba(255,0,0,.75)'); g.addColorStop(1, 'rgba(255,0,0,0)'); c.fillStyle = g; c.fillRect(-r, -r, r * 2, r * 2); c.restore(); } this.u.tBurn.value.needsUpdate = true; this.hot = 1; }
   /** Ballistic arc. cb runs on arrival. stopAt < 1 = intercepted there. */
   arc(from, to, { color = '#ff7040', time = 5, height = .5, stopAt = 1, onEnd = null, glow = 2 } = {}) { const a = this.pos(from.lat, from.lon), b = this.pos(to.lat, to.lon), ang = a.angleTo(b), ax = a.clone().cross(b); if (ax.lengthSq() < 1e-6) ax.set(0, 1, 0); ax.normalize(); const r = new Ribbon(this.app.r.scene, color, 26, glow), L = { x: 0, y: 0, z: 0, color: rgb(color), power: 1.6, r: 5, shadow: false }; this.app.r.lights.push(L); this.arcs.push({ a, ax, ang, r, L, t: 0, time, h: height * Math.min(1, .25 + ang / 2.2), stopAt, onEnd, tail: [] }); }
   at(A, u) { const p = A.a.clone().applyAxisAngle(A.ax, A.ang * u); return this.g.localToWorld(p.multiplyScalar(1 + A.h * Math.sin(Math.PI * u) + .012)); }
@@ -36,6 +52,6 @@ export class Globe {
   update(dt) {
     this.g.rotation.y = this.spin; this.g.updateMatrixWorld(true);
     for (let i = this.arcs.length - 1; i >= 0; i--) { const A = this.arcs[i]; A.t += dt / A.time; const u = Math.min(A.t, A.stopAt), list = []; for (let k = 0; k < 26; k++) { const q = u - k * .016; if (q < 0) break; list.push(this.at(A, q)); } if (A.t < A.stopAt) { A.r.line(list, .045); const h = list[0]; A.L.x = h.x; A.L.y = h.y; A.L.z = h.z; } else { if (!A.done) { A.done = true; A.onEnd?.(list[0]); A.L.power = 0; } A.r.fade(); A.r.fade(); if (!A.r.pts.length) { A.r.dispose(); const k = this.app.r.lights.indexOf(A.L); if (k >= 0) this.app.r.lights.splice(k, 1); this.arcs.splice(i, 1); } } }
-    if (this.dirty > 0) { this.dirty -= dt; const s = 1 - this.soot * .55; this.tiles.forEach((t, i) => { const b = t.burn, hot = b * Math.max(0, this.dirty / 4); this.col.setXYZ(i, t.col[0] * s * (1 - b * .9) + hot * .9, t.col[1] * s * (1 - b * .92) + hot * .2, t.col[2] * s * (1 - b * .92) + hot * .03); }); this.col.needsUpdate = true; }
+    const u = this.u; u.uTime.value += dt; u.uSoot.value = this.soot; this.hot = Math.max(0, this.hot - dt / 6); u.uHot.value = .12 * (this.soot > 0) + this.hot; u.uCloud.value += (this.cloud - u.uCloud.value) * Math.min(1, dt); u.uSunL.value.copy(this.sun()); u.uCamL.value.copy(this.g.worldToLocal(this.app.r.camera.position.clone()));
   }
 }

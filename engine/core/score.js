@@ -34,7 +34,7 @@ const pick = (T, k, d) => (Object.hasOwn(T, k) ? T[k] : T[d]), voiceOf = (p, [sn
 export function compose(m, boss = false) {
   const named = typeof m === 'string' ? SONGS[m] || SONGS.mystery : m; if (typeof named === 'function') return named(W);
   const s = { ...(SONGS[named.mood] || SONGS.mystery), ...named }, bpm = Math.round(boss ? Math.min(160, Math.max(112, s.bpm * 1.35)) : s.bpm);
-  const ch = String(s.chords).replace(/[<>,|]/g, ' ').trim().split(/\s+/).slice(0, 8); if (!ch.every((c) => /^[A-G][#b]?[a-zA-Z0-9#]{0,8}(\/[A-G][#b]?)?$/.test(c))) throw new Error('music: cannot read chords "' + s.chords + '"');
+  const ch = String(s.chords).replace(/[<>,|]/g, ' ').replace(/([A-G][#b]?) +(?=(maj|min|m|sus|dim|aug|add)\d)/g, '$1').trim().split(/\s+/).slice(0, 8); if (!ch.every((c) => /^[A-G][#b]?[a-zA-Z0-9#]{0,8}(\/[A-G][#b]?)?$/.test(c))) throw new Error('music: cannot read chords "' + s.chords + '"');
   const key = /^([A-G][#b]?)\d?:([a-z1-9 #-]{3,30})$/i.exec(s.key); if (!key) throw new Error('music: key must look like "D:dorian"');
   // the notation allows repeats inside repeats, so bound them: at most 3 multipliers of 8
   const lead = String(s.lead).slice(0, 240); if (!/^[-\d\s~<>[\]_@!?.,*/]+$/.test(lead) || (lead.match(/[*!]/g) || []).length > 3 || /[*!@/]\s*(\d{2,}|9|0)/.test(lead)) throw new Error('music: cannot read lead "' + lead + '"');
@@ -65,6 +65,8 @@ export const SOUNDS = {
   kindle: () => shot(2, { a: note('<[a3 e4 a4 b4 e5 a5 ~ ~] ~>').sound('harp').gain(.5).room(.5, 4), b: sound('<white ~>').bpf(400, .8, 3).bpattack(.5).adsr(.3, .9, 0, .3).gain(.28), c: note('<[~ [a4,e5]] ~>').sound('voxAh').gain(.12).room(.5) }),
   pickup: () => shot(1, { a: note('[e5 b5 ~ ~]').sound('kalimba_tanzania').gain(.6).room(.4, 3), b: note('[~ e6 ~ ~]').sound('glass').gain(.3) }),
   step: () => shot(1, { a: grit(700, .05, .8), b: air(300, .8, .06, .25) }), stepStone: () => shot(1, { a: sound('rimclick').speed(.55).gain(.25), b: grit(1500, .04, .6) }), stepSnow: () => shot(1, { a: sound('white').bpf(1700, 1.2).adsr(.015, .1, 0, .03).gain(.3).crush(7) }), stepWater: () => shot(1, { a: air(700, 1.8, .2, .5, 1.6), b: note('a4').sound('sine').penv(9).pattack(.06).pdecay(.05).adsr(.01, .1, 0, .03).gain(.12) }),
+  hoof: () => shot(1, { a: thud('c2', 9, .07, .7), b: grit(420, .05, .7) }), whistle: () => shot(1, { a: note('[e6 b6 b6 ~]').sound('sine').vib(6, .15).penv(-3).pdecay(.08).adsr(.02, .2, .5, .12).gain(.3).room(.5, 4) }),
+  neigh: () => shot(2, { a: note('<[b4 a4 f4 ~] ~>').sound('sawtooth').vib(13, 1.1).penv(5).pdecay(.3).bpf(1500, 1.4).adsr(.04, .5, .3, .2).gain(.34).room(.4, 4), b: air(1900, 1.1, .5, .22) }),
   talk: () => shot(1, { a: note('g3').sound('triangle').adsr(.002, .035, 0, .01).lpf(1400).gain(.35) }), ui: () => shot(1, { a: note('c5').sound('marimba').gate(.2).gain(.3) }), ok: () => shot(1, { a: note('[a4 [e5,a5] ~ ~]').sound('vibraphone').gain(.35).room(.3) }), no: () => shot(1, { a: note('[c#3 c3 ~ ~]').sound('pulse').lpf(700).adsr(.005, .12, 0, .03).gain(.25) }),
   boom: () => shot(2, { a: thud('<c1 ~>', 22, 1.3, 1), b: sound('<brown ~>').lpf(600, 1, 2).lpdecay(.5).adsr(.004, 1.2, 0, .3).gain(1.2).room(.4, 4), c: sound('<bassDrum ~>').speed(.7).gain(.8) }),
   shot: () => shot(1, { a: air(1500, 1.5, .13, .7), b: note('d4').sound('triangle').penv(14).pdecay(.08).adsr(.002, .12, 0, .03).gain(.3) }),
@@ -75,7 +77,7 @@ export const SOUNDS = {
   klaxon: () => shot(2, { a: note('[a4@3 ~]*2').sound('pulse').unison(2).detune(.1).penv(-6).pdecay(.3).lpf(1900, 2).adsr(.02, .1, .8, .05).gain(.12).room(.35, 4), b: note('[a3@3 ~]*2').sound('sawtooth').lpf(900).adsr(.02, .1, .8, .05).gain(.1) }),
   launch: () => shot(3, { a: sound('<brown ~ ~>').lpf(200, 1, 3).lpattack(1).attack(.3).decay(2.2).sustain(0).gate(3).gain(1.3).room(.4, 5), b: note('<e1 ~ ~>').sound('sawtooth').accelerate(.5).lpf(300).adsr(.3, 2, 0, .4).gate(3).gain(.3) }),
   nuke: () => shot(4, { a: thud('<a0 ~ ~ ~>', 24, 3, 1).gate(4), b: sound('<brown ~ ~ ~>').lpf(380, 1, 3).lpdecay(1.4).adsr(.02, 3.4, 0, .5).gate(4).gain(1.5).room(.5, 7), c: sound('<gong ~ ~ ~>').speed(.5).gain(.5) }),
-  tele: () => shot(1, { a: sound('rimclick').speed(1.6).gate(.1).gain(.16) }), ping: () => shot(2, { a: note('<b5 ~>').sound('sine').adsr(.004, 1.1, 0, .2).gain(.16).room(.5, 4).delay(.3, .28, .4) }), key: () => shot(1, { a: sound('rim').speed(.5).gain(.6), b: grit(1800, .05, .7) }),
+  tele: () => shot(1, { a: sound('rimclick').speed(1.6).gate(.1).gain(.16) }), news: () => shot(2, { a: note('[e4 ~ b4 ~] [a4 ~] ~ ~').sound('sawtooth').lpf(2200).adsr(.005, .16, .2, .2).gain(.14).room(.4, 3), b: note('[e2 ~ ~ e2] ~ ~ ~').sound('sine').adsr(.004, .3, 0, .1).gain(.3) }), ping: () => shot(2, { a: note('<b5 ~>').sound('sine').adsr(.004, 1.1, 0, .2).gain(.16).room(.5, 4).delay(.3, .28, .4) }), key: () => shot(1, { a: sound('rim').speed(.5).gain(.6), b: grit(1800, .05, .7) }),
 };
 // ---- places. Loops, recorded on their second pass so echoes wrap around the seam.
 const bed = (bars, tracks) => song({ bpm: 120, bars, seed: 5, master: { gain: 1, ceiling: -3 } }, tracks), hold = (p) => p.adsr(1, .1, 1, 1.4);

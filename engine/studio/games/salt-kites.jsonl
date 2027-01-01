@@ -1,0 +1,70 @@
+{"t":"game","title":"THUNDER KITE","tagline":"Ride the salt storm. Challenge the sky.","premise":"Two rival kite pilots contest a storm-swept salt desert, racing through charged rings and slashing down rival craft before the thunderfront closes.","play":"rules","kit":"flight"}
+{"t":"actor","id":"player","name":"Rhea Voss","body":"humanoid","main":"#d8e8f2","trim":"#384e63","accent":"#e85d3c","skin":"#c88f72","glow":"#dff6ff","head":"wrap","outfit":"light","frame":"slim","hair":"#342a2a","weapon":"rifle","mount":false,"cape":true,"wisp":false,"script":true,"scale":1.1,"ai":"ranged","hp":110,"speed":5,"dmg":8,"boss":false}
+{"t":"actor","id":"rival","name":"Master Kade","body":"humanoid","main":"#5b385e","trim":"#242034","accent":"#e9b84a","skin":"#8f604f","glow":"#ffd968","head":"hood","outfit":"coat","frame":"heavy","hair":"#171319","weapon":"rifle","mount":false,"cape":true,"wisp":false,"script":true,"scale":1.25,"ai":"ranged","hp":140,"speed":4.6,"dmg":10,"boss":true}
+{"t":"prefab","id":"kite","parts":[["pyramid","cloth","#d8e8f2",[0,0.2,0.55],[3.2,4.2,0.55],[1.571,0,0]],["box","cloth","#384e63",[0,-0.2,-0.2],[0.28,0.65,3.1],[0,0,0]],["box","cloth","#e85d3c",[-1.25,0.15,-0.85],[0.95,0.08,0.55],[0,0,0.18]],["box","cloth","#e85d3c",[1.25,0.15,-0.85],[0.95,0.08,0.55],[0,0,-0.18]],["ball","glow","#dff6ff",[0,0.2,-1.05],[0.28,0.28,0.35],[0,0,0]],["box","metal","#586b78",[0,-0.55,0.25],[0.5,0.7,0.65],[0,0,0]]],"r":1.5,"power":5}
+{"t":"prefab","id":"enemy_kite","parts":[["pyramid","cloth","#633f68",[0,0.2,0.5],[3.3,4.4,0.55],[1.571,0,0]],["box","cloth","#241d2c",[0,-0.2,-0.2],[0.3,0.65,3.2],[0,0,0]],["box","cloth","#e9b84a",[-1.3,0.15,-0.8],[1,0.08,0.55],[0,0,0.18]],["box","cloth","#e9b84a",[1.3,0.15,-0.8],[1,0.08,0.55],[0,0,-0.18]],["ball","glow","#ffbe4f",[0,0.15,-1.1],[0.3,0.3,0.38],[0,0,0]],["box","metal","#342b40",[0,-0.58,0.2],[0.55,0.72,0.7],[0,0,0]]],"r":1.6,"light":"#ffbe4f","power":5}
+{"t":"prefab","id":"storm_kite","parts":[["pyramid","cloth","#2c2441",[0,0.2,0.55],[4.8,5.5,0.65],[1.571,0,0]],["box","cloth","#171329",[0,-0.2,-0.2],[0.38,0.8,4.1],[0,0,0]],["box","cloth","#c7a2ff",[-1.9,0.2,-1.2],[1.25,0.1,0.65],[0,0,0.16]],["box","cloth","#c7a2ff",[1.9,0.2,-1.2],[1.25,0.1,0.65],[0,0,-0.16]],["ball","glow","#e7ddff",[0,0.25,-1.45],[0.4,0.4,0.45],[0,0,0]],["blade","metal","#a58bd1",[0,-0.65,0.3],[0.3,1.2,1.1],[1.571,0,0]],["box","glow","#8c6be8",[0,-0.1,0],[0.25,0.25,3.6],[0,0,0]]],"r":2,"light":"#c7a2ff","power":8}
+{"t":"prefab","id":"salt_ring","parts":[["ring","glow","#62f5e0",[0,0,0],[5.6,5.6,1.2],[1.571,0,0]],["ring","metal","#d8fff7",[0,0,0],[5.1,5.1,1.4],[1.571,0,0]],["box","glow","#effff9",[0,2.75,0],[0.35,0.35,0.35],[0,0,0]],["box","glow","#effff9",[0,-2.75,0],[0.35,0.35,0.35],[0,0,0]],["box","glow","#effff9",[2.75,0,0],[0.35,0.35,0.35],[0,0,0]],["box","glow","#effff9",[-2.75,0,0],[0.35,0.35,0.35],[0,0,0]]],"r":2.8,"light":"#62f5e0","power":6}
+{"t":"prefab","id":"salt_totem","parts":[["box","stone","#d8c99b",[0,1.4,0],[1.3,2.8,1.3],[0,0,0]],["cone","stone","#f1e5b8",[0,3.1,0],[1.6,1.2,1.6],[0,0,0]],["box","metal","#725d45",[0,1.3,0.72],[0.18,1.8,0.18],[0,0,0]],["box","metal","#725d45",[-0.45,1.3,0.72],[0.18,1.8,0.18],[0,0,0]],["box","metal","#725d45",[0.45,1.3,0.72],[0.18,1.8,0.18],[0,0,0]],["ball","glow","#f4d68a",[0,3.85,0],[0.35,0.35,0.35],[0,0,0]]],"r":1.1,"light":"#f4d68a","power":4}
+{"t":"control","move":"fly","speed":20,"turns":false,"hint":"W/S pitch, A/D turn, Shift boost, click to fire; fly through rings and down rival kites."}
+{"t":"var","id":"score","name":"Storm score","start":0,"min":0,"max":99999,"show":"number","color":"#e8c86a","keep":true}
+{"t":"var","id":"wave","name":"Sortie","start":1,"min":1,"max":4,"show":"number","color":"#82e8e0","keep":false}
+{"t":"var","id":"rings","name":"Rings threaded","start":0,"min":0,"max":99,"show":"number","color":"#62f5e0","keep":false}
+{"t":"var","id":"shield","name":"Lightning charge","start":0,"min":0,"max":100,"show":"bar","color":"#c7a2ff","keep":false}
+{"t":"thing","id":"player","look":"kite","scale":1,"r":1.5,"y":0,"solid":false,"hp":110,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"bolt","name":"Kite bolt","look":"bolt","color":"#dff6ff","scale":1,"r":0.4,"y":0,"solid":false,"hp":0,"speed":58,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":12,"stay":false,"once":false,"life":1.4,"score":0,"tags":["shot"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"enemy_shot","name":"Rival bolt","look":"bolt","color":"#ffbe4f","scale":1,"r":0.4,"y":0,"solid":false,"hp":0,"speed":42,"ai":"still","team":"foe","keep":0,"rate":1.5,"dmg":10,"stay":false,"once":false,"life":2.1,"score":0,"tags":["shot"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"rival","look":"enemy_kite","scale":1,"r":1.6,"y":0,"solid":false,"hp":75,"speed":14,"ai":"chase","team":"foe","range":38,"keep":9,"fire":"enemy_shot","rate":1.35,"dmg":12,"stay":false,"once":false,"life":0,"score":250,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"escort","look":"enemy_kite","scale":1,"r":1.5,"y":0,"solid":false,"hp":48,"speed":12,"ai":"chase","team":"foe","range":30,"keep":12,"fire":"enemy_shot","rate":2,"dmg":8,"stay":false,"once":false,"life":0,"score":120,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"stormlord","name":"Kade Stormlord","look":"storm_kite","scale":1,"r":2,"y":0,"solid":false,"hp":420,"speed":13,"ai":"chase","team":"foe","range":45,"keep":7,"fire":"enemy_shot","rate":0.75,"dmg":16,"stay":false,"once":false,"life":0,"score":1200,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"ring","name":"Charged ring","look":"salt_ring","scale":1,"r":2.8,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"add rings 1; add score 75; heal player 8; add shield 10; sfx pickup; fx burst #62f5e0","stay":false,"once":true,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"charge","name":"Static cell","look":"gem","color":"#c7a2ff","scale":1,"r":0.7,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"add shield 35; sfx kindle","stay":false,"once":true,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"lightning","look":"bolt","color":"#f0d6ff","scale":1,"r":0.5,"y":0,"solid":false,"hp":0,"speed":0,"ai":"still","team":"foe","keep":0,"rate":1.5,"dmg":18,"stay":false,"once":false,"life":0.6,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"ability","key":"fire","name":"Kite bolt","do":"shoot bolt","cool":0.16,"hold":true,"cost":0}
+{"t":"ability","key":"dash","name":"Thunder dash","do":"boost player 0.8; sfx launch; shake","cool":3,"hold":false,"cost":0}
+{"t":"rule","on":"start","do":"spawn ring 1 at 0,18; spawn ring 1 at 12,-8; spawn ring 1 at -12,-8; spawn ring 1 at 0,-34; spawn charge 1 at random","once":false}
+{"t":"rule","on":"when count(enemy) == 0 and wave == 1","do":"add wave 1; banner The squall sends fresh wings; spawn rival 1 at edge; spawn escort 1 at edge; spawn ring 1 at random","once":false}
+{"t":"rule","on":"when count(enemy) == 0 and wave == 2","do":"add wave 1; banner Purple lightning on the horizon; spawn rival 2 at edge; spawn escort 2 at edge; spawn ring 2 at random","once":false}
+{"t":"rule","on":"when count(enemy) == 0 and wave == 3","do":"add wave 1; banner Kade Stormlord approaches; spawn stormlord at edge; spawn escort 2 at edge; spawn charge 1 at random","once":false}
+{"t":"rule","on":"when wave == 4 and count(enemy) == 0","do":"win","once":false}
+{"t":"rule","on":"every 7","do":"spawn lightning 1 at random; sfx thunder","once":false}
+{"t":"rule","on":"hurt player","if":"hp <= 0","do":"lose","once":false}
+{"t":"scene","id":"salt_flats","name":"THE WHITE EXpanse","subtitle":"The salt is waiting","size":124,"biome":"desert","time":"storm","weather":"rain","hills":2,"fog":0.55,"tint":"#7e89a5","sky":"#31384d","sun":"#9da8c2","sunDir":{},"sunSize":0.009,"grass":0.05,"mood":"tense","reveal":34,"clouds":0.9,"seed":19}
+{"t":"music","key":"D:phrygian","bpm":126,"chords":"Dm Dm Bb F Gm Dm A Dm","lead":"<[0 1 3 ~ 1 0 ~] [5 4 3 ~ 1 ~ 0 ~]>","voice":"bell","pad":"strings","bass":"drive","drums":"electro","echo":0.45}
+{"t":"mound","x":-28,"z":-18,"r":24,"h":5,"flat":0.25}
+{"t":"mound","x":26,"z":14,"r":20,"h":-4,"flat":0}
+{"t":"water","x":18,"z":-30,"r":8,"w":6,"color":"#697c90"}
+{"t":"array","kind":"salt_totem","layout":"ring","x":0,"z":0,"n":12,"m":3,"gap":4,"r":28,"rot":0,"sweep":180,"face":"in","scale":1.1,"tint":"#e2d6b4","jitter":0.15}
+{"t":"scatter","kind":"rock","n":32,"x":0,"z":0,"r":0,"scale":0.8,"tint":"#87909f"}
+{"t":"scatter","kind":"deadtree","n":8,"x":0,"z":0,"r":0,"scale":0.7,"tint":"#727987"}
+{"t":"light","x":-20,"z":-4,"y":7,"color":"#62f5e0","power":14,"r":18,"flicker":0.35}
+{"t":"light","x":24,"z":12,"y":9,"color":"#c7a2ff","power":16,"r":20,"flicker":0.55}
+{"t":"player","x":0,"z":45}
+{"t":"put","as":"ring","x":0,"z":18,"y":12,"n":1,"layout":"row","m":1,"gap":3,"r":2.8,"rot":0,"road":0}
+{"t":"put","as":"ring","x":12,"z":-8,"y":15,"n":1,"layout":"row","m":1,"gap":3,"r":2.8,"rot":0,"road":0}
+{"t":"put","as":"ring","x":-12,"z":-8,"y":13,"n":1,"layout":"row","m":1,"gap":3,"r":2.8,"rot":0,"road":0}
+{"t":"put","as":"ring","x":0,"z":-34,"y":10,"n":1,"layout":"row","m":1,"gap":3,"r":2.8,"rot":0,"road":0}
+{"t":"put","as":"charge","x":6,"z":4,"y":10,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"rival","x":18,"z":-28,"y":10,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"rule","on":"start","do":"say Kade: The storm keeps no borders, Rhea.","once":false}
+{"t":"scene","id":"thunder_gulf","name":"THE THUNDER GULF","subtitle":"No ground beneath the prize","size":118,"biome":"volcanic","time":"midnight","weather":"embers","hills":3,"fog":0.65,"tint":"#66506e","sky":"#1c1730","sun":"#b88cff","sunDir":{},"sunSize":0.012,"grass":0,"mood":"battle","reveal":34,"clouds":1,"seed":71}
+{"t":"music","key":"C:harmonic minor","bpm":138,"chords":"Cm Eb Ab G Fm Bb Cm G","lead":"<[0 2 4 5 4 2 0] [1 ~ 0 5 4 2 1 0]>","voice":"lead","pad":"neon","bass":"drive","drums":"taiko","echo":0.55}
+{"t":"mound","x":-25,"z":20,"r":25,"h":8,"flat":0.35}
+{"t":"mound","x":28,"z":-20,"r":26,"h":-6,"flat":0}
+{"t":"geyser","x":0,"z":0,"color":"#c7a2ff","height":11,"every":5}
+{"t":"scatter","kind":"crystal","n":38,"x":0,"z":0,"r":0,"scale":1.1,"tint":"#8c70b8"}
+{"t":"scatter","kind":"asteroid","n":22,"x":0,"z":0,"r":0,"scale":1.3,"tint":"#655a70"}
+{"t":"light","x":0,"z":0,"y":10,"color":"#c7a2ff","power":24,"r":24,"flicker":0.75}
+{"t":"light","x":-30,"z":18,"y":8,"color":"#62f5e0","power":13,"r":16,"flicker":0.3}
+{"t":"player","x":0,"z":44}
+{"t":"put","as":"ring","x":0,"z":20,"y":12,"n":1,"layout":"row","m":1,"gap":3,"r":2.8,"rot":0,"road":0}
+{"t":"put","as":"ring","x":16,"z":0,"y":15,"n":1,"layout":"row","m":1,"gap":3,"r":2.8,"rot":0,"road":0}
+{"t":"put","as":"ring","x":0,"z":-22,"y":12,"n":1,"layout":"row","m":1,"gap":3,"r":2.8,"rot":0,"road":0}
+{"t":"put","as":"ring","x":-16,"z":-4,"y":16,"n":1,"layout":"row","m":1,"gap":3,"r":2.8,"rot":0,"road":0}
+{"t":"put","as":"charge","x":-8,"z":8,"y":12,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"rival","x":20,"z":-30,"y":11,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"escort","x":-22,"z":-24,"y":13,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"rule","on":"start","do":"say Kade: Then take the gulf—and my wings with it!","once":false}
+{"t":"ending","title":"STORM CHAMPION","if":{"score":700},"text":"Rhea threads the last charged ring as the thunder breaks. Kade's kite falls into the violet rain, and the desert cheers beneath a brief, impossible sun."}
+{"t":"ending","title":"SKY WITNESS","if":{"rings":8},"text":"Every ring is a witness. Rhea paints eight burning circles across the storm, proving that lightning can belong to anyone brave enough to chase it."}
+{"t":"ending","title":"WINGS IN THE SALT","if":{},"text":"The squall closes before the rivals part. Later, travellers find two painted kites tangled above the white desert, each still pointing toward the horizon."}

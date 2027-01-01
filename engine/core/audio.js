@@ -5,7 +5,7 @@ import { compose, SOUNDS, BEDS, SONGS } from './score.js';
 import * as W from '../vendor/walzer/index.js';
 const BASE = new URL('../vendor/walzer/', import.meta.url).href, utf = new TextEncoder(), clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), KEY = 'astrid:volume';
 // The mix: peak of each recorded effect (.5 unless named). Loops are all levelled to the same loudness.
-const PEAK = { boom: .95, nuke: 1, roar: .85, thunder: .8, launch: .8, hit: .75, hurt: .8, heavy: .6, parry: .55, klaxon: .42, kindle: .6, heart: .7, slash: .42, dodge: .3, step: .2, stepStone: .2, stepSnow: .22, stepWater: .28, talk: .13, tele: .12, ui: .22, ok: .35, no: .3, ping: .3, key: .4 };
+const PEAK = { boom: .95, nuke: 1, roar: .85, thunder: .8, launch: .8, hit: .75, hurt: .8, heavy: .6, parry: .55, klaxon: .42, news: .34, kindle: .6, heart: .7, slash: .42, dodge: .3, step: .2, stepStone: .2, stepSnow: .22, stepWater: .28, talk: .13, tele: .12, ui: .22, ok: .35, no: .3, ping: .3, key: .4 };
 const raw = (a) => a && new Uint8Array(a.buffer, a.byteOffset, a.byteLength);
 
 export class Audio {

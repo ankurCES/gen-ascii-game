@@ -1,4 +1,4 @@
-// Hand-drawn world map: [lon, lat] outlines, coarse on purpose (one globe tile is about a degree).
+// Hand-drawn world map: [lon, lat] outlines. Used for country tints, and for the whole planet when NASA's maps are out of reach.
 const P = (s) => s.trim().split(/\s+/).map((p) => p.split(',').map(Number));
 const LAND = [
   P('-168,66 -156,71 -141,70 -128,70 -115,68 -108,68 -95,69 -94,72 -85,70 -81,68 -86,66 -94,61 -93,58 -85,55 -82,52 -79,51 -79,55 -77,58 -78,62 -73,62 -69,59 -64,60 -61,56 -56,52 -60,50 -66,50 -70,47 -64,49 -64,46 -61,46 -66,44 -70,43 -70,41 -74,40 -76,37 -76,35 -81,32 -81,29 -80,25 -82,27 -84,30 -89,30 -94,29 -97,27 -98,22 -95,18 -91,19 -90,21 -87,21 -88,16 -83,15 -84,11 -80,9 -78,8 -80,7 -85,10 -88,13 -94,16 -102,18 -106,22 -110,26 -113,31 -115,31 -112,26 -110,23 -113,26 -117,33 -121,35 -124,40 -124,47 -128,51 -133,56 -140,60 -147,61 -152,59 -158,56 -165,54 -158,58 -162,60 -165,62 -161,64'),
@@ -15,6 +15,12 @@ const NATION = {
   us: [P('-125,49 -67,49 -60,24 -100,24 -118,32 -127,38'), P('-170,72 -141,72 -141,59 -130,54 -170,50')], ru: [P('28,72 181,80 181,60 150,42 131,42 132,48 120,52 90,50 70,54 50,50 48,42 38,44 38,50 31,53 28,60')], cn: [P('74,39 80,31 88,28 98,27 100,21 110,17 124,28 124,38 131,43 134,48 122,54 117,48 97,42 88,49')],
   in: [P('68,24 74,33 79,32 81,29 88,27 97,28 92,21 86,20 82,5 74,5')], pk: [P('61,24 68,23 74,32 77,36 71,36 66,30 61,29')], uk: [P('-8,49 3,50 3,60 -8,60')], fr: [P('-5,42 8,43 8,49 2,51 -5,49')], kp: [P('124,38 129,38.5 131,43 125,41')], il: [P('34,29 36,29 36,34 34,33')],
 };
-const inside = (p, x, y) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if (p[i][1] > y !== p[j][1] > y && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; };
-export const isLand = (lat, lon) => LAND.some((p) => inside(p, lon, lat)) && !LAKES.some((p) => inside(p, lon, lat));
-export const nationAt = (lat, lon) => { for (const k in NATION) if (NATION[k].some((p) => inside(p, lon, lat))) return k; return null; };
+const trace = (c, w, h, polys) => { c.beginPath(); for (const p of polys) { p.forEach(([x, y], i) => c[i ? 'lineTo' : 'moveTo']((x + 180) / 360 * w, (90 - y) / 180 * h)); c.closePath(); } };
+/** Paint one country on a plate-carree canvas; soft edges, because these outlines are rough. */
+export function paintNation(c, w, h, id, color) { c.save(); c.fillStyle = c.shadowColor = color; c.shadowBlur = 4; trace(c, w, h, NATION[id] || []); c.fill(); c.restore(); }
+/** The stand-in planet: biomes by latitude, plus city dots for the night side. */
+export function sketch(cities, w = 1024, h = 512) {
+  const make = (bg) => { const e = document.createElement('canvas'); e.width = w; e.height = h; const c = e.getContext('2d'); c.fillStyle = bg; c.fillRect(0, 0, w, h); return [e, c]; }, [day, c] = make('#0c2c5c'), [night, n] = make('#05060c');
+  const g = c.createLinearGradient(0, 0, 0, h); [[0, '#f4f8fb'], [.1, '#dfe8ea'], [.17, '#6f7a5c'], [.25, '#3c5630'], [.32, '#66703c'], [.37, '#c2a06a'], [.42, '#c9a672'], [.46, '#5c7034'], [.5, '#24501c'], [.56, '#2f5a22'], [.62, '#a5824c'], [.7, '#7a7a42'], [.78, '#62704c'], [.86, '#eef4f8'], [1, '#ffffff']].forEach(([k, v]) => g.addColorStop(k, v)); trace(c, w, h, LAND); c.fillStyle = g; c.fill(); trace(c, w, h, LAKES); c.fillStyle = '#123a6c'; c.fill();
+  n.fillStyle = '#ffd890'; for (const q of cities) for (let i = 0; i < 26; i++) { const a = Math.random() * 6.28, d = Math.random() ** 2 * 3 * q.size; n.fillRect((q.lon + 180 + Math.cos(a) * d) / 360 * w, (90 - q.lat + Math.sin(a) * d) / 180 * h, 2, 2); } return { day, night };
+}

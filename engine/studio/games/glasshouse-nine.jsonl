@@ -1,0 +1,70 @@
+{"t":"game","title":"MARTIAN BLOOM","tagline":"Plant artillery where no flower ought to grow","premise":"A lonely greenhouse on Mars is besieged by armored dust beetles. Cultivate strange weapon flowers beside the service road and keep the glass sanctuary alive until the last storm passes.","play":"rules","kit":"defence"}
+{"t":"actor","id":"keeper","name":"Mara Venn","body":"humanoid","main":"#d8e4de","trim":"#34464a","accent":"#e96b52","skin":"#b98570","glow":"#7cf5d2","head":"wrap","outfit":"coat","frame":"average","hair":"#342d2c","weapon":"none","mount":false,"cape":false,"wisp":false,"script":false,"scale":1.1,"ai":"npc","hp":90,"speed":2.4,"dmg":5,"boss":false}
+{"t":"prefab","id":"spitter","parts":[["cyl","leaf","#2f6b4d",[0,0.55,0],[0.35,1.1,0.35],[0,0,0]],["ball","leaf","#4d9a58",[0,1.1,0],[0.62,0.48,0.62],[0,0,0]],["cyl","plain","#79c86b",[0,1.42,0.05],[0.2,0.7,0.2],[-0.12,0,0]],["cone","glow","#ff6a45",[0,1.95,0.08],[0.62,0.8,0.62],[7,0,0]],["blob","glow","#ffd05a",[0,2.28,0.1],[0.42,0.42,0.42],[0,0,0]],["box","leaf","#254b3c",[-0.35,0.45,0],[0.7,0.12,0.28],[0,7,7]],["box","leaf","#254b3c",[0.35,0.45,0],[0.7,0.12,0.28],[0,-7,-7]]],"r":0.7,"power":8}
+{"t":"prefab","id":"needle","parts":[["cyl","plain","#47764f",[0,0.65,0],[0.25,1.3,0.25],[0,0,0]],["ball","leaf","#83a95a",[0,1.35,0],[0.5,0.65,0.5],[0,0,0]],["blade","metal","#d8f6ff",[0,1.95,0.2],[0.16,1.3,0.16],[0,0,0]],["ball","glow","#66e6ff",[0,2.62,0.2],[0.2,0.2,0.2],[0,0,0]],["box","leaf","#888888",[0,0,0],[0.75,0.1,0.3],[0,7,7]],["box","leaf","#888888",[0,0,0],[0.75,0.1,0.3],[0,-7,-7]]],"r":0.6,"power":7}
+{"t":"prefab","id":"pulse","parts":[["cyl","plain","#665077",[0,0.5,0],[0.45,1,0.45],[0,0,0]],["ball","leaf","#8a5b91",[0,1.05,0],[0.72,0.58,0.72],[0,0,0]],["ring","glow","#d46bff",[0,1.65,0],[0.95,0.95,0.95],[7,0,0]],["ball","glow","#ff83e8",[0,1.68,0],[0.32,0.32,0.32],[0,0,0]],["box","glow","#9e62ff",[0,0.85,0.52],[0.35,0.35,0.18],[0,0,0]],["box","leaf","#503d67",[-0.42,0.35,0],[0.7,0.12,0.32],[0,7,7]]],"r":0.8,"power":10}
+{"t":"prefab","id":"beetle","parts":[["ball","metal","#75452e",[0,0.55,0],[0.8,0.55,1.05],[0,0,0]],["ball","metal","#9b5a34",[0,0.78,-0.3],[0.68,0.45,0.65],[0,0,0]],["box","metal","#d6a044",[0,0.9,0.5],[0.9,0.08,0.45],[0,0,0]],["cyl","metal","#392c29",[-0.46,0.35,0],[0.12,0.45,0.12],[7,0,0]],["cyl","metal","#392c29",[0.46,0.35,0],[0.12,0.45,0.12],[7,0,0]],["ball","glow","#ff4a38",[-0.24,0.8,0.5],[0.1,0.1,0.1],[0,0,0]],["ball","glow","#ff4a38",[0.24,0.8,0.5],[0.1,0.1,0.1],[0,0,0]]],"r":0.6,"power":5}
+{"t":"prefab","id":"digger","parts":[["blob","metal","#493d52",[0,0.6,0],[1.2,0.75,1.4],[0,0,0]],["ball","metal","#6d5264",[0,0.92,-0.45],[0.88,0.5,0.7],[0,0,0]],["cone","stone","#d1b18b",[0,0.65,0.68],[0.75,0.8,0.75],[7,0,0]],["box","glow","#e05cff",[0,1,0.45],[0.6,0.12,0.4],[0,0,0]],["cyl","metal","#28262c",[-0.6,0.35,0],[0.16,0.5,0.16],[7,0,0]],["cyl","metal","#28262c",[0.6,0.35,0],[0.16,0.5,0.16],[7,0,0]],["box","stone","#83717a",[0,0.25,0.55],[0.9,0.12,0.8],[0,0,0]]],"r":0.85,"power":8}
+{"t":"prefab","id":"greenhouse","parts":[["box","stone","#313b3d",[0,0.25,0],[7,0.5,5],[0,0,0]],["box","plain","#8fd9c8",[0,1.8,0],[6.5,3,4.6],[0,0,0]],["roof","plain","#b7f2df",[0,3.55,0],[7.2,0.6,5.2],[0,0,0]],["box","metal","#d4aa67",[-3.2,1.7,0],[0.18,3,4.8],[0,0,0]],["box","metal","#d4aa67",[3.2,1.7,0],[0.18,3,4.8],[0,0,0]],["box","glow","#83ffd3",[0,2.1,2.35],[2.2,1.8,0.12],[0,0,0]],["cyl","metal","#829295",[0,4.2,0],[0.5,1.1,0.5],[0,0,0]]],"r":3.5,"power":12}
+{"t":"control","move":"cursor","cam":"iso","step":2,"turns":false,"hint":"Press 1-4 to choose a flower, then click beside the road; build defenses and protect the greenhouse."}
+{"t":"var","id":"gold","name":"Nutrient","start":100,"show":"number","color":"#ffd166","keep":false}
+{"t":"var","id":"wave","name":"Swarm","start":0,"show":"number","keep":false}
+{"t":"var","id":"glass","name":"Greenhouse glass","start":12,"max":12,"show":"bar","color":"#7cf5d2","keep":false}
+{"t":"var","id":"score","name":"Seed score","start":0,"show":"number","keep":true}
+{"t":"thing","id":"spitter","name":"Cinder Spitter","look":"spitter","scale":1,"r":0.8,"y":0,"solid":true,"hp":0,"speed":0,"ai":"turret","team":"friend","range":13,"keep":0,"fire":"seedshot","rate":0.85,"dmg":16,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"needle","name":"Needle Orchid","look":"needle","scale":1,"r":0.7,"y":0,"solid":true,"hp":0,"speed":0,"ai":"turret","team":"friend","range":16,"keep":0,"fire":"dart","rate":0.42,"dmg":8,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"pulse","name":"Halo Bell","look":"pulse","scale":1,"r":0.9,"y":0,"solid":true,"hp":0,"speed":0,"ai":"turret","team":"friend","range":11,"keep":0,"fire":"waveblast","rate":1.8,"dmg":28,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"seedshot","look":"bolt","color":"#ff8552","scale":1,"y":0,"solid":false,"hp":0,"speed":24,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":16,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":1,"fall":false,"stomp":false}
+{"t":"thing","id":"dart","look":"bolt","color":"#8cecff","scale":1,"y":0,"solid":false,"hp":0,"speed":32,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":8,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":true,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"waveblast","look":"shell","color":"#d887ff","scale":1,"y":0,"solid":false,"hp":0,"speed":14,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":28,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":4,"fall":false,"stomp":false}
+{"t":"thing","id":"beetle","name":"Dust Beetle","look":"beetle","scale":1,"y":0,"solid":false,"hp":34,"speed":2.4,"ai":"path","team":"foe","keep":0,"rate":1.5,"dmg":0,"dies":"add gold 5; add score 10","stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"digger","name":"Grave Digger","look":"digger","scale":1,"y":0,"solid":false,"hp":95,"speed":1.65,"ai":"path","team":"foe","keep":0,"rate":1.5,"dmg":0,"dies":"add gold 12; add score 35","stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"mara","name":"Mara Venn","look":"keeper","scale":1,"r":0.6,"y":0,"solid":false,"hp":90,"speed":0,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"ability","key":"1","name":"Cinder Spitter","do":"build spitter","cool":0.3,"hold":false,"cost":25,"pay":"gold"}
+{"t":"ability","key":"2","name":"Needle Orchid","do":"build needle","cool":0.3,"hold":false,"cost":18,"pay":"gold"}
+{"t":"ability","key":"3","name":"Halo Bell","do":"build pulse","cool":0.3,"hold":false,"cost":55,"pay":"gold"}
+{"t":"ability","key":"4","name":"Healing Spore","do":"build spitter; heal spitter 20; heal player 20","cool":0.3,"hold":false,"cost":35,"pay":"gold"}
+{"t":"rule","on":"start","do":"banner Plant weapon flowers beside the road; spawn mara at start","once":false}
+{"t":"rule","on":"at 8","do":"set wave 1; banner The red dust arrives; spawn beetle; wait 1.2; spawn beetle; wait 1.2; spawn beetle","once":false}
+{"t":"rule","on":"every 17","if":"wave >= 1 and wave < 9","do":"add wave 1; banner Swarm wave; spawn beetle 2 + wave / 3; wait 1; spawn beetle 1 + wave / 2; wait 1; spawn beetle wave / 2","once":false}
+{"t":"rule","on":"every 24","if":"wave >= 3 and wave < 9","do":"spawn digger; wait 2; spawn digger","once":false}
+{"t":"rule","on":"when wave == 9","do":"banner THE BURROWER; wait 4; spawn digger; spawn digger; sfx roar","once":true}
+{"t":"rule","on":"arrive enemy","do":"sfx hurt; shake","once":false}
+{"t":"rule","on":"when glass <= 0","do":"lose The greenhouse collapsed beneath the red dust.","once":false}
+{"t":"rule","on":"when wave == 9 and time > 120 and count(enemy) == 0","do":"win","once":false}
+{"t":"scene","id":"outer","name":"THE RED APPROACH","subtitle":"Plant defenses beyond the glass","size":74,"biome":"volcanic","time":"dusk","weather":"dust","hills":1.2,"fog":0.32,"tint":"#c48b83","sky":"#3a2937","sun":"#ff9b70","sunDir":{},"sunSize":0.012,"grass":0.12,"mood":"tense","reveal":38,"wet":0.15,"seed":41}
+{"t":"music","key":"D:phrygian","bpm":92,"chords":"Dm Dm Bb C Dm F Gm","lead":"<[0 ~ 1 ~ 2 ~ 1 0 ~] [4 ~ 3 1 ~ 0 ~ 1 ~]>","voice":"pluck","pad":"strings","bass":"pulse","drums":"taiko","echo":0.25}
+{"t":"path","pts":[[-31,-18],[-15,-20],[2,-9],[-12,3],[-10,18],[12,20],[27,8],[27,-12],[16,-25]],"w":4}
+{"t":"mound","x":-3,"z":0,"r":19,"h":1.2,"flat":0}
+{"t":"mound","x":21,"z":24,"r":13,"h":2.5,"flat":0}
+{"t":"prop","kind":"greenhouse","x":-26,"z":13,"y":0,"rot":0,"scale":1.05}
+{"t":"prop","kind":"machine","x":-19,"z":17,"y":0,"rot":-20,"scale":1}
+{"t":"prop","kind":"antenna","x":-30,"z":20,"y":0,"rot":15,"scale":1}
+{"t":"scatter","kind":"rock","n":34,"x":0,"z":0,"r":0,"scale":1}
+{"t":"scatter","kind":"deadtree","n":12,"x":0,"z":0,"r":0,"scale":1}
+{"t":"light","x":-26,"z":13,"y":5,"color":"#70ffd0","power":12,"r":15,"flicker":0.08}
+{"t":"light","x":7,"z":-7,"y":4,"color":"#ff7859","power":8,"r":13,"flicker":0.25}
+{"t":"player","x":-22,"z":9}
+{"t":"scene","id":"storm","name":"THE SILENCE STORM","subtitle":"The dark swarm is almost here","size":82,"biome":"volcanic","time":"night","weather":"none","hills":2,"fog":0.48,"tint":"#8174a0","sky":"#181b35","sun":"#c7a6ff","sunDir":{},"sunSize":0.008,"grass":0.05,"mood":"dread","reveal":32,"wet":0.42,"clouds":0.8,"seed":82}
+{"t":"music","key":"A:iwato","bpm":106,"chords":"Am Asus E7 E7 Dm Gm","lead":"<[0 1 3 1 0 ~ ~] [4 3 1 0 1 3 ~ 1]>","voice":"bell","pad":"neon","bass":"drive","drums":"march","echo":0.42}
+{"t":"path","pts":[[-36,-25],[-18,-22],[6,-13],[16,1],[4,12],[-8,8],[-14,24],[10,28],[32,16],[34,-8],[22,-27]],"w":4.5}
+{"t":"mound","x":-20,"z":2,"r":14,"h":2.4,"flat":0}
+{"t":"mound","x":16,"z":18,"r":16,"h":-1.7,"flat":0}
+{"t":"prop","kind":"greenhouse","x":-31,"z":14,"y":0,"rot":0,"scale":1.08}
+{"t":"prop","kind":"signal_tower","x":-29,"z":21,"y":0,"rot":-10,"scale":1}
+{"t":"prop","kind":"machine","x":-21,"z":17,"y":0,"rot":15,"scale":1}
+{"t":"scatter","kind":"rock","n":44,"x":0,"z":0,"r":0,"scale":1}
+{"t":"scatter","kind":"crystal","n":10,"x":0,"z":0,"r":0,"scale":1}
+{"t":"light","x":-31,"z":14,"y":5,"color":"#75ffda","power":14,"r":17,"flicker":0.12}
+{"t":"light","x":18,"z":-8,"y":3,"color":"#d45cff","power":9,"r":14,"flicker":0.35}
+{"t":"light","x":-5,"z":18,"y":4,"color":"#55cfff","power":8,"r":12,"flicker":0.18}
+{"t":"player","x":-27,"z":9}
+{"t":"rule","on":"start","do":"set wave 4; banner The storm has swallowed the far road; spawn mara at start","once":false}
+{"t":"rule","on":"every 12","if":"wave < 10","do":"add wave 1; banner A denser rust cloud; spawn beetle 3 + wave / 2; wait .8; spawn beetle 2 + wave / 2; wait .8; spawn digger","once":false}
+{"t":"rule","on":"every 19","if":"wave >= 7","do":"spawn digger 2; spawn beetle 2","once":false}
+{"t":"rule","on":"when wave == 10","do":"banner THE HOLLOW QUEEN; wait 4; spawn digger; spawn digger; spawn digger; sfx roar","once":true}
+{"t":"rule","on":"arrive enemy","do":"sfx hurt; shake","once":false}
+{"t":"rule","on":"when glass <= 0","do":"lose The last window went dark under the storm.","once":false}
+{"t":"rule","on":"when wave == 10 and time > 150 and count(enemy) == 0","do":"win","once":false}
+{"t":"ending","title":"BLOOM IN THE DUST","if":{"minimum":8},"text":"The greenhouse lives. By morning, weapon flowers ring its walls like a strange and stubborn bell."}
+{"t":"ending","title":"A SMALL GREEN VICTORY","if":{},"text":"The beetles are gone. Mara saves one flower seed from every stalk, already planning the next impossible garden."}

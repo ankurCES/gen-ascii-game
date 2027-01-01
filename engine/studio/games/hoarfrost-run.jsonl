@@ -1,0 +1,69 @@
+{"t":"game","title":"GLACIER VELOCITY","tagline":"Three laps before the canyon remembers heat","premise":"Race hovercraft through a frozen waterfall canyon while rivals cut their stabilizers loose and the ice fractures lap by lap.","play":"rules","kit":"racer"}
+{"t":"actor","id":"player","name":"Kira Venn","body":"humanoid","main":"#38d9ff","trim":"#13283d","accent":"#ffcf4a","skin":"#d6a27d","glow":"#79f4ff","head":"visor","outfit":"light","frame":"slim","hair":"#202838","weapon":"none","mount":false,"cape":false,"wisp":false,"script":false,"scale":1,"ai":"melee","hp":100,"speed":5,"dmg":0,"boss":false}
+{"t":"actor","id":"vex","name":"Vex","body":"humanoid","main":"#ff4f7b","trim":"#36192b","accent":"#ffe066","skin":"#a86e58","glow":"#ff385c","head":"helm","outfit":"plate","frame":"average","hair":"#202020","weapon":"gun","mount":false,"cape":false,"wisp":false,"script":false,"scale":1,"ai":"melee","hp":60,"speed":5,"dmg":4,"boss":false}
+{"t":"actor","id":"morrow","name":"Morrow","body":"humanoid","main":"#9d73ff","trim":"#211a3a","accent":"#6fffe9","skin":"#e5b58f","glow":"#ad7dff","head":"mask","outfit":"coat","frame":"slim","hair":"#301d45","weapon":"none","mount":false,"cape":false,"wisp":false,"script":false,"scale":1,"ai":"melee","hp":60,"speed":5,"dmg":4,"boss":false}
+{"t":"actor","id":"brass","name":"Brass","body":"humanoid","main":"#f0a43b","trim":"#3a2514","accent":"#d5f5ff","skin":"#bd7b55","glow":"#ffb83f","head":"cap","outfit":"suit","frame":"heavy","hair":"#5d3820","weapon":"gun","mount":false,"cape":false,"wisp":false,"script":false,"scale":1,"ai":"melee","hp":60,"speed":5,"dmg":4,"boss":false}
+{"t":"prefab","id":"kira_craft","parts":[["box","metal","#153247",[0,0.35,0],[1.7,0.45,2.8],[0,0,0]],["capsule","glow","#38d9ff",[0,0.78,-0.15],[1.25,0.75,1.65],[0,0,0]],["box","plain","#08151e",[0,1.12,0.15],[1.45,0.22,1.7],[0,0,0]],["box","glow","#a8f7ff",[0,0.5,-1.48],[1.3,0.18,0.25],[0,0,0]],["cyl","metal","#7193a3",[-1.02,0.18,0.35],[0.3,0.35,2.35],[0,0,0]],["cyl","metal","#7193a3",[1.02,0.18,0.35],[0.3,0.35,2.35],[0,0,0]],["cone","glow","#ffcf4a",[0,1.35,0.8],[0.65,0.7,0.7],[0,0,0]],["box","glow","#45eaff",[0,0.2,1.55],[1.45,0.15,0.35],[0,0,0]]],"r":1.35,"light":"#38d9ff","power":8}
+{"t":"prefab","id":"vex_craft","parts":[["box","metal","#36192b",[0,0.35,0],[1.75,0.45,2.85],[0,0,0]],["capsule","glow","#ff385c",[0,0.8,-0.1],[1.25,0.8,1.7],[0,0,0]],["box","metal","#160d16",[0,1.16,0.2],[1.5,0.25,1.7],[0,0,0]],["blade","metal","#ff4f7b",[-0.95,1.25,-0.3],[0.18,0.8,1.5],[0,0,0]],["cyl","metal","#6c3147",[-1.02,0.18,0.35],[0.3,0.35,2.35],[0,0,0]],["cyl","metal","#6c3147",[1.02,0.18,0.35],[0.3,0.35,2.35],[0,0,0]],["box","glow","#ff385c",[0,0.2,1.55],[1.5,0.15,0.35],[0,0,0]]],"r":1.35,"light":"#ff385c","power":7}
+{"t":"prefab","id":"morrow_craft","parts":[["box","metal","#211a3a",[0,0.35,0],[1.7,0.45,2.8],[0,0,0]],["capsule","glow","#9d73ff",[0,0.78,-0.15],[1.2,0.75,1.65],[0,0,0]],["box","plain","#110d1c",[0,1.12,0.1],[1.4,0.22,1.7],[0,0,0]],["ring","glow","#6fffe9",[0,1.4,0.25],[0.8,0.2,0.8],[0,0,0]],["cyl","metal","#67518f",[-1,0.18,0.35],[0.3,0.35,2.35],[0,0,0]],["cyl","metal","#67518f",[1,0.18,0.35],[0.3,0.35,2.35],[0,0,0]],["box","glow","#ad7dff",[0,0.2,1.55],[1.45,0.15,0.35],[0,0,0]]],"r":1.35,"light":"#9d73ff","power":7}
+{"t":"prefab","id":"brass_craft","parts":[["box","metal","#3a2514",[0,0.35,0],[1.85,0.45,2.95],[0,0,0]],["capsule","glow","#f0a43b",[0,0.82,-0.1],[1.3,0.8,1.75],[0,0,0]],["box","plain","#19100a",[0,1.18,0.1],[1.5,0.25,1.75],[0,0,0]],["cone","metal","#d5f5ff",[0,1.45,-0.55],[0.75,0.8,0.75],[0,0,0]],["cyl","metal","#8c6131",[-1.05,0.18,0.35],[0.3,0.35,2.45],[0,0,0]],["cyl","metal","#8c6131",[1.05,0.18,0.35],[0.3,0.35,2.45],[0,0,0]],["box","glow","#ffb83f",[0,0.2,1.6],[1.5,0.15,0.35],[0,0,0]]],"r":1.4,"light":"#ffb83f","power":7}
+{"t":"prefab","id":"ice_spire","parts":[["cone","plain","#bcecff",[0,1.8,0],[1.4,3.6,1.4],[0,0,0]],["cone","plain","#74c8ef",[0,0.6,0],[2.2,1.2,2.2],[0,0,0]],["crystal","glow","#e7ffff",[0,3.6,0],[0.45,1.1,0.45],[0,0,0]],["blade","plain","#8ddcff",[0.55,1.8,0.2],[0.22,2.8,0.45],[0,0,0]],["blade","plain","#d7f8ff",[-0.4,2.5,-0.2],[0.18,2.2,0.4],[0,0,0]],["ring","glow","#55dfff",[0,0.18,0],[1.5,0.12,1.5],[0,0,0]]],"r":1.3,"light":"#6fdcff","power":5}
+{"t":"prefab","id":"boost_pad","parts":[["box","glow","#4dffd0",[0,0.05,0],[2.8,0.08,4.6],[0,0,0]],["box","metal","#174f50",[0,0.02,0],[3.2,0.12,4.9],[0,0,0]],["box","glow","#d8fff2",[-0.75,0.11,0],[0.25,0.06,4.2],[0,0,0]],["box","glow","#d8fff2",[0,0.11,0],[0.25,0.06,4.2],[0,0,0]],["box","glow","#d8fff2",[0.75,0.11,0],[0.25,0.06,4.2],[0,0,0]]],"r":1.8,"light":"#4dffd0","power":9}
+{"t":"control","move":"drive","cam":"chase","speed":25,"jump":0,"gravity":0,"step":1,"lanes":3,"turns":false,"zoom":1,"hint":"W accelerates, A/D steer, Space drifts, Shift boosts; reach three laps before Vex and the ice gives way."}
+{"t":"var","id":"finish_place","name":"Finish Position","start":9,"min":1,"max":9,"show":"number","keep":true}
+{"t":"var","id":"crack_level","name":"Ice Stress","start":0,"min":0,"max":3,"show":"bar","keep":true}
+{"t":"var","id":"cheat_flash","name":"Rival Interference","start":0,"min":0,"max":10,"show":"hidden","keep":true}
+{"t":"thing","id":"player","name":"Kira's Hovercraft","look":"kira_craft","color":"#38d9ff","scale":1,"r":1.35,"y":0,"solid":false,"hp":100,"speed":25,"ai":"still","team":"friend","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["player","craft"],"spin":0,"push":false,"float":true,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"vex","name":"Vex","look":"vex_craft","color":"#ff4f7b","scale":1,"r":1.35,"y":0,"solid":false,"hp":80,"speed":24.6,"ai":"race","team":"foe","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["rival","craft"],"spin":0,"push":false,"float":true,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"morrow","name":"Morrow","look":"morrow_craft","color":"#9d73ff","scale":1,"r":1.35,"y":0,"solid":false,"hp":80,"speed":24.1,"ai":"race","team":"foe","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["rival","craft"],"spin":0,"push":false,"float":true,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"brass","name":"Brass","look":"brass_craft","color":"#f0a43b","scale":1,"r":1.35,"y":0,"solid":false,"hp":80,"speed":23.8,"ai":"race","team":"foe","keep":0,"rate":1.5,"dmg":0,"stay":false,"once":false,"life":0,"score":0,"tags":["rival","craft"],"spin":0,"push":false,"float":true,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"boost","name":"Frost Vent","look":"boost_pad","color":"#4dffd0","scale":1,"r":1.8,"y":0.12,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"boost player 1.8; sfx launch","stay":true,"once":false,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"crack","name":"Fracture","look":"spikes","color":"#ff6b57","scale":1,"r":1.25,"y":0,"solid":false,"hp":1,"speed":0,"ai":"still","team":"foe","keep":0,"rate":1.5,"dmg":12,"stay":false,"once":true,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"oil","name":"Rival Oil","look":"spikes","color":"#26202d","scale":1,"r":1.35,"y":0,"solid":false,"hp":1,"speed":0,"ai":"still","team":"foe","keep":0,"rate":1.5,"dmg":5,"take":"push player 5; freeze player 0.8; sfx hurt","stay":false,"once":true,"life":0,"score":0,"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"thing","id":"repair","name":"Thermal Cell","look":"gem","color":"#ffcf4a","scale":1,"r":0.8,"y":0.5,"solid":false,"hp":0,"speed":0,"ai":"still","team":"none","keep":0,"rate":1.5,"dmg":0,"take":"heal player 15; sfx pickup","stay":false,"once":true,"life":0,"score":0,"tags":["pickup"],"spin":0,"push":false,"float":false,"ghost":false,"pierce":false,"blast":0,"fall":false,"stomp":false}
+{"t":"ability","key":"dash","name":"Surge","do":"boost player 1.6; sfx launch","cool":4,"hold":false,"cost":0,"pay":""}
+{"t":"rule","on":"start","do":"banner Three laps. Watch the ice; banner A rival can cheat.","once":false}
+{"t":"rule","on":"every 18","if":"lap >= 2","do":"set crack_level crack_level + 1; banner The canyon is fracturing; shake; sfx boom","once":false}
+{"t":"rule","on":"touch rival player","do":"push other 3; sfx hit","once":false}
+{"t":"rule","on":"touch crack player","do":"hurt player 12; push player 4; sfx hurt","once":false}
+{"t":"rule","on":"touch oil player","do":"push player 5; freeze player 0.8; sfx hurt","once":false}
+{"t":"rule","on":"touch repair player","do":"heal player 15; sfx pickup","once":false}
+{"t":"rule","on":"lap","if":"laps < 3","do":"banner Lap cleared; sfx ok","once":false}
+{"t":"rule","on":"lap","if":"laps >= 3","do":"set finish_place place; win","once":false}
+{"t":"rule","on":"when rival >= 4","do":"lose Vex reached the thaw gate before you.","once":false}
+{"t":"scene","id":"upper_falls","name":"THE UPPER CASCADE","subtitle":"The first fracture","size":128,"biome":"snow","time":"night","weather":"snow","hills":3,"fog":0.42,"tint":"#8bb5d6","sky":"#071326","sun":"#9de8ff","sunDir":[1,-0.5,0.4],"sunSize":0.008,"grass":0.05,"mood":"tense","reveal":42,"wet":0.75,"clouds":0.8,"seed":41}
+{"t":"music","key":"D:minor","bpm":132,"chords":"Dm Bb F C Dm Gm A Dm","lead":"<[0 ~ 2 3 ~ 5 ~ 4 2] [7 ~ 6 5 ~ 3 ~ 2 0]>","voice":"lead","pad":"strings","bass":"drive","drums":"electro","echo":0.3}
+{"t":"path","pts":[[-8,54],[38,51],[55,20],[35,4],[50,-27],[19,-52],[-25,-47],[-43,-22],[-55,14],[-38,47]],"w":9,"color":"#536f8d"}
+{"t":"player","x":-8,"z":54}
+{"t":"put","as":"vex","x":-14,"z":52,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"morrow","x":-18,"z":49,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"brass","x":-22,"z":53,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"boost","x":0,"z":0,"n":7,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.35,"road":0}
+{"t":"put","as":"repair","x":0,"z":0,"n":3,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.5,"road":0}
+{"t":"scatter","kind":"pine","n":38,"x":0,"z":0,"r":0,"scale":0.8,"tint":"#b9d9e8"}
+{"t":"scatter","kind":"rock","n":34,"x":0,"z":0,"r":0,"scale":1.5,"tint":"#506b82"}
+{"t":"light","x":-8,"z":54,"y":4,"color":"#38d9ff","power":10,"r":18,"flicker":0}
+{"t":"light","x":36,"z":-40,"y":8,"color":"#9d73ff","power":8,"r":22,"flicker":0}
+{"t":"rule","on":"when crack_level >= 1","if":"scene == 1","do":"spawn crack 2 at path; sfx boom","once":false}
+{"t":"rule","on":"when crack_level >= 2","if":"scene == 1","do":"spawn oil 2 at path; sfx hit","once":false}
+{"t":"scene","id":"thaw_gate","name":"THE THAW GATE","subtitle":"Cheating costs the ice","size":128,"biome":"snow","time":"midnight","weather":"snow","hills":4,"fog":0.52,"tint":"#779fc8","sky":"#050b1c","sun":"#b8f2ff","sunDir":[-0.7,-0.3,0.5],"sunSize":0.006,"grass":0,"mood":"battle","reveal":36,"wet":0.85,"clouds":0.9,"seed":92}
+{"t":"music","key":"A:phrygian","bpm":146,"chords":"Am Bb F G Am Eb D E","lead":"<[0 1 ~ 0 3 ~ 1 0] [7 ~ 6 5 ~ 3 1 0]>","voice":"brass","pad":"choir","bass":"drive","drums":"taiko","echo":0.38}
+{"t":"path","pts":[[-45,48],[-5,55],[35,43],[55,16],[43,-6],[55,-37],[18,-55],[-18,-42],[-52,-18],[-58,18]],"w":9,"color":"#445d78"}
+{"t":"player","x":-45,"z":48}
+{"t":"put","as":"vex","x":-50,"z":45,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"morrow","x":-54,"z":42,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"brass","x":-39,"z":50,"n":1,"layout":"row","m":1,"gap":3,"r":0,"rot":0,"road":0}
+{"t":"put","as":"boost","x":0,"z":0,"n":8,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.3,"road":0}
+{"t":"put","as":"repair","x":0,"z":0,"n":2,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.55,"road":0}
+{"t":"put","as":"crack","x":0,"z":0,"n":9,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.65,"road":0}
+{"t":"put","as":"oil","x":0,"z":0,"n":5,"layout":"path","m":1,"gap":3,"r":0,"rot":0,"spread":0.6,"road":0}
+{"t":"scatter","kind":"deadtree","n":24,"x":0,"z":0,"r":0,"scale":1.2,"tint":"#7893aa"}
+{"t":"scatter","kind":"boulder","n":30,"x":0,"z":0,"r":0,"scale":1.6,"tint":"#425872"}
+{"t":"light","x":45,"z":16,"y":7,"color":"#ff4f7b","power":12,"r":24,"flicker":0.15}
+{"t":"light","x":-18,"z":-42,"y":5,"color":"#6fffe9","power":9,"r":20,"flicker":0}
+{"t":"rule","on":"every 14","if":"lap >= 1","do":"spawn crack 1 at path; sfx boom","once":false}
+{"t":"rule","on":"when cheat_flash > 0","if":"scene == 2","do":"spawn oil 1 at path; set cheat_flash cheat_flash - 1; sfx hit","once":false}
+{"t":"rule","on":"when rival >= 4","if":"scene == 2","do":"lose Vex reached the thaw gate before you.","once":false}
+{"t":"ending","title":"CLEAN EDGES","if":{"finish_place":1},"text":"Kira crosses the thaw gate first. The canyon closes behind her, but the ice keeps the shape of her clean racing line."}
+{"t":"ending","title":"STILL ON THE LINE","if":{"finish_place":2},"text":"A rival reaches the gate first, yet Kira arrives close behind with the hovercraft still under control."}
+{"t":"ending","title":"THE ICE WINS","if":{},"text":"The canyon fractures before Kira can finish. Her rivals vanish beyond the gate while broken waterfalls pour into the dark."}

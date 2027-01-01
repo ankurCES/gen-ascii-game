@@ -1,6 +1,6 @@
 // Keyboard, mouse and gamepad as one set of edge-triggered actions.
-const PAD = { 0: 'light', 2: 'heavy', 1: 'dodge', 3: 'use', 5: 'guard', 4: 'sight', 9: 'pause', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
-export const KEYS = { light: ['KeyJ'], heavy: ['KeyK'], dodge: ['Space', 'KeyL', 'ShiftLeft'], guard: ['KeyG', 'KeyH'], sight: ['KeyF', 'KeyQ'], use: ['KeyE', 'Enter'], pause: ['KeyP', 'Escape'], up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'], left: ['KeyA'], right: ['KeyD'], turnL: ['ArrowLeft'], turnR: ['ArrowRight'] };
+const PAD = { 0: 'light', 2: 'heavy', 1: 'dodge', 3: 'use', 5: 'guard', 4: 'sight', 9: 'pause', 11: 'call', 12: 'up', 13: 'down', 14: 'left', 15: 'right' };
+export const KEYS = { light: ['KeyJ'], heavy: ['KeyK'], dodge: ['Space', 'KeyL', 'ShiftLeft'], guard: ['KeyG', 'KeyH'], sight: ['KeyF', 'KeyQ'], use: ['KeyE', 'Enter'], call: ['KeyR'], pause: ['KeyP', 'Escape'], up: ['KeyW', 'ArrowUp'], down: ['KeyS', 'ArrowDown'], left: ['KeyA'], right: ['KeyD'], turnL: ['ArrowLeft'], turnR: ['ArrowRight'] };
 export class Input {
   constructor(el) {
     this.k = new Set(); this.h = new Set(); this.pad = {}; this.look = [0, 0]; this.wheel = 0; this.any = false; this.mouse = { x: 0, y: 0, down: false, click: false }; this.fight = false; this.lx = this.ly = 0;

@@ -20,7 +20,7 @@ a.on('kill', ({ name, boss }) => console.log(name));
 | `add(statement)` | checks a statement and adds it to the running world |
 | `destroy()` | leaves the game |
 
-**Events:** `scene` `goal` `kill` `hurt` `death` `kindle` `item` `choice` `ending` `frame`, and in Cold Meridian `order` `defcon` `launch`. `'*'` hears everything except `frame`.
+**Events:** `scene` `goal` `kill` `hurt` `death` `kindle` `item` `choice` `ending` `lap` `frame`, and in Cold Meridian `order` `defcon` `launch`. `'*'` hears everything except `frame`.
 
 [examples/embed.html](examples/embed.html) is a complete page: an inline game, a plugin and an event log.
 
@@ -28,12 +28,29 @@ a.on('kill', ({ name, boss }) => console.log(name));
 
 ```js
 import { generate, games } from '/engine/index.js';
-const game = await generate('A lighthouse on a drowned moon', { onStatement: (s, n) => {}, signal });
+const game = await generate('Hovercraft race through frozen waterfalls', { kit: 'auto', onStatement: (s, n) => {}, onPhase: (phase, kit) => {}, signal });
 const next = await generate('Make it winter', { current: game });
 await games.save('drowned-moon', next); // also games.list(), get(id), remove(id)
 ```
 
+`kit` is the kind of game: `adventure` `arena` `defence` `platformer` `racer` `runner` `puzzle` `stealth` `survival` `flight` `council` `custom`, or `auto` to let the model choose. A rules game is play-tested without a screen before you get it (`game.trial` holds the result), and what the test finds goes back to the model once. `repair: false` skips that.
+
 `ask({ system, prompt })` streams plain text from the same model. `parseGame`, `mend`, `check`, `serialise` and `schema` work on games directly, in Node too (`engine/core/library.js`).
+
+## Rules games
+
+Every kind except `adventure` is data for one rules engine: things, variables, abilities and rules.
+
+```json
+{"t":"control","move":"walk","cam":"top","hint":"Hold click to fire."}
+{"t":"thing","id":"moth","look":"drone","ai":"chase","speed":3,"hp":20,"team":"foe","dies":"add score 1"}
+{"t":"rule","on":"every 4","if":"count(enemy) < 20","do":"spawn moth 2 at edge"}
+{"t":"rule","on":"when score >= 30","do":"win"}
+```
+
+`move`: walk, drive, fly, side, lanes, grid, cursor, council. `cam`: chase, top, iso, side, first, fixed. The full language is in `GET /prompt?kit=custom`. Expressions are parsed by `core/lang.js`, never evaluated as JavaScript.
+
+`trial(game)` plays every scene with test players and returns `{ ok, problems, scenes }`. Grid puzzles are solved outright and platform levels are searched with the real jump, so "cannot be finished" is a fact, not a guess. In other kinds a test player that loses proves nothing, and is not reported unless it loses at once.
 
 ## Plugins
 
@@ -49,7 +66,7 @@ export default {
 };
 ```
 
-Also: `biomes`, `times`, `weather`, `songs`, `beds`. Field types: `s:max` text, `n:min:max:default` number, `e:a|b:default` choice, `c:#default` colour, `b` yes/no, `pts` points, `strs` lines. A plugin that is not valid is refused whole. Plugins are code: install only ones you trust. Working example: [plugins/geyser.js](plugins/geyser.js).
+Also: `biomes`, `times`, `weather`, `songs`, `beds`, and `kits: { fishing: { doc, recipe, example } }` for a new kind of game. Field types: `s:max` text, `n:min:max:default` number, `e:a|b:default` choice, `c:#default` colour, `b` yes/no, `pts` points, `strs` lines. A plugin that is not valid is refused whole. Plugins are code: install only ones you trust. Working example: [plugins/geyser.js](plugins/geyser.js).
 
 ## Sound
 
@@ -61,13 +78,16 @@ Also: `biomes`, `times`, `weather`, `songs`, `beds`. Field types: `s:max` text, 
 
 | Endpoint | Does |
 | --- | --- |
-| `GET /status` `/schema` `/prompt` `/plugins` `/news` | model and version, JSON Schema, the system prompt, plugins, headlines |
-| `POST /generate` | `{ prompt, current? }` streams a game; add `save: "id"` to store it and get a play link |
+| `GET /status` `/schema` `/prompt` `/plugins` `/news` `/intel` | model and version, JSON Schema, the system prompt (`?kit=racer`), plugins, headlines, real tremors and natural events |
+| `GET /earth?layer=day\|night\|sky` or `?lat=&lon=&deg=` | NASA satellite imagery: whole planet, or a close-up (JPEG, date in `x-image-date`) |
+| `POST /generate` | `{ prompt, kit?, current? }` streams a game; add `save: "id"` to test, repair and store it and get a play link |
+| `GET /kits`, `POST /kit` | the kinds of game; `{ prompt }` picks the one that fits |
+| `POST /trial` | `{ text }` play-tests a game and lists its problems |
 | `POST /llm` | `{ system, messages, max_tokens, temperature }` streams text |
 | `GET /games`, `GET` `PUT` `DELETE /games/:id` | the saved games. Delete keeps the file as `.removed` |
 
 ```bash
-curl -s localhost:8770/api/v1/generate -H 'content-type: application/json' -d '{"prompt":"A library under the sea","save":"sea-library"}'
+curl -s localhost:8770/api/v1/generate -H 'content-type: application/json' -d '{"prompt":"Defend a library under the sea","kit":"auto","save":"sea-library"}'
 ```
 
 The server answers this machine only. To let another local web app call it, set `ASTRID_ORIGINS=http://localhost:3000` in `.env`.

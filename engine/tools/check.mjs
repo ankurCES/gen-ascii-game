@@ -5,6 +5,10 @@ import { parseGame, check, reader, systemPrompt, mend, serialise, schema } from 
 import { PREFABS, PREFAB_NAMES, build, rng } from '../core/geo.js';
 import { compose, SONGS, SOUNDS, BEDS, KINDS } from '../core/score.js';
 import { extend, plugins } from '../core/extend.js';
+import { KITS, rulesPrompt, readKit } from '../core/kits.js';
+import { trial } from '../core/trial.js';
+import { Rules, FLAT, isRules } from '../core/rules.js';
+import { expr, actions } from '../core/lang.js';
 import * as W from '../vendor/walzer/index.js';
 import geyser from '../plugins/geyser.js';
 const at = (p) => new URL(p, import.meta.url);
@@ -14,7 +18,7 @@ for (const n of PREFAB_NAMES) { const p = PREFABS[n](rng(3)), g = build(p.parts)
 const files = [at('../../ghost-ronin/game.jsonl'), ...readdirSync(at('../studio/games/')).filter((f) => f.endsWith('.jsonl')).map((f) => at('../studio/games/' + f))];
 for (const f of files) {
   const g = parseGame(readFileSync(f, 'utf8')); assert.deepEqual(g.errors, [], f.pathname); assert(g.scenes.length, 'has scenes');
-  for (const s of g.scenes) for (const i of s.items) { if (i.t === 'spawn') assert(g.actors[i.as], `${s.id}: unknown actor ${i.as}`); if (i.kind && i.t !== 'sound') assert(PREFABS[i.kind] || g.prefabs[i.kind] || geyser.prefabs?.[i.kind], `${s.id}: unknown prop ${i.kind}`); if (i.t === 'goal' && i.as) assert(s.items.some((k) => k.t === 'spawn' && k.as === i.as), `${s.id}: goal needs ${i.as}`); }
+  for (const s of g.scenes) for (const i of s.items) { if (isRules(g)) break; if (i.t === 'spawn') assert(g.actors[i.as], `${s.id}: unknown actor ${i.as}`); if (i.kind && i.t !== 'sound') assert(PREFABS[i.kind] || g.prefabs[i.kind] || geyser.prefabs?.[i.kind], `${s.id}: unknown prop ${i.kind}`); if (i.t === 'goal' && i.as) assert(s.items.some((k) => k.t === 'spawn' && k.as === i.as), `${s.id}: goal needs ${i.as}`); }
   for (const s of g.scenes) for (const c of s.items.filter((i) => i.t === 'choice')) for (const o of c.options) for (const k in o.add) assert(g.stats.some((x) => x.id === k), `choice moves unknown stat ${k}`);
   assert(g.endings.length && !Object.keys(g.endings.at(-1).if || {}).length, 'last ending is unconditional');
 }
@@ -36,4 +40,8 @@ for (const [f, L] of Object.entries(KINDS)) { for (const v of L) tune(compose(ch
 for (const m of [{ lead: '0*8*8*8*8' }, { lead: '0*64' }, { lead: '");alert(1)//' }, { lead: '[0 1' }, { chords: 'H9 X' }, { key: 'D:nonsense mode' }, { key: 'constructor' }]) assert.throws(() => W.compileProgram(compose({ mood: 'calm', ...m })), undefined, JSON.stringify(m));
 assert(systemPrompt().includes('- geyser:') && systemPrompt().includes('installed here: geyser.')); assert.equal(check({ t: 'geyser', height: 99 }).height, 14); const before = Object.keys(PREFABS).length;
 for (const p of [{}, { name: 'a', statements: { prop: { doc: 'x', apply() {} } } }, { name: 'b', prefabs: { fine: () => ({ parts: [] }) }, sounds: { boom: () => 1 } }]) assert.throws(() => extend(p)); assert.equal(Object.keys(PREFABS).length, before, 'a refused plugin changes nothing'); assert.equal(plugins.length, 1);
-assert(systemPrompt().includes('scatter')); console.log(`ok: ${files.length} game file(s), ${PREFAB_NAMES.length} prefabs`);
+// the factory: every kit's example parses clean, needs no mending, survives a round trip and passes its own play-test; the rule language cannot reach JavaScript
+for (const k in KITS) { assert(rulesPrompt(k).length > 9000, k); if (!KITS[k].example) continue; const g = parseGame(KITS[k].example); assert.deepEqual(g.errors, [], k); assert.deepEqual(mend(g), [], k); assert.deepEqual(mend(parseGame(serialise(g))), [], k); const t = trial(g); assert(t.ok, k + ': ' + t.problems); for (const m of g.scenes.flatMap((s) => s.items.filter((i) => i.t === 'music'))) tune(compose(m), k); }
+for (const f of files) { const g = parseGame(readFileSync(f, 'utf8')); if (isRules(g)) { const t = trial(g); assert(t.ok, f.pathname + ': ' + t.problems); } }
+const known = (n) => n === 'gold'; for (const e of ['constructor', 'gold.constructor', '__proto__', 'fetch(1)', 'gold[0]', 'window', '`x`', '(()=>1)()']) assert.throws(() => expr(e, known), undefined, e); assert.equal(typeof expr('gold * 2 + max(1, 3)', known), 'function'); assert.equal(readKit('<think>racer or puzzle</think> Puzzle.'), 'puzzle');
+console.log(`ok: ${files.length} game file(s), ${PREFAB_NAMES.length} prefabs`);
